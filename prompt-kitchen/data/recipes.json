@@ -1820,6 +1820,24 @@
     "contributor": null
   },
   {
+    "slug": "plan-the-next-90-days",
+    "title": "Plan the Next 90 Days",
+    "category": "Planning",
+    "difficulty": "home-cook",
+    "tags": [
+      "planning",
+      "goals",
+      "90 days",
+      "prioritisation"
+    ],
+    "teaser": "Turn a pile of intentions into a 90-day plan that fits your real calendar and energy — with explicit not-doing list included.",
+    "bestFor": "Anyone starting a quarter, a new year, or a fresh season with more ambitions than weeks",
+    "whenToUse": "At the start of a quarter or in early January — after a reset or review, before the first week fills up on its own",
+    "featured": false,
+    "community": false,
+    "contributor": null
+  },
+  {
     "slug": "post-meeting-followup-email",
     "title": "Post-Meeting Follow-Up Email ✨",
     "category": "Communication",
@@ -2612,6 +2630,24 @@
     "contributor": null
   },
   {
+    "slug": "turn-a-good-chat-into-a-template",
+    "title": "Turn a Good Chat Into a Template",
+    "category": "Prompt Engineering",
+    "difficulty": "sous-chef",
+    "tags": [
+      "prompt engineering",
+      "templates",
+      "reuse",
+      "workflow"
+    ],
+    "teaser": "That long chat that finally worked holds a reusable prompt buried in it. Extract it — variables marked, dead turns removed, tested before you trust it.",
+    "bestFor": "Anyone who has rebuilt the same successful conversation from scratch more than once",
+    "whenToUse": "Right after a session produces a result you know you will want again — a report format, an analysis, a draft that landed",
+    "featured": false,
+    "community": false,
+    "contributor": null
+  },
+  {
     "slug": "twitter-authority-thread",
     "title": "Twitter / X Thread That Builds Authority",
     "category": "Content Creation",
@@ -2861,6 +2897,24 @@
     "teaser": "Four psychological techniques — shitty first draft, changing lenses, inverted outline, bar conversation — each with a 5-minute exercise tailored to your specific piece.",
     "bestFor": "Fiction, essays, blog posts, scripts, or any writing project where you've stalled and can't find the way back in",
     "whenToUse": "The moment you're stuck — not after an hour of staring at the page",
+    "featured": false,
+    "community": false,
+    "contributor": null
+  },
+  {
+    "slug": "year-end-reset",
+    "title": "Year-End Reset",
+    "category": "Wellbeing",
+    "difficulty": "beginner",
+    "tags": [
+      "reflection",
+      "year-end",
+      "reset",
+      "review"
+    ],
+    "teaser": "Close the year on purpose — name what actually happened, close or release the open loops, and carry only what earns its place into next year.",
+    "bestFor": "Anyone who ends December with a vague sense of a busy year and a longer list of unfinished things than finished ones",
+    "whenToUse": "In the last two weeks of the year, or the first week of the new one — once, not as a daily journal",
     "featured": false,
     "community": false,
     "contributor": null
