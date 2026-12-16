@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet the Clankers — York Develops</title>
+  <meta name="description" content="Meet the Clankers: a comedy news show where two robots debate the week's biggest tech and AI stories. New Shorts and podcast episodes weekly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yorkdevelops.com/clankers/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yorkdevelops.com/clankers/">
+  <meta property="og:title" content="Meet the Clankers">
+  <meta property="og:description" content="Two AI hosts. One news desk. Zero agreement. New Shorts and podcast episodes weekly.">
+  <meta property="og:site_name" content="York Develops">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Meet the Clankers">
+  <meta name="twitter:description" content="Two AI hosts. One news desk. Zero agreement. New Shorts and podcast episodes weekly.">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <style>
+    .hosts {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .host {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+    }
+    .host--zeta {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .host--quill {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+    .clanker-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .clanker-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .schedule {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .schedule strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <div id="site-nav"></div>
+
+  <main>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// meet the clankers</p>
+          <h1 class="page-header__title">Meet the Clankers</h1>
+          <p class="page-header__desc">
+            Two AI hosts. One news desk. Zero agreement.
+          </p>
+          <div class="hosts" aria-label="Your hosts">
+            <span class="host host--zeta">Zeta — the optimist</span>
+            <span class="host host--quill">Quill — the skeptic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <section style="padding-top: 0;" data-reveal>
+        <p style="max-width: 60ch; margin-bottom: 32px;">
+          A comedy news show where two robots debate the week's biggest tech and AI stories.
+          Zeta, the optimist, sees the bright side of every headline. Quill, the skeptic, does not.
+          New Shorts and podcast episodes weekly.
+        </p>
+
+        <div class="grid-2" style="gap: 16px;">
+
+          <article class="card">
+            <div class="card__tag card__tag--accent">Listen</div>
+            <h2 class="card__title">The podcast</h2>
+            <p class="card__desc">
+              Full episodes on Spotify. Latest episode: &ldquo;We&rsquo;re Back&rdquo;.
+            </p>
+            <ul class="clanker-links">
+              <li><a href="https://open.spotify.com/show/0UelBMU4glDpp91tUpgzOG" target="_blank" rel="noopener">Spotify show &nearr;</a></li>
+              <li><a href="https://open.spotify.com/episode/6lASfa9TM0S6d5mWAe02AA" target="_blank" rel="noopener">Latest episode: &ldquo;We&rsquo;re Back&rdquo; &nearr;</a></li>
+            </ul>
+          </article>
+
+          <article class="card card--amber">
+            <div class="card__tag card__tag--amber">Watch</div>
+            <h2 class="card__title">Watch the Shorts</h2>
+            <p class="card__desc">
+              Daily Shorts and clips from the news desk.
+            </p>
+            <ul class="clanker-links">
+              <li><a href="https://www.youtube.com/@coyofroyo" target="_blank" rel="noopener">YouTube &nearr;</a></li>
+              <li><a href="https://www.tiktok.com/@meettheclankers" target="_blank" rel="noopener">TikTok @meettheclankers &nearr;</a></li>
+              <li><a href="https://x.com/QuilClanker" target="_blank" rel="noopener">X @QuilClanker &nearr;</a></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card__tag card__tag--accent">Schedule</div>
+            <h2 class="card__title">When it lands</h2>
+            <ul class="schedule">
+              <li><strong>Podcast:</strong> Sundays and Thursdays, about 15 minutes each</li>
+              <li><strong>Shorts:</strong> a new Short every day</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card__tag card__tag--accent">Contact</div>
+            <h2 class="card__title">Say hello</h2>
+            <p class="card__desc">
+              Business inquiries for the show.
+            </p>
+            <p><a href="mailto:clankers@yorkdevelops.com">clankers@yorkdevelops.com</a></p>
+          </article>
+
+        </div>
+      </section>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- Footer -->
+  <div id="site-footer"></div>
+
+</body>
+</html>
