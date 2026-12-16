@@ -25,6 +25,7 @@
     '<li><a href="/prompt-kitchen/">Prompt Kitchen</a></li>' +
     '<li><a href="/clankers/">Clankers</a></li>' +
     '<li><a href="/contact/">Contact</a></li>' +
+    '<li><a href="/links/">Links</a></li>' +
     '</ul>' +
     '<div class="nav__actions">' +
     '<button class="nav__theme-toggle" id="themeToggle" aria-label="Switch to light mode">&#9788;</button>' +
@@ -42,6 +43,7 @@
     '<li><a href="/prompt-kitchen/">Prompt Kitchen</a></li>' +
     '<li><a href="/clankers/">Clankers</a></li>' +
     '<li><a href="/contact/">Contact</a></li>' +
+    '<li><a href="/links/">Links</a></li>' +
     '</ul>' +
     '</div>' +
     '</nav>';
