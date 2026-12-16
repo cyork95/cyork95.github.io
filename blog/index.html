@@ -19,10 +19,10 @@
 </head>
 <body>
 
-  <!-- ─── Header ─────────────────────────────────────────────── -->
+  <!-- ─── Header ─── -->
   <div id="site-nav"></div>
 
-  <!-- ─── Main ───────────────────────────────────────────────── -->
+  <!-- ─── Main ─── -->
   <main>
     <div class="container">
 
@@ -30,20 +30,20 @@
         <p class="blog-hero-label">// writing</p>
         <h1 class="blog-hero-title">Notes from the stack</h1>
         <p class="blog-hero-tagline">
-          Technical writing on cloud engineering, data pipelines, and the tools I build in between.
+          Two lanes: what got conquered, and how the day went.
           No jargon. No hype. Just the stuff that worked.
         </p>
       </section>
 
-      <div class="section-tabs" id="section-tabs" role="tablist" aria-label="Filter posts by section">
-        <button class="section-tab active" data-section="all"              role="tab" aria-selected="true">All</button>
-        <button class="section-tab"        data-section="programming"      role="tab" aria-selected="false">Programming</button>
-        <button class="section-tab"        data-section="creative-writing" role="tab" aria-selected="false">Creative Writing</button>
-        <button class="section-tab"        data-section="fun"              role="tab" aria-selected="false">Fun</button>
-        <button class="section-tab"        data-section="tea-garden"       role="tab" aria-selected="false">Tea &amp; Garden</button>
-      </div>
+      <!-- ─── Latest entry ─── -->
+      <section aria-label="Latest entry">
+        <p class="posts-section-label">Latest entry</p>
+        <div id="featured-post">
+          <p class="loading">Loading posts…</p>
+        </div>
+      </section>
 
-      <!-- ─── Search ──────────────────────────────────────────────── -->
+      <!-- ─── Search ─── -->
       <div class="search-container">
         <div class="search-wrapper">
           <span class="search-label">// search:</span>
@@ -56,15 +56,54 @@
         </div>
       </div>
 
-      <p class="posts-section-label" id="section-heading">All Posts</p>
-      <div id="post-list">
-        <p class="loading">Loading posts…</p>
+      <!-- ─── The two lanes ─── -->
+      <div class="lanes" id="lanes">
+        <section class="lane" aria-label="Conquered lane">
+          <div class="lane__header">
+            <h2 class="lane__title">Conquered</h2>
+            <p class="lane__hook">Data engineering, GCP, AI, builds, homelab — what was solved and how.</p>
+          </div>
+          <div class="lane__list" id="lane-conquered">
+            <p class="loading">Loading posts…</p>
+          </div>
+          <button class="lane__toggle" id="toggle-conquered" type="button" hidden></button>
+        </section>
+
+        <section class="lane" aria-label="The Day lane">
+          <div class="lane__header">
+            <h2 class="lane__title">The Day</h2>
+            <p class="lane__hook">The day itself — home projects, food, the cats, gaming, whatever the day held.</p>
+          </div>
+          <div class="lane__list" id="lane-day">
+            <p class="loading">Loading posts…</p>
+          </div>
+          <button class="lane__toggle" id="toggle-day" type="button" hidden></button>
+        </section>
       </div>
+
+      <!-- ─── Weekly digest subscribe ─── -->
+      <section class="subscribe" aria-label="Weekly digest subscribe">
+        <h2 class="subscribe__title">The weekly digest</h2>
+        <p class="subscribe__desc">
+          One email a week covering everything made that week — blog posts and media.
+          Sent manually, no automation, no tracking.
+        </p>
+        <form class="subscribe__form" action="https://buttondown.com/api/emails/embed-subscribe/CoYoFroYo" method="post" target="_blank">
+          <label class="subscribe__label" for="subscribe-email">Email address</label>
+          <input class="subscribe__input" id="subscribe-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email" />
+          <input type="hidden" name="embed" value="1" />
+          <button class="subscribe__button" type="submit">Subscribe</button>
+        </form>
+      </section>
+
+      <p class="blog-more-links">
+        <a href="/uses/">Things I Use</a>
+      </p>
 
     </div>
   </main>
 
-  <!-- ─── Footer ─────────────────────────────────────────────── -->
+  <!-- ─── Footer ─── -->
   <div id="site-footer"></div>
 
   <script src="main.js" defer></script>

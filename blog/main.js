@@ -9,99 +9,131 @@ function formatDate(iso) {
   });
 }
 
-const SECTION_LABELS = {
-  'all':              'All Posts',
-  'programming':      'Programming',
-  'creative-writing': 'Creative Writing',
-  'fun':              'Fun',
-  'tea-garden':       'Tea & Garden',
+const LANE_LABELS = {
+  'conquered': 'Conquered',
+  'day':       'The Day',
 };
+
+const LANE_EMPTY = {
+  'conquered': 'Nothing conquered yet — check back soon.',
+  'day':       'Nothing here yet — the first daily entry lands soon.',
+};
+
+// How many lane entries show before the expand-in-place toggle appears.
+const LANE_PREVIEW_COUNT = 5;
+
+const laneExpanded = { conquered: false, day: false };
 
 /* ─── Rendering ──────────────────────────────────────────────── */
 
-function tagClass(section) {
-  if (section === 'creative-writing') return ' tag--creative-writing';
-  if (section === 'fun') return ' tag--fun';
-  if (section === 'tea-garden') return ' tag--tea-garden';
-  return '';
+function entryCard(post) {
+  const tags = (post.tags || [])
+    .map((t) => `<span class="tag" data-tag="${t}">${t}</span>`)
+    .join('');
+
+  return `
+    <div class="post-row" data-href="post.html?slug=${encodeURIComponent(post.slug)}">
+      <span class="post-date">${formatDate(post.date)}</span>
+      <div class="post-meta">
+        <a class="post-title" href="post.html?slug=${encodeURIComponent(post.slug)}">${post.title}</a>
+        ${post.description ? `<p class="post-description">${post.description}</p>` : ''}
+        ${tags ? `<div class="post-tags">${tags}</div>` : ''}
+      </div>
+    </div>`;
 }
 
-function renderPostList(posts, activeSection) {
-  const container = document.getElementById('post-list');
-  const heading   = document.getElementById('section-heading');
+function renderFeatured(posts) {
+  const container = document.getElementById('featured-post');
+  if (!container || !posts.length) return;
+
+  const post = posts[0];
+  container.innerHTML = `
+    <a class="featured-card" href="post.html?slug=${encodeURIComponent(post.slug)}">
+      <span class="featured-card__kicker">${LANE_LABELS[post.lane] || 'Latest'} · ${formatDate(post.date)}</span>
+      <span class="featured-card__title">${post.title}</span>
+      ${post.description ? `<span class="featured-card__hook">${post.description}</span>` : ''}
+    </a>`;
+}
+
+function renderLane(posts, lane, query) {
+  const container = document.getElementById(lane === 'conquered' ? 'lane-conquered' : 'lane-day');
+  const toggle = document.getElementById(lane === 'conquered' ? 'toggle-conquered' : 'toggle-day');
+  if (!container || !toggle) return;
+
+  const matches = (post) => {
+    if (post.lane !== lane) return false;
+    if (!query) return true;
+    const inMeta =
+      post.title.toLowerCase().includes(query) ||
+      (post.description && post.description.toLowerCase().includes(query)) ||
+      (post.tags && post.tags.some((t) => t.toLowerCase().includes(query)));
+    const inBody = post.fullText && post.fullText.toLowerCase().includes(query);
+    return inMeta || inBody;
+  };
+
+  const lanePosts = posts.filter(matches);
+
+  if (!lanePosts.length) {
+    container.innerHTML = `<p class="lane__empty">${query ? 'No matching posts in this lane.' : LANE_EMPTY[lane]}</p>`;
+    toggle.hidden = true;
+    return;
+  }
+
+  const expanded = laneExpanded[lane] || query;
+  const visible = expanded ? lanePosts : lanePosts.slice(0, LANE_PREVIEW_COUNT);
+  container.innerHTML = visible.map(entryCard).join('');
+
+  if (!query && lanePosts.length > LANE_PREVIEW_COUNT) {
+    toggle.hidden = false;
+    toggle.textContent = expanded
+      ? 'Show fewer'
+      : `Show all ${lanePosts.length} entries`;
+    toggle.onclick = () => {
+      laneExpanded[lane] = !laneExpanded[lane];
+      renderAll(posts, currentQuery());
+    };
+  } else {
+    toggle.hidden = true;
+  }
+}
+
+function currentQuery() {
+  const searchInput = document.getElementById('search-input');
+  return searchInput ? searchInput.value.trim().toLowerCase() : '';
+}
+
+function updateSearchChrome(count) {
   const searchInput = document.getElementById('search-input');
   const searchClear = document.getElementById('search-clear');
   const searchInfo  = document.getElementById('search-info');
   const searchCount = document.getElementById('search-count');
-  
-  if (!container) return;
 
-  const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
-
-  // 1. Filter by section
-  let filtered = activeSection === 'all'
-    ? posts
-    : posts.filter((p) => p.section === activeSection);
-
-  // 2. Filter by search query if present
-  if (query) {
-    filtered = filtered.filter((post) => {
-      const matchesMeta = 
-        post.title.toLowerCase().includes(query) ||
-        (post.description && post.description.toLowerCase().includes(query)) ||
-        (post.tags && post.tags.some(t => t.toLowerCase().includes(query))) ||
-        (post.section && post.section.toLowerCase().includes(query));
-      
-      const matchesContent = post.fullText && post.fullText.toLowerCase().includes(query);
-      
-      return matchesMeta || matchesContent;
-    });
-  }
-
-  // Update section heading
-  if (heading) {
-    if (query) {
-      heading.textContent = `Search results in ${SECTION_LABELS[activeSection] || 'All'}`;
-    } else {
-      heading.textContent = SECTION_LABELS[activeSection] || 'Posts';
-    }
-  }
-
-  // Update search count & clear button visibility
-  if (searchClear) {
-    searchClear.style.display = query ? 'inline-block' : 'none';
-  }
-  if (searchInfo) {
-    searchInfo.style.display = query ? 'flex' : 'none';
-  }
+  const query = currentQuery();
+  if (searchClear) searchClear.style.display = query ? 'inline-block' : 'none';
+  if (searchInfo)  searchInfo.style.display = query ? 'flex' : 'none';
   if (searchCount) {
-    const count = filtered.length;
     searchCount.textContent = count === 1 ? '1 post found' : `${count} posts found`;
   }
+}
 
-  if (!filtered.length) {
-    container.innerHTML = '<p class="empty-state">No matching posts found — try another search query or check back later.</p>';
-    return;
-  }
+function renderAll(posts, query) {
+  renderFeatured(query ? [] : posts);
+  const featured = document.getElementById('featured-post');
+  if (query && featured) featured.innerHTML = '';
 
-  container.innerHTML = filtered.map((post) => {
-    const section  = post.section || 'programming';
-    const extraCls = tagClass(section);
+  renderLane(posts, 'conquered', query);
+  renderLane(posts, 'day', query);
 
-    const tags = (post.tags || [])
-      .map((t) => `<span class="tag${extraCls}" data-tag="${t}">${t}</span>`)
-      .join('');
-
-    return `
-      <div class="post-row" data-href="post.html?slug=${encodeURIComponent(post.slug)}">
-        <span class="post-date">${formatDate(post.date)}</span>
-        <div class="post-meta">
-          <a class="post-title" href="post.html?slug=${encodeURIComponent(post.slug)}">${post.title}</a>
-          ${post.description ? `<p class="post-description">${post.description}</p>` : ''}
-          ${tags ? `<div class="post-tags">${tags}</div>` : ''}
-        </div>
-      </div>`;
-  }).join('');
+  const count = query
+    ? posts.filter((post) => {
+        const inMeta =
+          post.title.toLowerCase().includes(query) ||
+          (post.description && post.description.toLowerCase().includes(query)) ||
+          (post.tags && post.tags.some((t) => t.toLowerCase().includes(query)));
+        return inMeta || (post.fullText && post.fullText.toLowerCase().includes(query));
+      }).length
+    : 0;
+  updateSearchChrome(count);
 }
 
 /* ─── Search & Tag Filtering ─────────────────────────────────── */
@@ -115,7 +147,6 @@ function startBackgroundIndexing(posts) {
     indexingIndicator.textContent = '// indexing full text...';
   }
 
-  // Fetch posts in background
   const fetchPromises = posts.map(async (post) => {
     try {
       const res = await fetch(`posts/${post.slug}.md`);
@@ -139,75 +170,52 @@ function startBackgroundIndexing(posts) {
         }, 300);
       }, 2000);
     }
-    // Re-run search if user has already typed something
     const searchInput = document.getElementById('search-input');
     if (searchInput && searchInput.value.trim()) {
-      const activeTab = document.querySelector('.section-tab.active');
-      const activeSection = activeTab ? activeTab.dataset.section : 'all';
-      renderPostList(posts, activeSection);
+      renderAll(posts, currentQuery());
     }
   });
 }
 
-/* ─── Tabs & Listeners ───────────────────────────────────────── */
+/* ─── Listeners ──────────────────────────────────────────────── */
 
-function initTabs(posts) {
-  const tabContainer = document.getElementById('section-tabs');
+function initListeners(posts) {
   const searchInput = document.getElementById('search-input');
   const searchClear = document.getElementById('search-clear');
-  const postListContainer = document.getElementById('post-list');
-  
-  if (!tabContainer) return;
+  const lanes = document.getElementById('lanes');
 
-  let activeSection = 'all';
-
-  // Section Tab Clicking
-  tabContainer.addEventListener('click', (e) => {
-    const tab = e.target.closest('.section-tab');
-    if (!tab) return;
-
-    activeSection = tab.dataset.section;
-
-    tabContainer.querySelectorAll('.section-tab').forEach((t) => {
-      t.classList.toggle('active', t === tab);
-      t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-    });
-
-    renderPostList(posts, activeSection);
-  });
-
-  // Search Input Typing
   if (searchInput) {
     searchInput.addEventListener('input', () => {
-      renderPostList(posts, activeSection);
+      renderAll(posts, currentQuery());
     });
+
+    // Support deep links like blog/?q=tagname
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQuery = urlParams.get('q');
+    if (initialQuery) {
+      searchInput.value = initialQuery;
+    }
   }
 
-  // Clear Search Clicking
   if (searchClear && searchInput) {
     searchClear.addEventListener('click', () => {
       searchInput.value = '';
-      renderPostList(posts, activeSection);
+      renderAll(posts, '');
       searchInput.focus();
     });
   }
 
-  // Row and Tag Click Delegation
-  if (postListContainer) {
-    postListContainer.addEventListener('click', (e) => {
+  if (lanes) {
+    lanes.addEventListener('click', (e) => {
       // 1. Tag Clicking
       const tagEl = e.target.closest('.tag');
-      if (tagEl) {
+      if (tagEl && searchInput) {
         e.preventDefault();
         e.stopPropagation();
-        const tag = tagEl.dataset.tag;
-        if (searchInput) {
-          searchInput.value = tag;
-          renderPostList(posts, activeSection);
-          // Scroll smoothly to search box
-          searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          searchInput.focus();
-        }
+        searchInput.value = tagEl.dataset.tag;
+        renderAll(posts, currentQuery());
+        searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        searchInput.focus();
         return;
       }
 
@@ -227,20 +235,13 @@ function initTabs(posts) {
     });
   }
 
-  // Handle URL query parameter if present (e.g. index.html?q=tagname)
-  const urlParams = new URLSearchParams(window.location.search);
-  const initialQuery = urlParams.get('q');
-  if (initialQuery && searchInput) {
-    searchInput.value = initialQuery;
-  }
+  renderAll(posts, currentQuery());
 
-  renderPostList(posts, activeSection);
-  
   // Kick off background indexing
   startBackgroundIndexing(posts);
 }
 
-/* ─── Sorting (T11: newest first, stable) ─────────────────────── */
+/* ─── Sorting (newest first, stable) ─────────────────────────── */
 
 function sortPostsByDateDesc(posts) {
   // ISO YYYY-MM-DD dates compare lexicographically; sort is stable,
@@ -262,13 +263,20 @@ fetch('posts/registry.json')
     return res.json();
   })
   .then((posts) => {
+    // Back-compat: entries without a lane predate the two-lane layout
+    // and belong on the Conquered long-form shelf.
+    posts.forEach((p) => { if (!p.lane) p.lane = 'conquered'; });
     sortPostsByDateDesc(posts);
-    initTabs(posts);
+    initListeners(posts);
   })
   .catch((err) => {
-    const container = document.getElementById('post-list');
-    if (container) {
-      container.innerHTML = '<p class="empty-state">Could not load posts. Make sure you are running this from a local server.</p>';
-    }
+    const featured = document.getElementById('featured-post');
+    if (featured) featured.innerHTML = '';
+    ['lane-conquered', 'lane-day'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.innerHTML = '<p class="empty-state">Could not load posts. Make sure you are running this from a local server.</p>';
+      }
+    });
     console.error(err);
   });
