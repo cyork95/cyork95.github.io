@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>York Develops — Blog</title>
+    <link>https://yorkdevelops.com/blog/</link>
+    <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
+    <item>
+      <title>The Prompt Kitchen Moved In</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=the-prompt-kitchen-moved-in</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=the-prompt-kitchen-moved-in</guid>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <description>The Prompt Kitchen has a new home — it lives on this site now, with a freshness-audited recipe library and a brand-new lesson track on why context matters.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Code vs. Cognitive Architecture: Defining the Deterministic Boundary in Agentic Systems</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=code-vs-cognitive-architecture-defining-the-deterministic-boundary-in-agentic-systems</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=code-vs-cognitive-architecture-defining-the-deterministic-boundary-in-agentic-systems</guid>
+      <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+      <description>An architectural deep dive into the boundary between deterministic control planes and probabilistic cognitive loops, analyzing framework landscapes, cognitive loop mechanics, and thin agent design patterns.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Automated Aerial Pageantry: Computational Mechanics, Distributed Edge Architectures, and the Environmental Optimization of Municipal Airspaces</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=automated-aerial-pageantry-computational-mechanics-distributed-edge-architectures</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=automated-aerial-pageantry-computational-mechanics-distributed-edge-architectures</guid>
+      <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+      <description>A deep dive into the engineering, physics, optimization algorithms, and distributed systems architecture driving the municipal transition from traditional pyrotechnics to autonomous, software-defined drone swarms.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Static, Grooves, and Gatefolds: Why I Still Buy Records in a Streaming World</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=static-grooves-and-gatefolds-why-i-still-buy-records-in-a-streaming-world</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=static-grooves-and-gatefolds-why-i-still-buy-records-in-a-streaming-world</guid>
+      <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+      <description>An exploration of why physical media, specifically vinyl records, remains compelling in a frictionless, streaming-dominated world.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Architectural Syntheses in High-Performance Language Model Infrastructure: Mixture of Experts versus Model Merging</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=mixture-of-experts-versus-model-merging</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=mixture-of-experts-versus-model-merging</guid>
+      <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
+      <description>A comprehensive deep dive comparing Mixture of Experts (MoE) and Model Merging, mapping their routing algorithms, weight-space merging techniques, upcycling strategies (FrankenMoEs), and hardware deployment profiles.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Forensic Accounting &amp; RAG Document Pipeline Hygiene: Applying Corporate Auditing Workflows to Enterprise Context Ingestion</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=forensic-accounting-rag-document-pipeline-hygiene</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=forensic-accounting-rag-document-pipeline-hygiene</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+      <description>How corporate auditing practices, layout parsers, MinHash LSH deduplication, active reconciliation engines, and runtime validation layers ensure data hygiene in enterprise RAG pipelines.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Temporal Ergonomics in Deep-Thinking Language Interfaces: Harnessing Chronostasis and Attentional Gating for Next-Generation Frontend Systems</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=temporal-ergonomics-deep-thinking-language-interfaces</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=temporal-ergonomics-deep-thinking-language-interfaces</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+      <description>How saccadic chronostasis and the Attentional Gate Model can be leveraged in frontend design to build engaging and low-friction interfaces for deep-thinking language models.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Computational Mycology: Transforming Multi-Agent AI Orchestration through Decentralized Mycelial Topologies and Semantic Routing</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=computational-mycology-decentralized-mycelial-topologies-semantic-routing</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=computational-mycology-decentralized-mycelial-topologies-semantic-routing</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+      <description>How biophysical mycelial network dynamics, Spitzenkörper growth, anastomosis, and bioelectric memory map to decentralized agentic workflows, using semantic Ant Colony Optimization (ACO) routing.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Moving Beyond the B-Tree: Why Modern Write-Heavy Architectures Demand LSM-Trees</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=moving-beyond-b-tree-write-heavy-lsm-trees</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=moving-beyond-b-tree-write-heavy-lsm-trees</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+      <description>An architectural exploration of why traditional B-Tree databases struggle under write-heavy workloads and how Log-Structured Merge-Trees (LSM-Trees) solve this through MemTables, SSTables, compaction, and Bloom filters.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Unified Framework for Crawl Budget Management and Indexation Governance: Resolving Robots.txt Exclusion Anomalies</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=unified-framework-crawl-budget-management-indexation-governance-robots-txt</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=unified-framework-crawl-budget-management-indexation-governance-robots-txt</guid>
+      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
+      <description>A comprehensive guide to managing crawl budgets, indexation anomalies (such as 'Indexed, though blocked by robots.txt'), platform constraints, link obfuscation, and edge-caching conflicts.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Mathematical Limits and Coordination Dynamics in Distributed Database Systems</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=mathematical-limits-coordination-dynamics-distributed-database-systems</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=mathematical-limits-coordination-dynamics-distributed-database-systems</guid>
+      <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
+      <description>An analysis of consensus protocols (Raft, Paxos, Multi-Paxos, PBFT), performance tradeoffs, and systemic limits like the FLP Impossibility Theorem, the PACELC frontier, the PRAM bounds, and the SNOW Theorem.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Total Order in Asynchronous Chaos: A Deep Dive into Schema Registries and EDA</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=event-driven-architecture-schema-registry</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=event-driven-architecture-schema-registry</guid>
+      <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
+      <description>Why JSON is a luxury high-throughput streams can't afford, how Schema Registries govern binary serialization (Avro/Protobuf), and how to resolve the dual-write problem using CDC and the Transactional Outbox pattern.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Proactive Engineering: Why I Stopped Waiting for the Next Ticket (And How It Saved My Tech Stack)</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=myth-of-the-passive-queue-proactive-engineering</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=myth-of-the-passive-queue-proactive-engineering</guid>
+      <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
+      <description>Why waiting for the next Jira ticket is a recipe for fragile architectures, and how proactively auditing cloud environments and personal tech stacks builds resilience, privacy, and career autonomy.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>The Spatial, Legal, and Geological Dynamics of the Centralia Coal-Seam Fire: A Comparative Analysis of Chronic Subterranean Combustion and Acute Fossil Fuel Disasters in Pennsylvania</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=centralia-coal-seam-fire-subterranean-combustion</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=centralia-coal-seam-fire-subterranean-combustion</guid>
+      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
+      <description>A geological, legal, and historical analysis of the Centralia coal-seam fire and a comparative study with acute Pennsylvania fossil fuel disasters, from the 1861 Rouseville well fire to the 1975 Philadelphia refinery disaster.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Structural Engineering Shifts in Real-Time Inference Infrastructure: An Evaluation of TurboQuant and Low-Bit Key-Value Cache Compressions</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=turboquant-low-bit-kv-cache-compression</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=turboquant-low-bit-kv-cache-compression</guid>
+      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
+      <description>An in-depth evaluation of TurboQuant — its mathematical preconditioning under PolarQuant, QJL residual error correction, RaBitQ academic disputes, hardware fast Walsh-Hadamard transform adaptations, and vLLM integration presets.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Beyond the Perimeter: Building a Zero-Trust, Cryptographic Data Mesh</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=zero-trust-cryptographic-data-mesh</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=zero-trust-cryptographic-data-mesh</guid>
+      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
+      <description>An architectural blueprint for Zero-Trust Data Architecture — shifting from perimeter Moat-and-Castle security to data self-protection, incorporating Attribute-Based Access Control (ABAC), OPA Rego policies, Privacy-Enhancing Technologies, and SPIFFE/SPIRE workload identities.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>The Great Indoor Plant Sanctuary: Outsmarting Four Felines with a Cat-Proof Greenhouse</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=cat-proof-greenhouse-indoor-plant-sanctuary</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=cat-proof-greenhouse-indoor-plant-sanctuary</guid>
+      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
+      <description>A practical guide to engineering a cat-proof indoor greenhouse using reinforced frames, PVC covers, wall anchors, and plastic deterrent scat mats — keeping Aerogardens and houseplants safe from curious felines.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Supply Chain of the Mind: Design Patterns for Just-In-Time Context Pipelines in LLM Operations</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=jit-context-pipelines-llm-operations</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=jit-context-pipelines-llm-operations</guid>
+      <pubDate>Sat, 20 Jun 2026 00:00:00 +0000</pubDate>
+      <description>An architectural guide applying Toyota's lean manufacturing principles (Muda, Mura, Muri) to context window engineering in LLMOps — covering Lost-in-the-Middle mitigation, multi-tier memory paging, and prompt compression pipelines.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>The Archival Index Aesthetic: Exposing Structure and Taxonomy in Modern Interface Design</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=archival-index-aesthetic-interface-design</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=archival-index-aesthetic-interface-design</guid>
+      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
+      <description>An examination of the Archival Index Aesthetic — its theoretical roots in Swiss International Typographic Style, core layout characteristics, machine experience (MX) alignment, and comparison of AI-driven UI design consistency platforms.</description>
+      <category>conquered</category>
+    </item>
+    <item>
+      <title>Beyond Rust: How CHERI Hardware is Fixing the C/C++ Memory Crisis at the Silicon Level</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=cheri-hardware-fixing-c-cpp-memory-crisis</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=cheri-hardware-fixing-c-cpp-memory-crisis</guid>
+      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
+      <description>An architectural exploration of Capability Hardware Enhanced RISC Instructions (CHERI) — how 128-bit unforgeable capabilities, ARM Morello prototypes, and CheriBSD are tackling spatial memory safety at the logic-gate level.</description>
+      <category>conquered</category>
+    </item>
+  </channel>
+</rss>

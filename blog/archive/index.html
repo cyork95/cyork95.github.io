@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive — York Develops Blog</title>
+  <meta name="description" content="Every entry on the York Develops blog, browsable by month." />
+
+  <meta property="og:title" content="Archive — York Develops Blog" />
+  <meta property="og:description" content="Every entry on the York Develops blog, browsable by month." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/blog/archive/" />
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+</head>
+<body>
+
+  <!-- ─── Header ─── -->
+  <div id="site-nav"></div>
+
+  <!-- ─── Main ─── -->
+  <main>
+    <div class="container">
+
+      <a href="../index.html" class="back-link">← Blog</a>
+
+      <section class="blog-hero">
+        <p class="blog-hero-label">// archive</p>
+        <h1 class="blog-hero-title">Every entry</h1>
+        <p class="blog-hero-tagline">
+          Pick a day, or scroll the months.
+        </p>
+      </section>
+
+      <!-- ─── Month calendar ─── -->
+      <section class="archive-cal" aria-label="Calendar">
+        <div class="archive-cal__nav">
+          <button class="archive-cal__btn" id="cal-prev" type="button">← Prev</button>
+          <h2 class="archive-cal__title" id="cal-title">Month</h2>
+          <button class="archive-cal__btn" id="cal-next" type="button">Next →</button>
+        </div>
+        <div class="archive-cal__grid" id="cal-grid" role="grid" aria-label="Month grid"></div>
+        <div id="cal-day-list" class="archive-day-list" aria-live="polite"></div>
+      </section>
+
+      <!-- ─── By-month list ─── -->
+      <section aria-label="All entries by month">
+        <p class="posts-section-label">All entries</p>
+        <div id="archive-list">
+          <p class="loading">Loading posts…</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ─── Footer ─── -->
+  <div id="site-footer"></div>
+
+  <script src="archive.js" defer></script>
+</body>
+</html>
