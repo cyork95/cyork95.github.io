@@ -39,7 +39,7 @@ Different model architectures are optimized for different task profiles:
 |---|---|---|
 | High-volume extraction, classification, summarization | Fast/cheap models (Haiku, Flash) | Speed and cost matter more than deep reasoning for structured extraction |
 | Complex logic, architecture decisions, code generation | Reasoning models (Opus, o1, Sonnet) | Multi-step reasoning and context synthesis justify the cost |
-| Creative generation, tone-matching, long-form writing | Balanced models (Sonnet, GPT-4o) | Neither pure speed nor maximum reasoning — creative quality requires a middle tier |
+| Creative generation, tone-matching, long-form writing | Balanced models (Sonnet, GPT-5.4) | Neither pure speed nor maximum reasoning — creative quality requires a middle tier |
 | Validation, schema checking, deterministic rules | Programmatic layer (code, not LLM) | Don't use an LLM to check if a JSON field exists — write a function |
 
 The Topology assigns each step explicitly so no step uses a more expensive model than its task requires.
