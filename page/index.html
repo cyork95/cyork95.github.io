@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page — How the Site Attendant Works — York Develops</title>
+  <meta name="description" content="How Page, the YorkDevelops site attendant, answers questions about Cody's work using only published site text — Cloudflare Worker, Workers AI, and strict rails.">
+  <meta name="author" content="Cody York">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yorkdevelops.com/page/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yorkdevelops.com/page/">
+  <meta property="og:title" content="Page — How the Site Attendant Works">
+  <meta property="og:description" content="A site-guide chatbot that answers from published site text only. How Cody built it, what it cost ($0), and what the constraints taught.">
+  <meta property="og:site_name" content="York Develops">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <div id="site-nav"></div>
+
+  <main>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// page</p>
+          <h1 class="page-header__title">Meet Page</h1>
+          <p class="page-header__desc">
+            The site attendant: a small chatbot that answers questions about Cody's work, projects, and skills — using only words already published on this site.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="padding-bottom: 80px;">
+
+      <section style="padding-top: 0;" data-reveal>
+        <div class="grid-2" style="gap: 20px;">
+
+          <div class="card">
+            <div class="card__tag card__tag--accent">What I built</div>
+            <h3 class="card__title">A chat bubble with a short memory</h3>
+            <p class="card__desc">A bubble on most pages opens a small panel. Ask about the work, the projects, or the skills; Page answers in a couple of sentences and points at the page with the full picture. After ten answers it bows out and sends you to the contact page.</p>
+          </div>
+
+          <div class="card">
+            <div class="card__tag card__tag--accent">Architecture</div>
+            <h3 class="card__title">Static site, middleman, model</h3>
+            <p class="card__desc">This site stays static on GitHub Pages. The widget talks to a small Cloudflare Worker, and the Worker talks to the AI model. The model key lives in the Worker — it never reaches the browser.</p>
+          </div>
+
+          <div class="card">
+            <div class="card__tag card__tag--accent">Knowledge rule</div>
+            <h3 class="card__title">Published text only</h3>
+            <p class="card__desc">Page is only allowed to say what this site already says. Its knowledge file was assembled from the home, about, work, projects, creations, and links pages, plus the Prompt Kitchen and Countdowns descriptions. Beyond that, Page says so and points at the closest page. Nothing invented: no dates, metrics, credentials, or projects beyond what is published here.</p>
+          </div>
+
+          <div class="card">
+            <div class="card__tag card__tag--accent">Rails</div>
+            <h3 class="card__title">Locked down by design</h3>
+            <p class="card__desc">Only this site's origins get answers. Conversations are capped in count and length, with a per-IP throttle on top and the free AI allowance as the hard backstop. Questions are not stored anywhere — no cookies, no localStorage, no analytics.</p>
+          </div>
+
+          <div class="card">
+            <div class="card__tag card__tag--accent">Hosting</div>
+            <h3 class="card__title">Why workers.dev, no DNS change</h3>
+            <p class="card__desc">DNS stays where it is and Pages stays where it is. The Worker lives on the free workers.dev subdomain, so nothing about the domain or the hosting had to move for a chatbot to exist.</p>
+          </div>
+
+          <div class="card card--amber">
+            <div class="card__tag card__tag--amber">Launch-night lesson</div>
+            <h3 class="card__title">Why Llama 4 Scout</h3>
+            <p class="card__desc">The first pick was the 8B model. Direct API tests passed — and every deployed chat failed. The cause: that model ID had been deprecated on the Worker binding path while the REST API silently aliased it, so REST tests masked the fault. Lesson learned the hard way: verify model IDs against the binding, not REST alone. Page is now pinned to Llama 4 Scout.</p>
+          </div>
+
+          <div class="card">
+            <div class="card__tag card__tag--accent">Cost</div>
+            <h3 class="card__title">$0, free tiers all the way down</h3>
+            <p class="card__desc">Static hosting, Worker requests, and the model allowance all fit inside free tiers. A site attendant does not need a budget line.</p>
+          </div>
+
+          <div class="card">
+            <div class="card__tag card__tag--accent">What it taught</div>
+            <h3 class="card__title">Constraints that helped</h3>
+            <p class="card__desc">Statelessness is a feature: nothing stored means nothing to leak. A small model answers well when the knowledge file does the heavy lifting. And the middleman pattern keeps secrets server-side where they belong.</p>
+          </div>
+
+        </div>
+      </section>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- Footer -->
+  <div id="site-footer"></div>
+
+</body>
+</html>
