@@ -28,7 +28,7 @@ Highlight any substitutions I can make if I'm missing something minor.
 
 ## The Recipe (photo version)
 
-If you're using a multimodal model (ChatGPT-4o, Claude, Gemini):
+If you're using a multimodal model (ChatGPT (GPT-5.4), Claude, Gemini):
 
 ```
 [Attach a photo of your fridge, pantry, or ingredient spread]

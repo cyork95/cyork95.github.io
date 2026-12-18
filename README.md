@@ -108,9 +108,9 @@ Quick find-and-replace in VS Code: `Ctrl+Shift+H` (Windows) or `Cmd+Shift+H` (Ma
 
 ---
 
-## Sister site
+## The Prompt Kitchen
 
-**[The Prompt Kitchen](https://thepromptkitchen.fyi)** — a free AI knowledge base for everyday people. Separate site, separate repo.
+**[The Prompt Kitchen](https://yorkdevelops.com/prompt-kitchen/)** — a free AI knowledge base for everyday people. Lives in this repo under `prompt-kitchen/`.
 
 ---
 

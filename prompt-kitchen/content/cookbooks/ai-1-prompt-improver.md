@@ -16,7 +16,7 @@ order: 1
 Act as an elite Prompt Engineer, NLP Developer, and Large Language Model (LLM) optimizer. I want to improve a raw, basic prompt to maximize its output reliability, eliminate generic formatting loops, and introduce advanced behavioral architecture.
 
 My raw prompt is: [INSERT RAW PROMPT HERE]
-My target LLM model: [e.g., Gemini 1.5 Pro, Claude 3.5 Sonnet, GPT-4o]
+My target LLM model: [e.g., Gemini 3.8 Flash, Claude Sonnet 5.5, GPT-5.4]
 The core transformation or standard I want to enforce: [e.g., highly scannable markdown formatting, a technical Socratic dialogue, zero conversational fluff]
 
 Please rebuild my raw input into a definitive, highly optimized "Master Prompt Blueprint" utilizing advanced token structure:
