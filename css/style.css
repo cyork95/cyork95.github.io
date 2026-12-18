@@ -2192,6 +2192,7 @@ section {
   padding: 0.625rem 0.875rem;
   border-radius: var(--radius);
   max-width: 100%;
+  white-space: pre-wrap;
 }
 
 .pw-msg--page {

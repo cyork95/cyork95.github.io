@@ -180,6 +180,16 @@
       return row;
     }
 
+    function cleanReply(text) {
+      return text
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/__([^_]+)__/g, '$1')
+        .replace(/^[*-] /gm, '• ')
+        .replace(/(^|\s)\*([^*\n]+?)\*(?=\s|$|[.,;:!?])/g, '$1$2')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
     function payload() {
       var tail = history.slice(-MAX_SEND_MESSAGES);
       return {
@@ -206,7 +216,12 @@
         replyText = null;
       }
       typing.remove();
-      addMessage('page', replyText || ERROR_TEXT);
+      if (replyText === null) {
+        addMessage('page', ERROR_TEXT);
+      } else {
+        var cleaned = cleanReply(replyText);
+        addMessage('page', cleaned === '' ? replyText : cleaned);
+      }
     }
 
     function submit() {
