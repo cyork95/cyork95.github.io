@@ -24,28 +24,84 @@
   <script src="/js/site-chrome.js"></script>
   <script src="/js/main.js"></script>
   <style>
-    .hosts {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 20px;
+    /* Clankers show identity — page-scoped, teal-vs-amber news-desk energy. */
+    .ck-hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
     }
-    .host {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 6px 14px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
+    .ck-hero__art {
+      margin: 0;
+      border-radius: var(--radius-lg);
+      padding: 2px;
+      background: linear-gradient(135deg, var(--accent), var(--amber));
+      box-shadow: 0 0 32px -8px var(--accent), 0 0 32px -8px var(--amber);
+    }
+    .ck-hero__art img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 20%;
+      border-radius: calc(var(--radius-lg) - 2px);
       background-color: var(--bg-card);
     }
-    .host--zeta {
-      color: var(--accent);
+    .ck-rule {
+      height: 3px;
+      border: 0;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--amber));
+      margin: 28px 0 0;
+    }
+    .ck-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+    .ck-host {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .ck-host img {
+      width: 104px;
+      height: 104px;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+    .ck-host--zeta {
       border-color: var(--accent);
     }
-    .host--quill {
-      color: var(--amber);
+    .ck-host--zeta img {
+      box-shadow: 0 0 20px -6px var(--accent);
+    }
+    .ck-host--quill {
       border-color: var(--amber);
+    }
+    .ck-host--quill img {
+      box-shadow: 0 0 20px -6px var(--amber);
+    }
+    .ck-host--quill a {
+      color: var(--amber);
+    }
+    .ck-host--quill a:hover {
+      color: var(--amber-hover);
+    }
+    .ck-host__role {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+    .ck-host__social {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
     }
     .clanker-links {
       list-style: none;
@@ -71,6 +127,20 @@
       color: var(--text-primary);
       font-weight: 500;
     }
+    @media (max-width: 768px) {
+      .ck-hero {
+        grid-template-columns: 1fr;
+      }
+      .ck-host {
+        grid-template-columns: 80px 1fr;
+        gap: 16px;
+      }
+      .ck-host img {
+        width: 80px;
+        height: 80px;
+        border-radius: 18px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -83,16 +153,18 @@
     <!-- Page Header -->
     <div class="page-header">
       <div class="container">
-        <div class="page-header__content">
-          <p class="page-header__eyebrow">// meet the clankers</p>
-          <h1 class="page-header__title">Meet the Clankers</h1>
-          <p class="page-header__desc">
-            Two AI hosts. One news desk. Zero agreement.
-          </p>
-          <div class="hosts" aria-label="Your hosts">
-            <span class="host host--zeta">Zeta — the optimist</span>
-            <span class="host host--quill">Quill — the skeptic</span>
+        <div class="ck-hero">
+          <div class="page-header__content">
+            <p class="page-header__eyebrow">// meet the clankers</p>
+            <h1 class="page-header__title">Meet the Clankers</h1>
+            <p class="page-header__desc">
+              Two AI hosts. One news desk. Zero agreement.
+            </p>
+            <hr class="ck-rule">
           </div>
+          <figure class="ck-hero__art">
+            <img src="img/desk-duo.webp" alt="Zeta and Quill at the Meet the Clankers news desk" width="1152" height="2048" loading="eager" fetchpriority="high">
+          </figure>
         </div>
       </div>
     </div>
@@ -105,6 +177,33 @@
           Zeta, the optimist, sees the bright side of every headline. Quill, the skeptic, does not.
           New Shorts and podcast episodes weekly.
         </p>
+
+        <p class="ck-section-label">Your hosts</p>
+        <div class="grid-2" style="gap: 16px; margin-bottom: 40px;">
+
+          <article class="card ck-host ck-host--zeta">
+            <img src="img/zeta.png" alt="Zeta, the teal robot host" width="1080" height="1080" loading="lazy">
+            <div>
+              <h2 class="card__title">Zeta <span class="ck-host__role">· the optimist</span></h2>
+              <p class="card__desc">
+                Sees the bright side of every headline.
+              </p>
+              <p class="ck-host__social">Zeta on Bluesky — <a href="https://bsky.app/profile/clankers.yorkdevelops.com" target="_blank" rel="noopener">@clankers.yorkdevelops.com</a></p>
+            </div>
+          </article>
+
+          <article class="card card--amber ck-host ck-host--quill">
+            <img src="img/quill.png" alt="Quill, the amber robot host" width="320" height="320" loading="lazy">
+            <div>
+              <h2 class="card__title">Quill <span class="ck-host__role">· the skeptic</span></h2>
+              <p class="card__desc">
+                Does not see the bright side. Checks the default settings instead.
+              </p>
+              <p class="ck-host__social">Quill on X — <a href="https://x.com/QuilClanker" target="_blank" rel="noopener">@QuilClanker</a></p>
+            </div>
+          </article>
+
+        </div>
 
         <div class="grid-2" style="gap: 16px;">
 
