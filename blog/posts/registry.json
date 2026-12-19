@@ -520,5 +520,14 @@
     "tags": ["meta", "prompt-kitchen", "ai", "site-news"],
     "section": "programming",
     "lane": "conquered"
+    },
+  {
+    "title": "Ship Day",
+    "slug": "ship-day",
+    "date": "2026-12-18",
+    "description": "Dossier 4.1.0 shipped today — exports, a fix pass, an art argument, and a re-test. A release day, start to finish.",
+    "tags": ["the-day", "wow", "dossier", "addons", "shipping"],
+    "section": "fun",
+    "lane": "day"
   }
 ]
