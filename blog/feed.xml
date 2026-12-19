@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>He Built the Factory. I Built the Foreman.</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=he-built-the-factory-i-built-the-foreman</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=he-built-the-factory-i-built-the-foreman</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Two home setups for letting AI agents build software — Dmitry’s isolated factory floor, and my foreman, a bridge, and a report file.</description>
+      <category>conquered</category>
+    </item>
+    <item>
       <title>Ship Day</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=ship-day</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=ship-day</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=jit-context-pipelines-llm-operations</guid>
       <pubDate>Sat, 20 Jun 2026 00:00:00 +0000</pubDate>
       <description>An architectural guide applying Toyota's lean manufacturing principles (Muda, Mura, Muri) to context window engineering in LLMOps — covering Lost-in-the-Middle mitigation, multi-tier memory paging, and prompt compression pipelines.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>The Archival Index Aesthetic: Exposing Structure and Taxonomy in Modern Interface Design</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=archival-index-aesthetic-interface-design</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=archival-index-aesthetic-interface-design</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <description>An examination of the Archival Index Aesthetic — its theoretical roots in Swiss International Typographic Style, core layout characteristics, machine experience (MX) alignment, and comparison of AI-driven UI design consistency platforms.</description>
       <category>conquered</category>
     </item>
   </channel>
