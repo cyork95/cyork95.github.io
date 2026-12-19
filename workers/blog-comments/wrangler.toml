@@ -1,0 +1,11 @@
+name = "yorkdevelops-blog-comments"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "COMMENTS_KV"
+# Namespace id is created at deploy time:
+#   wrangler kv namespace create COMMENTS_KV
+# then paste the returned id below.
+# id = "REPLACE_WITH_CREATED_NAMESPACE_ID"

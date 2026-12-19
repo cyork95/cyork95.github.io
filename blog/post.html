@@ -41,6 +41,32 @@
         <p class="loading">Loading post…</p>
       </article>
 
+      <section id="engage" class="engage" aria-label="Likes and comments" hidden>
+        <div class="like-row">
+          <button type="button" id="like-btn" class="like-btn" aria-pressed="false">
+            <span class="heart" aria-hidden="true">♥</span>
+            <span id="like-label">Like this post</span>
+          </button>
+          <span id="like-count" class="like-count" role="status"></span>
+        </div>
+
+        <h2 class="comments-title">Comments <span id="comment-count" class="comment-count" aria-live="polite"></span></h2>
+        <div id="comment-list" class="comment-list"></div>
+
+        <form id="comment-form" class="comment-form">
+          <h3>Leave a comment</h3>
+          <p class="form-note" id="comment-status" role="status"></p>
+          <label for="comment-name">Name</label>
+          <input id="comment-name" name="name" type="text" required maxlength="60" autocomplete="name" />
+          <label for="comment-website">Website <span class="optional">(optional)</span></label>
+          <input id="comment-website" name="website" type="url" maxlength="200" placeholder="https://…" autocomplete="url" />
+          <label for="comment-body">Comment</label>
+          <textarea id="comment-body" name="body" rows="5" required maxlength="1500"></textarea>
+          <p class="hp-field" aria-hidden="true"><label>Leave this field empty <input type="text" id="comment-company" name="company" tabindex="-1" autocomplete="off" /></label></p>
+          <button type="submit" id="comment-submit" class="comment-submit">Post comment</button>
+        </form>
+      </section>
+
     </div>
   </main>
 
@@ -53,5 +79,6 @@
   <script src="vendor/katex/katex.min.js"></script>
   <script src="vendor/katex/auto-render.min.js"></script>
   <script src="post.js" defer></script>
+  <script src="comments.js" defer></script>
 </body>
 </html>
