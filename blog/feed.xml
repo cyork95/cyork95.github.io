@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>Ship Day</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=ship-day</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=ship-day</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Dossier 4.1.0 shipped today — exports, a fix pass, an art argument, and a re-test. A release day, start to finish.</description>
+      <category>day</category>
+    </item>
+    <item>
       <title>The Prompt Kitchen Moved In</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=the-prompt-kitchen-moved-in</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=the-prompt-kitchen-moved-in</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=archival-index-aesthetic-interface-design</guid>
       <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
       <description>An examination of the Archival Index Aesthetic — its theoretical roots in Swiss International Typographic Style, core layout characteristics, machine experience (MX) alignment, and comparison of AI-driven UI design consistency platforms.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>Beyond Rust: How CHERI Hardware is Fixing the C/C++ Memory Crisis at the Silicon Level</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=cheri-hardware-fixing-c-cpp-memory-crisis</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=cheri-hardware-fixing-c-cpp-memory-crisis</guid>
-      <pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate>
-      <description>An architectural exploration of Capability Hardware Enhanced RISC Instructions (CHERI) — how 128-bit unforgeable capabilities, ARM Morello prototypes, and CheriBSD are tackling spatial memory safety at the logic-gate level.</description>
       <category>conquered</category>
     </item>
   </channel>
