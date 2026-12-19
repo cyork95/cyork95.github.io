@@ -84,6 +84,17 @@
         </a>
       </div>
 
+      <!-- ─── Lane filters ─── -->
+      <div class="lane-filters" id="lane-filters" role="group" aria-label="Filter by lane">
+        <button type="button" class="lane-chip is-selected" data-lane="all" aria-pressed="true">All</button>
+        <button type="button" class="lane-chip" data-lane="conquered" aria-pressed="false">Conquered</button>
+        <button type="button" class="lane-chip" data-lane="day" aria-pressed="false">The Day</button>
+        <button type="button" class="lane-chip" data-lane="loose-ends" aria-pressed="false">Loose Ends</button>
+        <button type="button" class="lane-chip" data-lane="off-script" aria-pressed="false">Off Script</button>
+        <button type="button" class="lane-chip" data-lane="night-shift" aria-pressed="false">Night Shift</button>
+        <button type="button" class="lane-chip" data-lane="just-asking" aria-pressed="false">Just Asking</button>
+      </div>
+
       <!-- ─── The lanes ─── -->
       <div class="lanes" id="lanes">
         <section class="lane" aria-label="Conquered lane">

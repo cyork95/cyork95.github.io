@@ -35,6 +35,50 @@ const LANE_PREVIEW_COUNT = 5;
 const laneExpanded = {};
 LANES.forEach((lane) => { laneExpanded[lane] = false; });
 
+// Active lane-section filter. 'all' shows every lane section.
+let activeLaneFilter = 'all';
+
+function buildLaneChips() {
+  const container = document.getElementById('lane-filters');
+  if (!container) return;
+  container.innerHTML = '';
+  const entries = [['all', 'All'], ...LANES.map((lane) => [lane, LANE_LABELS[lane] || lane])];
+  entries.forEach(([lane, label]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lane-chip' + (lane === activeLaneFilter ? ' is-selected' : '');
+    btn.dataset.lane = lane;
+    btn.setAttribute('aria-pressed', lane === activeLaneFilter ? 'true' : 'false');
+    btn.textContent = label;
+    container.appendChild(btn);
+  });
+}
+
+function applyLaneFilter() {
+  const lanesEl = document.getElementById('lanes');
+  if (!lanesEl) return;
+  LANES.forEach((lane) => {
+    const list = document.getElementById(`lane-${lane}`);
+    const section = list ? list.closest('section.lane') : null;
+    if (!section) return;
+    section.style.display = (activeLaneFilter === 'all' || activeLaneFilter === lane) ? '' : 'none';
+  });
+}
+
+function setLaneFilter(lane) {
+  if (lane !== 'all' && !LANES.includes(lane)) return;
+  activeLaneFilter = lane;
+  const container = document.getElementById('lane-filters');
+  if (container) {
+    container.querySelectorAll('.lane-chip').forEach((btn) => {
+      const selected = btn.dataset.lane === lane;
+      btn.classList.toggle('is-selected', selected);
+      btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+  }
+  applyLaneFilter();
+}
+
 /* ─── Rendering ──────────────────────────────────────────────── */
 
 function entryCard(post) {
@@ -134,6 +178,7 @@ function renderAll(posts, query) {
   if (query && featured) featured.innerHTML = '';
 
   LANES.forEach((lane) => renderLane(posts, lane, query));
+  applyLaneFilter();
 
   const count = query
     ? posts.filter((post) => {
@@ -191,6 +236,15 @@ function startBackgroundIndexing(posts) {
 /* ─── Listeners ──────────────────────────────────────────────── */
 
 function initListeners(posts) {
+  buildLaneChips();
+  const filters = document.getElementById('lane-filters');
+  if (filters) {
+    filters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.lane-chip');
+      if (!btn) return;
+      setLaneFilter(btn.dataset.lane);
+    });
+  }
   const searchInput = document.getElementById('search-input');
   const searchClear = document.getElementById('search-clear');
   const lanes = document.getElementById('lanes');
