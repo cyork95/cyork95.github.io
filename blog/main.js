@@ -9,20 +9,31 @@ function formatDate(iso) {
   });
 }
 
+const LANES = ['conquered', 'day', 'loose-ends', 'off-script', 'night-shift', 'just-asking'];
+
 const LANE_LABELS = {
-  'conquered': 'Conquered',
-  'day':       'The Day',
+  'conquered':  'Conquered',
+  'day':        'The Day',
+  'loose-ends': 'Loose Ends',
+  'off-script': 'Off Script',
+  'night-shift':'Night Shift',
+  'just-asking':'Just Asking',
 };
 
 const LANE_EMPTY = {
-  'conquered': 'Nothing conquered yet — check back soon.',
-  'day':       'Nothing here yet — the first daily entry lands soon.',
+  'conquered':  'Nothing conquered yet — check back soon.',
+  'day':        'Nothing here yet — the first daily entry lands soon.',
+  'loose-ends': 'First roundup lands Sunday.',
+  'off-script': 'First piece lands Wednesday.',
+  'night-shift':'First story lands Thursday.',
+  'just-asking':'First interview soon.',
 };
 
 // How many lane entries show before the expand-in-place toggle appears.
 const LANE_PREVIEW_COUNT = 5;
 
-const laneExpanded = { conquered: false, day: false };
+const laneExpanded = {};
+LANES.forEach((lane) => { laneExpanded[lane] = false; });
 
 /* ─── Rendering ──────────────────────────────────────────────── */
 
@@ -56,8 +67,8 @@ function renderFeatured(posts) {
 }
 
 function renderLane(posts, lane, query) {
-  const container = document.getElementById(lane === 'conquered' ? 'lane-conquered' : 'lane-day');
-  const toggle = document.getElementById(lane === 'conquered' ? 'toggle-conquered' : 'toggle-day');
+  const container = document.getElementById(`lane-${lane}`);
+  const toggle = document.getElementById(`toggle-${lane}`);
   if (!container || !toggle) return;
 
   const matches = (post) => {
@@ -74,7 +85,7 @@ function renderLane(posts, lane, query) {
   const lanePosts = posts.filter(matches);
 
   if (!lanePosts.length) {
-    container.innerHTML = `<p class="lane__empty">${query ? 'No matching posts in this lane.' : LANE_EMPTY[lane]}</p>`;
+    container.innerHTML = `<p class="lane__empty">${query ? 'No matching posts in this lane.' : (LANE_EMPTY[lane] || 'Nothing here yet.')}</p>`;
     toggle.hidden = true;
     return;
   }
@@ -82,6 +93,7 @@ function renderLane(posts, lane, query) {
   const expanded = laneExpanded[lane] || query;
   const visible = expanded ? lanePosts : lanePosts.slice(0, LANE_PREVIEW_COUNT);
   container.innerHTML = visible.map(entryCard).join('');
+  toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
 
   if (!query && lanePosts.length > LANE_PREVIEW_COUNT) {
     toggle.hidden = false;
@@ -121,8 +133,7 @@ function renderAll(posts, query) {
   const featured = document.getElementById('featured-post');
   if (query && featured) featured.innerHTML = '';
 
-  renderLane(posts, 'conquered', query);
-  renderLane(posts, 'day', query);
+  LANES.forEach((lane) => renderLane(posts, lane, query));
 
   const count = query
     ? posts.filter((post) => {
@@ -272,8 +283,8 @@ fetch('posts/registry.json')
   .catch((err) => {
     const featured = document.getElementById('featured-post');
     if (featured) featured.innerHTML = '';
-    ['lane-conquered', 'lane-day'].forEach((id) => {
-      const el = document.getElementById(id);
+    LANES.forEach((lane) => {
+      const el = document.getElementById(`lane-${lane}`);
       if (el) {
         el.innerHTML = '<p class="empty-state">Could not load posts. Make sure you are running this from a local server.</p>';
       }

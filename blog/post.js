@@ -41,6 +41,17 @@ function renderError(message) {
   document.title = 'Post Not Found — York Develops';
 }
 
+/* ─── Lane Labels ────────────────────────────────────────────── */
+
+const LANE_LABELS = {
+  'conquered':  'Conquered',
+  'day':        'The Day',
+  'loose-ends': 'Loose Ends',
+  'off-script': 'Off Script',
+  'night-shift':'Night Shift',
+  'just-asking':'Just Asking',
+};
+
 /* ─── Main ───────────────────────────────────────────────────── */
 
 const params = new URLSearchParams(window.location.search);
@@ -67,6 +78,17 @@ if (!slug) {
       const titleEl  = document.getElementById('post-title');
       const dateEl   = document.getElementById('post-date');
       const tagsEl   = document.getElementById('post-tags');
+      const laneEl   = document.getElementById('post-lane');
+
+      // Lane kicker from the registry (post files carry no lane field).
+      fetch('posts/registry.json')
+        .then((res) => (res.ok ? res.json() : []))
+        .then((posts) => {
+          const entry = (posts || []).find((p) => p.slug === slug);
+          const lane = (entry && entry.lane) || 'conquered';
+          if (laneEl) laneEl.textContent = LANE_LABELS[lane] || LANE_LABELS.conquered;
+        })
+        .catch(() => { /* kicker stays hidden without registry access */ });
 
       titleEl.textContent = title;
       dateEl.textContent  = date ? formatDate(date) : '';

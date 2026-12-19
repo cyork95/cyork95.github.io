@@ -4,7 +4,11 @@
 
   var LANE_LABELS = {
     conquered: 'Conquered',
-    day: 'The Day'
+    day: 'The Day',
+    'loose-ends': 'Loose Ends',
+    'off-script': 'Off Script',
+    'night-shift': 'Night Shift',
+    'just-asking': 'Just Asking'
   };
 
   var state = {

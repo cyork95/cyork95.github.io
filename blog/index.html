@@ -20,11 +20,13 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <!-- ─── Header ─── -->
   <div id="site-nav"></div>
 
   <!-- ─── Main ─── -->
-  <main>
+  <main id="main-content">
 
     <!-- Page Header -->
     <div class="page-header">
@@ -33,7 +35,8 @@
           <p class="page-header__eyebrow">// writing</p>
           <h1 class="page-header__title">Notes from the stack</h1>
           <p class="page-header__desc">
-            Two lanes: what got conquered, and how the day went.
+            What got conquered, how the day went, a Sunday roundup,
+            two lanes written by my AI assistant, and a monthly interview.
             No jargon. No hype. Just the stuff that worked.
           </p>
         </div>
@@ -42,12 +45,16 @@
 
     <div class="container">
 
-      <p class="blog-cadence">The Day — every other day. Conquered research — weekly.</p>
+      <noscript>
+        <p class="noscript-note">This blog lists its posts with JavaScript. Browse every entry in the <a href="archive/">Archive</a> month by month, or follow along with <a href="feed.xml">RSS</a>.</p>
+      </noscript>
+
+      <p class="blog-cadence">The Day — every other day. Conquered — Saturdays. Loose Ends — Sundays. Off Script — Wednesdays. Night Shift — Thursdays. Just Asking — monthly.</p>
 
       <!-- ─── Latest entry ─── -->
       <section aria-label="Latest entry">
         <p class="posts-section-label">Latest entry</p>
-        <div id="featured-post">
+        <div id="featured-post" aria-live="polite">
           <p class="loading">Loading posts…</p>
         </div>
       </section>
@@ -60,7 +67,7 @@
           <button id="search-clear" class="search-clear-btn" aria-label="Clear search" type="button" style="display: none;">clear</button>
         </div>
         <div class="search-info" id="search-info" style="display: none;">
-          <span class="search-count" id="search-count">0 posts found</span>
+          <span class="search-count" id="search-count" aria-live="polite">0 posts found</span>
           <span class="search-indexing" id="search-indexing" style="display: none;">// indexing full text...</span>
         </div>
       </div>
@@ -76,17 +83,17 @@
         </a>
       </div>
 
-      <!-- ─── The two lanes ─── -->
+      <!-- ─── The lanes ─── -->
       <div class="lanes" id="lanes">
         <section class="lane" aria-label="Conquered lane">
           <div class="lane__header">
             <h2 class="lane__title">Conquered</h2>
             <p class="lane__hook">Data engineering, GCP, AI, builds, homelab — what was solved and how.</p>
           </div>
-          <div class="lane__list" id="lane-conquered">
+          <div class="lane__list" id="lane-conquered" aria-live="polite">
             <p class="loading">Loading posts…</p>
           </div>
-          <button class="lane__toggle" id="toggle-conquered" type="button" hidden></button>
+          <button class="lane__toggle" id="toggle-conquered" type="button" aria-controls="lane-conquered" aria-expanded="false" hidden></button>
         </section>
 
         <section class="lane" aria-label="The Day lane">
@@ -94,10 +101,54 @@
             <h2 class="lane__title">The Day</h2>
             <p class="lane__hook">The day itself — home projects, food, the cats, gaming, whatever the day held.</p>
           </div>
-          <div class="lane__list" id="lane-day">
+          <div class="lane__list" id="lane-day" aria-live="polite">
             <p class="loading">Loading posts…</p>
           </div>
-          <button class="lane__toggle" id="toggle-day" type="button" hidden></button>
+          <button class="lane__toggle" id="toggle-day" type="button" aria-controls="lane-day" aria-expanded="false" hidden></button>
+        </section>
+
+        <section class="lane" aria-label="Loose Ends lane">
+          <div class="lane__header">
+            <h2 class="lane__title">Loose Ends</h2>
+            <p class="lane__hook">Sunday's bullet roundup — links with verdicts, small fragments, one honest line.</p>
+          </div>
+          <div class="lane__list" id="lane-loose-ends" aria-live="polite">
+            <p class="loading">Loading posts…</p>
+          </div>
+          <button class="lane__toggle" id="toggle-loose-ends" type="button" aria-controls="lane-loose-ends" aria-expanded="false" hidden></button>
+        </section>
+
+        <section class="lane" aria-label="Off Script lane">
+          <div class="lane__header">
+            <h2 class="lane__title">Off Script</h2>
+            <p class="lane__hook">Butler's creative lane — written by my AI assistant, unedited by me.</p>
+          </div>
+          <div class="lane__list" id="lane-off-script" aria-live="polite">
+            <p class="loading">Loading posts…</p>
+          </div>
+          <button class="lane__toggle" id="toggle-off-script" type="button" aria-controls="lane-off-script" aria-expanded="false" hidden></button>
+        </section>
+
+        <section class="lane" aria-label="Night Shift lane">
+          <div class="lane__header">
+            <h2 class="lane__title">Night Shift</h2>
+            <p class="lane__hook">Butler's horror lane — a short scary story every Thursday, written by my AI assistant.</p>
+          </div>
+          <div class="lane__list" id="lane-night-shift" aria-live="polite">
+            <p class="loading">Loading posts…</p>
+          </div>
+          <button class="lane__toggle" id="toggle-night-shift" type="button" aria-controls="lane-night-shift" aria-expanded="false" hidden></button>
+        </section>
+
+        <section class="lane" aria-label="Just Asking lane">
+          <div class="lane__header">
+            <h2 class="lane__title">Just Asking</h2>
+            <p class="lane__hook">A monthly interview — I ask, my AI assistant answers, sources attached.</p>
+          </div>
+          <div class="lane__list" id="lane-just-asking" aria-live="polite">
+            <p class="loading">Loading posts…</p>
+          </div>
+          <button class="lane__toggle" id="toggle-just-asking" type="button" aria-controls="lane-just-asking" aria-expanded="false" hidden></button>
         </section>
       </div>
 
@@ -106,7 +157,7 @@
         <h2 class="subscribe__title">The weekly digest</h2>
         <p class="subscribe__desc">
           One email a week covering everything made that week — blog posts and media.
-          Sent manually, no automation, no tracking.
+          Sent manually, no automation, no tracking. (opens in a new tab)
         </p>
         <form class="subscribe__form" action="https://buttondown.com/api/emails/embed-subscribe/CoYoFroYo" method="post" target="_blank">
           <label class="subscribe__label" for="subscribe-email">Email address</label>
@@ -121,6 +172,8 @@
         <span class="uses-card__desc">The software, services, and gear I use every day.</span>
         <span class="uses-card__cta">Take a look <span aria-hidden="true">→</span></span>
       </a>
+
+      <p class="blog-disclosure">Drafted with an AI assistant from my own notes; edited by me.</p>
 
     </div>
   </main>
