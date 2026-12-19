@@ -1,9 +1,9 @@
 /* ─── Blog likes + comments ────────────────────────────────────
  * Talks to the blog-comments Worker (see workers/blog-comments/).
- * WORKER_BASE is provisional until `wrangler deploy` confirms the
- * workers.dev hostname; update it then.
+ * Deployed Worker: yorkdevelops-blog-comments on the account's
+ * workers.dev subdomain (deployed Dec 19, 2026).
  */
-const WORKER_BASE = 'https://yorkdevelops-blog-comments.workers.dev';
+const WORKER_BASE = 'https://yorkdevelops-blog-comments.coyofroyo.workers.dev';
 
 const LIKE_FLAG = (slug) => `blog-liked-${slug}`;
 
