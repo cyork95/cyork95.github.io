@@ -231,6 +231,120 @@ section {
   color: var(--amber-hover);
 }
 
+/* --- Nav dropdowns (grouped navigation) --- */
+.nav__dropdown {
+  position: relative;
+}
+
+.nav__dropdown-toggle {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: inherit;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav__dropdown-toggle:hover,
+.nav__dropdown.open .nav__dropdown-toggle {
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+.nav__dropdown-toggle.active {
+  color: var(--accent);
+}
+
+.nav__caret {
+  font-size: 0.7em;
+  line-height: 1;
+  transition: transform var(--transition);
+}
+
+.nav__dropdown.open .nav__caret {
+  transform: rotate(180deg);
+}
+
+.nav__dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 240px;
+  list-style: none;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  z-index: 200;
+}
+
+.nav__dropdown.open .nav__dropdown-menu,
+.nav__dropdown:hover .nav__dropdown-menu,
+.nav__dropdown:focus-within .nav__dropdown-menu {
+  display: block;
+}
+
+.nav__dropdown-menu a {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav__dropdown-menu a:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+.nav__dropdown-menu a.active {
+  color: var(--accent);
+}
+
+.nav__links a:focus-visible,
+.nav__dropdown-toggle:focus-visible,
+.nav__dropdown-menu a:focus-visible,
+.nav__mobile-links a:focus-visible,
+.nav__theme-toggle:focus-visible,
+.nav__hamburger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Mobile nav groups --- */
+.nav__mobile-group > ul {
+  list-style: none;
+  margin: 2px 0 8px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border-subtle);
+}
+
+.nav__mobile-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 12px 12px 2px;
+}
+
+.nav__mobile-group a {
+  font-size: 0.95rem;
+}
+
 .nav__actions {
   display: flex;
   align-items: center;

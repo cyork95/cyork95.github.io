@@ -63,13 +63,83 @@
     });
   }
 
+  /* --- Nav Dropdowns (grouped navigation) --- */
+  function closeAllDropdowns(except) {
+    document.querySelectorAll('.nav__dropdown.open').forEach(function (item) {
+      if (item === except) return;
+      item.classList.remove('open');
+      const toggle = item.querySelector('.nav__dropdown-toggle');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function initNavDropdowns() {
+    const dropdowns = document.querySelectorAll('.nav__dropdown');
+    if (!dropdowns.length) return;
+
+    dropdowns.forEach(function (item) {
+      const toggle = item.querySelector('.nav__dropdown-toggle');
+      if (!toggle) return;
+
+      // Click / tap / Enter / Space toggles the menu (no hover-only traps)
+      toggle.addEventListener('click', function () {
+        const isOpen = item.classList.contains('open');
+        closeAllDropdowns(item);
+        item.classList.toggle('open', !isOpen);
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      // Escape closes the menu and returns focus to the toggle
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && item.classList.contains('open')) {
+          item.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus();
+        }
+      });
+    });
+
+    // Close open menus when clicking outside the nav
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.nav__dropdown')) {
+        closeAllDropdowns(null);
+      }
+    });
+
+    // Close open menus when focus leaves the dropdown entirely
+    document.addEventListener('focusin', function (e) {
+      const open = document.querySelector('.nav__dropdown.open');
+      if (open && e.target.closest && !e.target.closest('.nav__dropdown')) {
+        closeAllDropdowns(null);
+      }
+    });
+  }
+
   /* --- Active Nav Link --- */
+  // Maps a page to its nav group so child pages highlight the parent dropdown.
+  function navGroupForPath(path) {
+    const normalized = path.replace(/\/$/, '') || '/';
+    const parts = normalized.split('/').filter(Boolean);
+    const segment = parts[0] || '';
+    const two = parts.slice(0, 2).join('/');
+
+    // Creations members that live under /projects/
+    if (two === 'projects/neon-tiles' || two === 'projects/rhythm-rider') return 'creations';
+    if (segment === 'creations' || segment === 'clankers' || segment === 'data-fun') return 'creations';
+    if (two === 'projects/dossier' || two === 'projects/tornado-tracker') return 'projects';
+    if (segment === 'projects' || segment === 'countdowns' || segment === 'butler-routes' ||
+        segment === 'page' || segment === 'tos-ai-sim' || segment === 'wow-anniversary-tracker') return 'projects';
+    if (segment === 'blog' || segment === 'prompt-kitchen') return 'blog';
+    return '';
+  }
+
   function setActiveNavLink() {
     const path = window.location.pathname;
 
     // Normalize path — strip trailing slash, get first segment
     const normalized = path.replace(/\/$/, '') || '/';
     const segment = normalized.split('/').filter(Boolean)[0] || '';
+    const group = navGroupForPath(path);
 
     document.querySelectorAll('.nav__links a, .nav__mobile-links a').forEach(function (link) {
       const href = link.getAttribute('href');
@@ -89,6 +159,15 @@
 
       link.classList.toggle('active', isActive);
     });
+
+    // Highlight the parent dropdown toggle for the current group
+    if (group) {
+      document.querySelectorAll('.nav__dropdown').forEach(function (item) {
+        const toggle = item.querySelector('.nav__dropdown-toggle');
+        if (!toggle) return;
+        toggle.classList.toggle('active', item.getAttribute('data-group') === group);
+      });
+    }
   }
 
   /* --- Smooth Scroll for Anchor Links --- */
@@ -168,6 +247,7 @@
     }
 
     initMobileNav();
+    initNavDropdowns();
     setActiveNavLink();
     initSmoothScroll();
     initCopyButtons();

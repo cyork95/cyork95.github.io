@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Fun &middot; York Develops</title>
+  <meta name="description" content="Charts Cody makes from public datasets, one at a time &mdash; every dataset credited, always." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/" />
+  <meta property="og:title" content="Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Charts Cody makes from public datasets, one at a time &mdash; every dataset credited, always." />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+
+  <style>
+    /* Data Fun page-local components (site tokens only, scoped under .df-page) */
+    .df-page {
+      padding-bottom: 72px;
+    }
+    .df-intro {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 62ch;
+      margin-bottom: 2rem;
+    }
+    .df-intro strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .df-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (max-width: 720px) {
+      .df-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+    .df-card {
+      overflow: hidden;
+    }
+    .df-card__img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-secondary);
+    }
+    .df-card__body {
+      padding: 1.25rem;
+    }
+    .df-card__kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.375rem;
+    }
+    .df-credit {
+      margin-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.75rem;
+    }
+    .df-credit summary {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .df-credit summary:hover {
+      color: var(--accent);
+    }
+    .df-credit dl {
+      margin: 0.75rem 0 0;
+      font-size: 0.825rem;
+      color: var(--text-secondary);
+      display: grid;
+      gap: 0.375rem;
+    }
+    .df-credit dt {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .df-credit dd {
+      margin: 0 0 0.25rem;
+    }
+    .df-empty {
+      grid-column: 1 / -1;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .df-empty strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-bottom: 0.375rem;
+    }
+    .df-credits {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .df-credits__title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .df-credits p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <div id="site-nav"></div>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Data Fun</h1>
+          <p class="page-header__desc">
+            Charts Cody makes from public datasets, one at a time &mdash; every dataset credited, always.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container df-page">
+
+      <p class="df-intro">
+        This is a gallery of <strong>charts from public datasets</strong> &mdash; one chart at a time,
+        newest first. Each card says what the chart shows in plain English and carries its
+        <strong>full data credit</strong>: dataset title, creator, source link, license, and upstream
+        source where one exists. Every chart is computed from the dataset by Butler.
+      </p>
+
+      <div class="df-gallery" id="df-gallery">
+        <!-- ADD-CHART: to publish a chart, drop its PNG in data-fun/charts/ and paste
+             one .df-card article directly above this line (newest first). Copy the
+             template below, fill every field from the manifest, delete nothing else.
+             Template:
+             <article class="card df-card">
+               <img class="df-card__img" src="charts/FILENAME.png" alt="MEANINGFUL ALT TEXT" loading="lazy">
+               <div class="df-card__body">
+                 <p class="df-card__kicker">Chart 001 &middot; DATE</p>
+                 <h2 class="card__title">CHART TITLE</h2>
+                 <p class="card__desc">TAKEAWAY, two to three sentences, plain English.</p>
+                 <details class="df-credit">
+                   <summary>Dataset credit</summary>
+                   <dl>
+                     <div><dt>Dataset</dt><dd>DATASET TITLE</dd></div>
+                     <div><dt>Creator</dt><dd>CREATOR</dd></div>
+                     <div><dt>Source</dt><dd><a href="KAGGLE URL">Kaggle dataset page</a></dd></div>
+                     <div><dt>License</dt><dd><a href="LICENSE URL">LICENSE NAME</a></dd></div>
+                     <div><dt>Upstream</dt><dd>UPSTREAM SOURCE, where the manifest names one</dd></div>
+                   </dl>
+                   <p>Chart computed from the dataset by Butler.</p>
+                 </details>
+               </div>
+             </article>
+        -->
+        <p class="df-empty">
+          <strong>First chart lands soon.</strong>
+          The gallery structure is ready &mdash; check back for chart one.
+        </p>
+      </div>
+
+      <section class="df-credits" aria-label="Dataset credits">
+        <h2 class="df-credits__title">Credits</h2>
+        <p>
+          Full attribution for every dataset charted here will collect in this section with the
+          first chart &mdash; dataset title, creator, source link, license, and upstream source.
+          No chart ships without its credit block.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="site-footer"></div>
+
+  <script src="/js/page-widget.js"></script>
+
+</body>
+</html>
