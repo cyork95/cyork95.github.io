@@ -4,7 +4,15 @@
     <title>York Develops — Blog</title>
     <link>https://yorkdevelops.com/blog/</link>
     <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
-    <item>
+        <item>
+      <title>I Didn't Pick My AI's Personality. I Built Him.</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=i-didnt-pick-my-ais-personality-i-built-him</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=i-didnt-pick-my-ais-personality-i-built-him</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Three strangers asked me this weekend how my AI actually works. The answer keeps being the same: I didn't pick his personality from a menu — I built him, gave him a job, and let the memory compound.</description>
+      <category>day</category>
+    </item>
+<item>
       <title>Loose Ends #1</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=loose-ends-001</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=loose-ends-001</guid>
