@@ -989,5 +989,18 @@
     ],
     "section": "programming",
     "lane": "conquered"
+  },
+  {
+    "title": "Loose Ends #1",
+    "slug": "loose-ends-001",
+    "date": "2026-12-20",
+    "description": "The first Loose Ends roundup — Ship Day, an accessibility fix, two new lanes, and the week’s links with verdicts.",
+    "tags": [
+      "loose-ends",
+      "roundup",
+      "links"
+    ],
+    "section": "fun",
+    "lane": "loose-ends"
   }
 ]
