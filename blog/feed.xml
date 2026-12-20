@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>Loose Ends #1</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=loose-ends-001</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=loose-ends-001</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The first Loose Ends roundup — Ship Day, an accessibility fix, two new lanes, and the week’s links with verdicts.</description>
+      <category>loose-ends</category>
+    </item>
+    <item>
       <title>He Built the Factory. I Built the Foreman.</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=he-built-the-factory-i-built-the-foreman</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=he-built-the-factory-i-built-the-foreman</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=cat-proof-greenhouse-indoor-plant-sanctuary</guid>
       <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
       <description>A practical guide to engineering a cat-proof indoor greenhouse using reinforced frames, PVC covers, wall anchors, and plastic deterrent scat mats — keeping Aerogardens and houseplants safe from curious felines.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>Supply Chain of the Mind: Design Patterns for Just-In-Time Context Pipelines in LLM Operations</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=jit-context-pipelines-llm-operations</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=jit-context-pipelines-llm-operations</guid>
-      <pubDate>Sat, 20 Jun 2026 00:00:00 +0000</pubDate>
-      <description>An architectural guide applying Toyota's lean manufacturing principles (Muda, Mura, Muri) to context window engineering in LLMOps — covering Lost-in-the-Middle mitigation, multi-tier memory paging, and prompt compression pipelines.</description>
       <category>conquered</category>
     </item>
   </channel>
