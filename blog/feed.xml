@@ -4,21 +4,21 @@
     <title>York Develops — Blog</title>
     <link>https://yorkdevelops.com/blog/</link>
     <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
-        <item>
-      <title>I Didn't Pick My AI's Personality. I Built Him.</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=i-didnt-pick-my-ais-personality-i-built-him</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=i-didnt-pick-my-ais-personality-i-built-him</guid>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Three strangers asked me this weekend how my AI actually works. The answer keeps being the same: I didn't pick his personality from a menu — I built him, gave him a job, and let the memory compound.</description>
-      <category>day</category>
-    </item>
-<item>
+    <item>
       <title>Loose Ends #1</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=loose-ends-001</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=loose-ends-001</guid>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
       <description>The first Loose Ends roundup — Ship Day, an accessibility fix, two new lanes, and the week’s links with verdicts.</description>
       <category>loose-ends</category>
+    </item>
+    <item>
+      <title>I Didn't Pick My AI's Personality. I Built Him.</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=i-didnt-pick-my-ais-personality-i-built-him</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=i-didnt-pick-my-ais-personality-i-built-him</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Three strangers asked me this weekend how my AI actually works. The answer keeps being the same: I didn't pick his personality from a menu — I built him, gave him a job, and let the memory compound.</description>
+      <category>day</category>
     </item>
     <item>
       <title>He Built the Factory. I Built the Foreman.</title>
@@ -162,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=zero-trust-cryptographic-data-mesh</guid>
       <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
       <description>An architectural blueprint for Zero-Trust Data Architecture — shifting from perimeter Moat-and-Castle security to data self-protection, incorporating Attribute-Based Access Control (ABAC), OPA Rego policies, Privacy-Enhancing Technologies, and SPIFFE/SPIRE workload identities.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>The Great Indoor Plant Sanctuary: Outsmarting Four Felines with a Cat-Proof Greenhouse</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=cat-proof-greenhouse-indoor-plant-sanctuary</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=cat-proof-greenhouse-indoor-plant-sanctuary</guid>
-      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
-      <description>A practical guide to engineering a cat-proof indoor greenhouse using reinforced frames, PVC covers, wall anchors, and plastic deterrent scat mats — keeping Aerogardens and houseplants safe from curious felines.</description>
       <category>conquered</category>
     </item>
   </channel>
