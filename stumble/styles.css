@@ -30,10 +30,19 @@
   top: 1rem;
 }
 
+body[data-stumble-page] {
+  background-image: radial-gradient(rgba(230, 237, 243, 0.055) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
 .st-wrap {
   max-width: 880px;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: 1.25rem 1.25rem 4rem;
+}
+
+.st-wrap--wide {
+  max-width: 1100px;
 }
 
 .st-eyebrow {
@@ -47,16 +56,16 @@
 
 .st-hero h1 {
   font-family: var(--font-heading);
-  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
   line-height: 1.1;
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.4rem;
 }
 
 .st-lede {
   color: var(--text-secondary);
-  font-size: 1.02rem;
+  font-size: 1rem;
   max-width: 60ch;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.35rem;
 }
 
 .st-fineprint {
@@ -70,7 +79,53 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin: 1.25rem 0;
+  margin: 0.7rem 0 0.5rem;
+  align-items: center;
+}
+
+.st-btn--big {
+  font-size: 1.12rem;
+  padding: 0.95rem 1.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.st-btn--big:hover {
+  animation: st-wiggle 0.4s ease;
+}
+
+.st-dice {
+  flex: none;
+}
+
+@keyframes st-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-2.5deg) scale(1.03); }
+  75% { transform: rotate(2.5deg) scale(1.03); }
+}
+
+.st-next {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.4rem;
+  margin: 0.75rem 0 0;
+  min-height: 5.5rem;
+}
+
+.st-next__placeholder {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.st-next__more {
+  margin: 0.6rem 0 0;
+  font-size: 0.88rem;
+}
+
+.st-next__more a {
+  color: var(--accent);
 }
 
 .st-btn {
@@ -120,26 +175,90 @@ a.st-btn:hover {
 /* Home tiles */
 .st-tiles {
   list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.25rem 0.75rem;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1rem;
 }
 
+.st-tiles > li {
+  animation: st-rise 0.45s ease both;
+}
+
+.st-tiles > li:nth-child(4n+1) .st-tile {
+  transform: rotate(-1deg);
+}
+
+.st-tiles > li:nth-child(4n+2) .st-tile {
+  transform: rotate(1deg);
+}
+
+.st-tiles > li:nth-child(4n+3) .st-tile {
+  transform: rotate(-0.5deg);
+}
+
 .st-tile {
+  position: relative;
   display: block;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: calc(var(--radius-lg) + 6px);
   padding: 1.25rem;
   text-decoration: none;
   color: var(--text-primary);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.st-tile:hover {
+.st-tile:hover,
+.st-tiles > li:focus-within .st-tile {
+  transform: rotate(0) translateY(-4px);
   border-color: var(--accent);
   text-decoration: none;
+  box-shadow: 0 8px 28px rgba(0, 212, 170, 0.22);
+}
+
+.st-tile__count {
+  position: absolute;
+  top: -0.7rem;
+  right: 0.9rem;
+  transform: rotate(3deg);
+  background: #F59E0B;
+  color: #0D1117;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@keyframes st-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes st-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.st-card--pop {
+  animation: st-pop 0.35s ease both;
+  border-radius: calc(var(--radius-lg) + 6px);
 }
 
 .st-tile h2 {
@@ -478,10 +597,21 @@ a.st-btn:hover {
   color: var(--accent);
 }
 
+@media (min-width: 1000px) {
+  .st-wrap--wide .st-tiles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 @media (max-width: 560px) {
   .st-wrap {
-    padding-top: 1.5rem;
+    padding-top: 1rem;
   }
+
+  .st-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
   .st-card iframe {
     height: 220px;
@@ -496,5 +626,33 @@ a.st-btn:hover {
 @media (prefers-reduced-motion: reduce) {
   .st-skip {
     transition: none;
+  }
+
+  .st-tiles > li {
+    animation: none;
+  }
+
+  .st-tiles > li:nth-child(4n+1) .st-tile,
+  .st-tiles > li:nth-child(4n+2) .st-tile,
+  .st-tiles > li:nth-child(4n+3) .st-tile {
+    transform: none;
+  }
+
+  .st-tile {
+    transition: none;
+  }
+
+  .st-tile:hover,
+  .st-tiles > li:focus-within .st-tile {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .st-btn--big:hover {
+    animation: none;
+  }
+
+  .st-card--pop {
+    animation: none;
   }
 }
