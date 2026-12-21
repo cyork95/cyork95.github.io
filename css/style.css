@@ -221,16 +221,6 @@ section {
   color: var(--accent);
 }
 
-.nav__links .nav__pk-link a {
-  color: var(--amber);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-}
-
-.nav__links .nav__pk-link a:hover {
-  background-color: var(--amber-dim);
-  color: var(--amber-hover);
-}
-
 /* --- Nav dropdowns (grouped navigation) --- */
 .nav__dropdown {
   position: relative;
@@ -275,7 +265,7 @@ section {
 .nav__dropdown-menu {
   display: none;
   position: absolute;
-  top: calc(100% + 8px);
+  top: 100%;
   left: 0;
   min-width: 240px;
   list-style: none;
@@ -287,9 +277,7 @@ section {
   z-index: 200;
 }
 
-.nav__dropdown.open .nav__dropdown-menu,
-.nav__dropdown:hover .nav__dropdown-menu,
-.nav__dropdown:focus-within .nav__dropdown-menu {
+.nav__dropdown.open .nav__dropdown-menu {
   display: block;
 }
 
@@ -398,6 +386,11 @@ section {
   top: var(--nav-height);
   left: 0;
   right: 0;
+  max-height: calc(100vh - var(--nav-height));
+  max-height: calc(100dvh - var(--nav-height));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   background-color: var(--bg-primary);
   border-bottom: 1px solid var(--border);
   padding: 16px 24px 24px;
@@ -439,10 +432,6 @@ section {
 
 .nav__mobile-links a.active {
   color: var(--accent);
-}
-
-.nav__mobile-links .nav__pk-link a {
-  color: var(--amber);
 }
 
 /* --- Hero Photo --- */
