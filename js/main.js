@@ -37,28 +37,41 @@
 
     if (!hamburger || !mobileNav) return;
 
+    // Single gate for menu state: panel class, toggle state, and body scroll lock.
+    function setMobileNav(open) {
+      mobileNav.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      hamburger.innerHTML = open ? '&#10005;' : '&#9776;';
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        const first = mobileNav.querySelector('a');
+        if (first) first.focus();
+      }
+    }
+
     hamburger.addEventListener('click', function () {
-      const isOpen = mobileNav.classList.contains('open');
-      mobileNav.classList.toggle('open', !isOpen);
-      hamburger.setAttribute('aria-expanded', !isOpen);
-      hamburger.innerHTML = isOpen ? '&#9776;' : '&#10005;';
+      setMobileNav(!mobileNav.classList.contains('open'));
     });
 
     // Close mobile nav when a link is clicked
     mobileNav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
-        mobileNav.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        hamburger.innerHTML = '&#9776;';
+        setMobileNav(false);
       });
     });
 
     // Close when clicking outside
     document.addEventListener('click', function (e) {
       if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
-        mobileNav.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        hamburger.innerHTML = '&#9776;';
+        setMobileNav(false);
+      }
+    });
+
+    // Escape closes the menu and returns focus to the toggle
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+        setMobileNav(false);
+        hamburger.focus();
       }
     });
   }
