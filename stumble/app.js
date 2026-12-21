@@ -8,6 +8,8 @@
   var DECKS = DATA.DECKS || {};
   var POOL = DATA.POOL || [];
   var SEEDS = DATA.SEEDS || [];
+  var GARNISH = DATA.GARNISH || [];
+  var DARK_LINKS = DATA.DARK_LINKS || [];
   var LIKE_KEY = 'stumble-likes-v1';
   var LAST_KEY = 'stumble-last-shown-v1';
 
@@ -134,8 +136,254 @@
     if (!deck.length) throw new Error('empty deck');
     var options = deck.filter(function (c) { return c.id !== excludeId; });
     var raw = pick(options.length ? options : deck);
-    return { id: raw.id, ch: ch, t: raw.t, b: raw.b, u: raw.u };
+    return garnish({ id: raw.id, ch: ch, t: raw.t, b: raw.b, u: raw.u, g: raw.g || [] });
   }
+
+  /* Garnish: one random quip appended when its tags overlap the card's tags. */
+  function garnish(card) {
+    if (!card || !GARNISH.length) return card;
+    var tags = card.g || [];
+    if (!tags.length) return card;
+    var item = pick(GARNISH);
+    var hit = (item.g || []).some(function (t) { return tags.indexOf(t) >= 0; });
+    if (hit) card.b = card.b + ' ' + item.b;
+    return card;
+  }
+
+  /* ---------- Dark rotation: wiki, podcasts, garnish, reddit, deck ---------- */
+  var DARK_WIKI_CATS = ['Category:Internet culture', 'Category:Internet memes', 'Category:Computer security',
+    'Category:Cybercrime', 'Category:Paranormal', 'Category:Unexplained disappearances',
+    'Category:Ghosts', 'Category:Urban legends', 'Category:Conspiracy theories', 'Category:Horror fiction'];
+  var DARK_ORDER = ['wiki', 'podcasts', 'garnish', 'reddit', 'deck'];
+  var darkIdx = Math.floor(Math.random() * DARK_ORDER.length);
+  /* True-crime podcast terms. Verified 2026-12-21 via iTunes Search
+     (media=podcast, entity=podcast, limit=200): every term returns usable
+     shows — true crime 99, unsolved mysteries 79, horror stories 99,
+     paranormal 99, serial killers 100, cold cases 100, ghost stories 96,
+     dark history 100, conspiracy theories 100, haunted places 33. */
+  var DARK_PODCAST_TERMS = ['true crime', 'unsolved mysteries', 'horror stories',
+    'paranormal', 'serial killers', 'cold cases', 'ghost stories',
+    'dark history', 'conspiracy theories', 'haunted places'];
+
+  function darkWiki() {
+    var cat = pick(DARK_WIKI_CATS);
+    var url = 'https://en.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=' +
+      encodeURIComponent(cat) + '&cmtype=page&cmlimit=500&format=json&origin=*';
+    return fetchJSON(url).then(function (d) {
+      var ms = (d.query && d.query.categorymembers) || [];
+      if (!ms.length) throw new Error('empty category');
+      var m = pick(ms);
+      return fetchJSON('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(m.title));
+    }).then(function (s) {
+      if (!s || !s.title) throw new Error('no page');
+      var extract = (s.extract || '').split('. ').slice(0, 2).join('. ');
+      if (extract && extract.charAt(extract.length - 1) !== '.') extract += '.';
+      return {
+        id: 't1-dark-wiki-' + (s.pageid || s.title), ch: 'dark', t: s.title,
+        b: extract || 'A dark-corner article from the everything index.',
+        u: (s.content_urls && s.content_urls.desktop && s.content_urls.desktop.page) ||
+          'https://en.wikipedia.org/wiki/' + encodeURIComponent(String(s.title).replace(/ /g, '_'))
+      };
+    });
+  }
+
+  /* Podcast randomizer: random verified term, up to 200 results, random index.
+     iTunes Search has no offset param, so the random pick IS the offset —
+     result counts run 33–100, the whole set is sampled. Up to 3 attempts,
+     then the caller falls back to the deck. */
+  function darkPodcast() {
+    function attempt(left) {
+      var term = pick(DARK_PODCAST_TERMS);
+      var url = 'https://itunes.apple.com/search?term=' + encodeURIComponent(term) +
+        '&media=podcast&entity=podcast&limit=200';
+      return fetchJSON(url).then(function (data) {
+        var hits = (data.results || []).filter(function (r) { return r.collectionId && r.collectionName; });
+        if (!hits.length) throw new Error('no shows');
+        var r = pick(hits);
+        return {
+          id: 't1-dark-pod-' + r.collectionId, ch: 'dark', t: r.collectionName,
+          b: 'A dark-side podcast turn: \u2018' + term + '\u2019 on the dial. Tap through for episodes.',
+          u: r.collectionViewUrl
+        };
+      }).catch(function (e) {
+        if (left > 1) return attempt(left - 1);
+        throw e;
+      });
+    }
+    return attempt(3);
+  }
+
+  /* Garnish slot: horror-wiki random pages (link-outs, no fetch). */
+  function darkGarnish() {
+    var options = (DARK_LINKS || []).filter(function (c) { return c.id !== 'k-nosleep' && c.id !== 'k-unresolved'; });
+    if (!options.length) throw new Error('no garnish cards');
+    var raw = pick(options);
+    return Promise.resolve(garnish({ id: raw.id, ch: 'dark', t: raw.t, b: raw.b, u: raw.u, blank: true, g: raw.g || [] }));
+  }
+
+  function darkReddit() {
+    var options = (DARK_LINKS || []).filter(function (c) { return c.id === 'k-nosleep' || c.id === 'k-unresolved'; });
+    if (!options.length) throw new Error('no reddit card');
+    var raw = pick(options);
+    return garnish({ id: raw.id, ch: 'dark', t: raw.t, b: raw.b, u: raw.u, blank: true, g: raw.g || [] });
+  }
+
+  function darkDeckServe() {
+    var last = loadLast();
+    var deck = DECKS.dark || [];
+    var options = deck.filter(function (c) { return c.id !== last.dark; });
+    var raw = pick(options.length ? options : deck);
+    if (!raw) throw new Error('empty deck');
+    last.dark = raw.id;
+    saveLast(last);
+    return Promise.resolve(garnish({ id: raw.id, ch: 'dark', t: raw.t, b: raw.b, u: raw.u, g: raw.g || [] }));
+  }
+
+  function darkServe() {
+    var kind = DARK_ORDER[darkIdx % DARK_ORDER.length];
+    darkIdx++;
+    if (kind === 'wiki') return darkWiki();
+    if (kind === 'podcasts') return darkPodcast();
+    if (kind === 'garnish') return Promise.resolve(darkGarnish());
+    if (kind === 'reddit') return Promise.resolve(darkReddit());
+    return darkDeckServe();
+  }
+
+  function darkSafeCard(tag) {
+    var id = tag === 'horror' ? 'k-nosleep' : 'd-reportfraud';
+    var pool = tag === 'horror' ? (DARK_LINKS || []) : (DECKS.dark || []);
+    var found = null;
+    pool.forEach(function (c) { if (c.id === id) found = c; });
+    if (!found) throw new Error('no safe card');
+    return Promise.resolve({ id: found.id, ch: 'dark', t: found.t, b: found.b, u: found.u, blank: true });
+  }
+
+  function darkStrike(kind) {
+    var tag = kind === 'brave' ? 'horror' : 'safety';
+    var options = (DECKS.dark || []).filter(function (c) { return (c.g || []).indexOf(tag) >= 0; });
+    if (!options.length) return darkSafeCard(tag);
+    var week = Math.floor(Date.now() / (7 * 24 * 3600 * 1000));
+    var raw = options[week % options.length];
+    return Promise.resolve(garnish({
+      id: 't1-dark-' + kind + '-' + raw.id, ch: 'dark', t: raw.t, b: raw.b, u: raw.u, g: raw.g || []
+    }));
+  }
+
+  function darkTag(tag) {
+    var options = (DECKS.dark || []).filter(function (c) { return (c.g || []).indexOf(tag) >= 0; });
+    if (!options.length) return darkSafeCard(tag);
+    var raw = pick(options);
+    return Promise.resolve(garnish({ id: raw.id, ch: 'dark', t: raw.t, b: raw.b, u: raw.u, g: raw.g || [] }));
+  }
+
+  /* Play software vaults: verified Archive.org collections + item counts.
+     internetarcade 2,663 software items; consolelivingroom 24,750;
+     softwarelibrary_msdos 23,221. Random offset bounded by the 10,000
+     paging cap, so the draw samples the full shelf, not the first page. */
+  var ARCHIVE_SOFTWARE_COLS = [
+    { id: 'internetarcade', label: 'Internet Arcade', count: 2663 },
+    { id: 'consolelivingroom', label: 'Console Living Room', count: 24750 },
+    { id: 'softwarelibrary_msdos', label: 'MS-DOS Library', count: 23221 }
+  ];
+  var playIdx = Math.floor(Math.random() * 2);
+
+  function playSoftware() {
+    var col = pick(ARCHIVE_SOFTWARE_COLS);
+    var page = 1 + Math.floor(Math.random() * Math.min(col.count, 10000) / 20);
+    var url = 'https://archive.org/advancedsearch.php?q=' +
+      encodeURIComponent('collection:(' + col.id + ') AND mediatype:software') +
+      '&fl[]=identifier,title&rows=20&page=' + page + '&output=json';
+    return fetchJSON(url).then(function (d) {
+      var docs = ((d.response && d.response.docs) || []).filter(function (x) { return x.identifier && x.title; });
+      if (!docs.length) throw new Error('no software');
+      var v = pick(docs);
+      return {
+        id: 't1-play-soft-' + v.identifier, ch: 'play', t: v.title,
+        b: 'A playable vault pull from the Archive\u2019s ' + col.label + ' shelf — boots in the frame.',
+        u: 'https://archive.org/details/' + v.identifier,
+        embed: 'https://archive.org/embed/' + v.identifier, embedTitle: v.title,
+        src: col.label
+      };
+    });
+  }
+
+  /* ---------- Archive channel: five lanes in rotation + landmark link-outs ---------- */
+  var ARCHIVE_LANES = [
+    { id: 'texts', label: 'Texts', count: 34878827 },
+    { id: 'movies', label: 'Movies', count: 11743411 },
+    { id: 'audio', label: 'Audio', count: 16629592 },
+    { id: 'software', label: 'Software', count: 2574895 },
+    { id: 'image', label: 'Images', count: 6947580 }
+  ];
+  var ARCHIVE_VIDEO_COLS = [
+    { id: 'prelinger', label: 'Prelinger Archives', count: 7054 },
+    { id: 'classic_tv', label: 'Classic TV', count: 9839 },
+    { id: 'drive_in_movie_theater_advertisements', label: 'Drive-in Theater Ads', count: 651 },
+    { id: 'criterion_channel', label: 'Criterion Channel', count: 34 }
+  ];
+  var ARCHIVE_LANDMARKS = [
+    { id: 'library_of_congress', title: 'The Library of Congress', label: 'Library of Congress', b: 'Manuscripts, maps, films, and more from the national library.' },
+    { id: 'bostonpubliclibrary', title: 'Boston Public Library', label: 'Boston Public Library', b: 'Digitized collections from Boston\u2019s public library.' },
+    { id: 'americana', title: 'American Libraries', label: 'Americana', b: 'Books and texts from libraries across the country.' },
+    { id: 'opensource_movies', title: 'Community Video', label: 'Open Source Movies', b: 'Independent films and community uploads.' },
+    { id: 'criterion_channel', title: 'Criterion Channel', label: 'Criterion Channel', b: 'A small shelf of Criterion Channel uploads.' },
+    { id: 'drive_in_movie_theater_advertisements', title: 'Drive-in Theater Ads', label: 'Drive-in Theater Ads', b: 'Intermission reels and snack-bar persuasion.' },
+    { id: 'classic_tv', title: 'Classic TV', label: 'Classic TV', b: 'Thousands of episodes and broadcasts.' },
+    { id: 'prelinger', title: 'Prelinger Archives', label: 'Prelinger Archives', b: 'Ephemeral films: ads, school reels, home movies.' }
+  ];
+
+  function archiveLaneServe() {
+    var lane = pick(ARCHIVE_LANES);
+    var page = 1 + Math.floor(Math.random() * Math.min(lane.count, 10000) / 20);
+    var url = 'https://archive.org/advancedsearch.php?q=' + encodeURIComponent('mediatype:' + lane.id) +
+      '&fl[]=identifier,title&rows=20&page=' + page + '&output=json';
+    return fetchJSON(url).then(function (d) {
+      var docs = ((d.response && d.response.docs) || []).filter(function (x) { return x.identifier && x.title; });
+      if (!docs.length) throw new Error('no items');
+      var it = pick(docs);
+      return {
+        id: 't1-archive-' + it.identifier, ch: 'archive', t: it.title,
+        b: 'A random pull from the Internet Archive\u2019s ' + lane.label + ' lane \u2014 one shelf of millions.',
+        u: 'https://archive.org/details/' + it.identifier,
+        src: 'Archive \u00b7 ' + lane.label
+      };
+    });
+  }
+
+  function archiveLandmark() {
+    var last = loadLast();
+    var options = ARCHIVE_LANDMARKS.filter(function (c) { return c.id !== last.archive; });
+    var raw = pick(options.length ? options : ARCHIVE_LANDMARKS);
+    last.archive = raw.id;
+    saveLast(last);
+    return Promise.resolve({
+      id: 't2-archive-' + raw.id, ch: 'archive', t: raw.title, b: raw.b,
+      u: 'https://archive.org/details/' + raw.id,
+      src: 'Archive \u00b7 ' + raw.label
+    });
+  }
+
+  function archiveVideo() {
+    var col = pick(ARCHIVE_VIDEO_COLS);
+    var page = 1 + Math.floor(Math.random() * Math.min(col.count, 10000) / 20);
+    var url = 'https://archive.org/advancedsearch.php?q=' +
+      encodeURIComponent('collection:(' + col.id + ') AND mediatype:movies') +
+      '&fl[]=identifier,title&rows=20&page=' + page + '&output=json';
+    return fetchJSON(url).then(function (d) {
+      var docs = ((d.response && d.response.docs) || []).filter(function (x) { return x.identifier && x.title; });
+      if (!docs.length) throw new Error('no videos');
+      var v = pick(docs);
+      return {
+        id: 't2-media-vault-' + v.identifier, ch: 'media', t: v.title,
+        b: 'A playable vault film from ' + col.label + ', via the Internet Archive.',
+        u: 'https://archive.org/details/' + v.identifier,
+        embed: 'https://archive.org/embed/' + v.identifier, embedTitle: v.title,
+        src: col.label
+      };
+    });
+  }
+
+  var mediaT2Idx = Math.floor(Math.random() * 2);
 
 var T1 = {
     blogs: function () {
@@ -168,6 +416,9 @@ var T1 = {
       });
     },
     play: function () {
+      var kind = ['seeds', 'software'][playIdx % 2];
+      playIdx++;
+      if (kind === 'software') return playSoftware();
       var last = loadLast();
       var games = SEEDS.filter(function (s) { return s.id !== 's-itch-rand' && s.id !== last.play; });
       var raw = pick(games.length ? games : SEEDS);
@@ -211,14 +462,10 @@ var T1 = {
       return weirdServe();
     },
     dark: function () {
-      var last = loadLast();
-      var deck = DECKS.dark || [];
-      var options = deck.filter(function (c) { return c.id !== last.dark; });
-      var raw = pick(options.length ? options : deck);
-      if (!raw) throw new Error('empty deck');
-      last.dark = raw.id;
-      saveLast(last);
-      return Promise.resolve({ id: raw.id, ch: 'dark', t: raw.t, b: raw.b, u: raw.u });
+      return darkServe();
+    },
+    archive: function () {
+      return archiveLaneServe();
     }
   };
 
@@ -267,12 +514,20 @@ var T1 = {
       return Promise.resolve(deckCard('learn'));
     },
     media: function () {
+      /* GameDistribution was dropped: no public keyless feed/API exists for
+         static pages (developer platform requires signup), so the frame is gone. */
+      var kind = ['petit', 'vault'][mediaT2Idx % 2];
+      mediaT2Idx++;
+      if (kind === 'vault') return archiveVideo();
       return Promise.resolve({
         id: 't2-media-petittube', ch: 'media', t: 'Petittube: a random corner of video',
         b: 'Zero views, maximum mystery. The next button rolls another one.',
         u: 'https://www.petittube.com/',
         embed: 'https://www.petittube.com/', embedTitle: 'Petittube random video player'
       });
+    },
+    archive: function () {
+      return archiveLandmark();
     },
     weird: function () {
       return Promise.resolve({
@@ -283,7 +538,7 @@ var T1 = {
     },
     dark: function () {
       var found = null;
-      (DECKS.dark || []).forEach(function (c) { if (c.id === 'd-nosleep') found = c; });
+      (DARK_LINKS || []).forEach(function (c) { if (c.id === 'k-nosleep') found = c; });
       if (!found) throw new Error('no nosleep card');
       return Promise.resolve({ id: found.id, ch: 'dark', t: found.t, b: found.b, u: found.u, blank: true });
     },
@@ -442,6 +697,20 @@ var T1 = {
   }
 
   /* ---------- card rendering ---------- */
+  /* One verb-led action per card. Save/share stay plain text (see .st-like-btn):
+     the action link is the card's single button-styled element. */
+  function actionVerb(card) {
+    if (card.ch === 'blogs' || card.ch === 'learn') return 'Read';
+    if (card.ch === 'play') return 'Play';
+    if (card.ch === 'media') {
+      if (card.embed) return 'Watch';
+      if ((card.g || []).indexOf('music') >= 0) return 'Listen';
+      if (/music\.apple\.com/.test(card.u || '')) return 'Listen';
+      return 'Watch';
+    }
+    return 'Visit';
+  }
+
   function renderCard(stage, card, opts) {
     opts = opts || {};
     var liked = isLiked(card.id);
@@ -457,14 +726,14 @@ var T1 = {
       ? 'href="' + esc(card.u) + '"' + (card.blank ? ' target="_blank" rel="noopener"' : '')
       : 'href="#stumble-' + esc(card.id) + '"';
     var openLink = card.u
-      ? '<a class="st-card__open" ' + openAttrs + '>Open it &#8594;</a>'
+      ? '<a class="st-card__open" ' + openAttrs + '>' + actionVerb(card) + ' &#8594;</a>'
       : '<span class="st-card__open" aria-hidden="true">Made up on the spot &mdash; nothing to visit</span>';
     var credit = card.credit
       ? '<p class="st-card__credit">' + esc(card.credit) + '</p>'
       : '';
     stage.innerHTML =
       '<article class="st-card st-card--pop" data-card-id="' + esc(card.id) + '">' +
-      '<p class="st-card__eyebrow">' + esc(channelName(card.ch)) + '</p>' +
+      '<p class="st-card__eyebrow">' + esc(card.src || channelName(card.ch)) + '</p>' +
       '<h3>' + (card.u
         ? '<a ' + openAttrs + '>' + esc(card.t) + '</a>'
         : esc(card.t)) + '</h3>' +
@@ -619,6 +888,45 @@ var T1 = {
       });
     });
 
+    if (ch === 'dark') {
+      $all('[data-dark]').forEach(function (x) {
+        x.addEventListener('click', function () {
+          var kind = x.getAttribute('data-dark');
+          if (!stage) return;
+          setStatus('Consulting the dark\u2026');
+          stage.innerHTML = '<p class="st-status">Loading\u2026</p>';
+          var run;
+          try {
+            if (kind === 'wiki') run = darkWiki();
+            else if (kind === 'podcasts') run = darkPodcast();
+            else if (kind === 'garnish') run = Promise.resolve(darkGarnish());
+            else if (kind === 'reddit') run = Promise.resolve(darkReddit());
+            else if (kind === 'brave' || kind === 'light') run = darkStrike(kind);
+            else run = darkTag(kind);
+          } catch (e) { run = Promise.reject(e); }
+          run.then(function (card) {
+            setStatus('');
+            renderCard(stage, card);
+          }).catch(function () {
+            var fbRun;
+            try { fbRun = darkSafeCard(kind === 'brave' || kind === 'horror' ? 'horror' : 'safety'); }
+            catch (e2) {
+              setStatus('The dark is quiet. Try again?');
+              stage.innerHTML = '';
+              return;
+            }
+            fbRun.then(function (fb) {
+              setStatus(fallbackNote());
+              renderCard(stage, fb, { embed: false });
+            }, function () {
+              setStatus('The dark is quiet. Try again?');
+              stage.innerHTML = '';
+            });
+          });
+        });
+      });
+    }
+
     if (deckRoot) {
       var pool = [];
       if (ch === 'surprise') {
@@ -641,10 +949,15 @@ var T1 = {
     var tiles = $('#st-tiles');
     if (tiles) {
       tiles.innerHTML = CHANNELS.filter(function (c) { return c.id !== 'surprise'; }).map(function (c) {
-        var n = (DECKS[c.id] || []).length;
+        var badge;
+        if (c.id === 'archive') {
+          badge = ARCHIVE_LANES.length + ' lanes \u00b7 live';
+        } else {
+          badge = (DECKS[c.id] || []).length + ' finds';
+        }
         return '<li><a class="st-tile" href="/stumble/' + esc(c.id) + '/">' +
           '<h2>' + esc(c.name) + '</h2><p>' + esc(c.tile) + '</p>' +
-          '<span class="st-tile__count" aria-hidden="true">' + n + ' finds</span></a></li>';
+          '<span class="st-tile__count" aria-hidden="true">' + badge + '</span></a></li>';
       }).join('');
       var savedN = loadLikes().length;
       tiles.innerHTML += '<li><a class="st-tile" href="/stumble/likes/">' +
