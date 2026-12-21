@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is It Slop If Nobody Can Tell? &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="AI output is supposedly flooding the world with slop — but is it actually getting better, is it getting harder to spot, or both?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/slop-blindness/" />
+  <meta property="og:title" content="Is It Slop If Nobody Can Tell? &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Blind human preference, machine detectability, and stylistic fingerprints — three panels on AI writing." />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/slop-blindness/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Is It Slop If Nobody Can Tell?</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> AI output is supposedly flooding the world with "slop" — but is it actually getting better, is it getting harder to spot, or both? And can either trend be measured? (Prompted by Shub's "Slop Blindness", shub.club, Dec 17 2026, whose argument is that slop is easy for him to spot but invisible to many peers — and that slop really means an absence of effort, not "made by AI".)</p>
+      <p>This page measures the three things that <em>can</em> be measured — blind human preference, machine detectability, and stylistic fingerprints — in three panels. The conclusion it cannot escape is in the limits: effort leaves no column in any dataset.</p>
+      <section class="dfd-chart" aria-label="Panel 1: Arena Elo climb">
+        <h2>Panel 1 — Arena Elo climb</h2>
+        <p class="dfd-chart__sub">Median Arena Elo of new models per half-year, 2023 H1 to 2025 H1. Select a half-year for its detail.</p>
+        <div id="dfd-main1"></div>
+        <div id="dfd-detail1"></div>
+        <div class="dfd-controls" id="dfd-controls1"></div>
+      </section>
+      <section class="dfd-chart" aria-label="Panel 2: per-model detector accuracy">
+        <h2>Panel 2 — Per-model detector accuracy</h2>
+        <p class="dfd-chart__sub">One fixed detector, balanced accuracy per generating model. Click a bar or select a model for its detail.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/12-slop-blindness.png" alt="Per-model detector accuracy chart" loading="lazy" />
+        </div>
+        <div id="dfd-main2"></div>
+        <div id="dfd-detail2"></div>
+        <div class="dfd-controls" id="dfd-controls2"></div>
+      </section>
+      <section class="dfd-chart" aria-label="Panel 3: PubMed marker-word series">
+        <h2>Panel 3 — PubMed marker-word series</h2>
+        <p class="dfd-chart__sub">Marker words per 100,000 PubMed abstracts, 2010–2024. Select a word to redraw the series.</p>
+        <div id="dfd-main3"></div>
+        <div id="dfd-detail3"></div>
+        <div class="dfd-controls" id="dfd-controls3"></div>
+      </section>
+<section aria-label="The datasets">
+<h2>The datasets</h2>
+<p><strong>Panel 1 — "Best AI Models 2026" (Kaggle, CC0).</strong> One row per LLM — <strong>290 rows</strong> as downloaded (the dataset title says 286; the real count is 290) — with release dates and an <code>arena_elo</code> column: LMSYS Chatbot Arena ratings, which come from blind A/B human preference votes.</p>
+<p><strong>Panel 2 — MAGE (Hugging Face, Apache 2.0).</strong> "Machine-generated Text Detection in the Wild" (Li et al., arXiv:2305.13242): 436,606 human and machine texts across the train/validation/test splits, spanning Reddit arguments, reviews, news, QA, stories, abstracts and more. Every machine text's <code>src</code> field names its domain, generation mode, and generating model — 27 generators in the test split's main mode, from GPT-J (2021) to GPT-3.5 Turbo and Llama (2023), plus an out-of-distribution GPT-4 set. (The source data spells one model "gpt-3.5-trubo"; labels were normalised in this build and the typo is the dataset's, not ours.)</p>
+<p><strong>Panel 3 — PubMed via NCBI E-utilities (public data).</strong> Counts of marker words in PubMed titles/abstracts by publication year, 2010–2024, pulled from NCBI's public API on Dec 21 2026 — the same fingerprint Kobak et al. (Science Advances, 2025) used to estimate that at least 13.5% of 2024 abstracts were LLM-processed.</p>
+</section>
+<section aria-label="How each panel was computed">
+<h2>How each panel was computed</h2>
+<p><strong>Panel 1.</strong> All 290 models plotted by release date against their Arena Elo. Models released before 2023 are flagged as estimates — Chatbot Arena did not exist before 2023, so their Elo values are necessarily curator-imputed, not measured. The trend line is the median Elo of Arena-era models (2023 onward) per half-year.</p>
+<p><strong>Panel 2.</strong> Butler trained <strong>one</strong> deliberately modest detector and froze it: TF-IDF word n-grams (1–2 grams, vocabulary capped at 50,000 features, sublinear TF, min_df 2) feeding a logistic regression (C = 1.0, lbfgs, max 1,000 iterations), trained once on a balanced sample of 40,000 texts (20,000 human / 20,000 machine, seed 42) drawn from MAGE's <em>train</em> split. It was then evaluated only on the held-out <em>test</em> split. Generation mode is held constant: the headline table uses <strong>continuation</strong> mode only (the dominant mode, 24,226 of 28,078 parsed machine rows), so "model" is never confounded with "mode". Per-model accuracy is <em>balanced accuracy</em> — the average of that model's machine-detection rate and the detector's accuracy on all 30,265 human test texts (62.4%). The hero chart is this table.</p>
+<p><strong>Panel 3.</strong> For each year, E-utilities <code>esearch</code> counts for each marker word in Title/Abstract, divided by all PubMed records indexed that year, expressed per 100,000 abstracts. Two ordinary academic connectives ("moreover", "furthermore") were counted the same way as controls.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Panel 1 — the typical model really is climbing.</strong> Median Arena Elo of new models rose from <strong>1,348 (first half of 2023) to 1,450 (first half of 2025)</strong> — at which point the median model sits at this dataset's 1,450 ceiling. The share of new models at the ceiling rose from 9% to 65% over the same span. Blind human preference, as far as this dataset records it, keeps moving up.</li>
+<li><strong>Panel 2 — detectability does not slide the way the story expects.</strong> Per-model balanced accuracy spans only <strong>59% (FLAN-T5 Large) to 76% (BLOOM 7B)</strong> — a narrow band, and it is <em>not</em> ordered by model strength or era. GPT-3.5 Turbo, the strongest mainstream generator in the testbed, is one of the <strong>easiest</strong> to catch (73% balanced accuracy; 84% of its texts flagged), while the hardest texts come from 2022's instruction-tuned FLAN-T5 family (59–61%) and the largest Llama (65B, 62%). Within families there are hints of a slide — Llama gets slightly harder to catch as it grows (64% → 62% from 7B to 65B) — but across models, "newer and better" does not mean "harder to spot" in this data.</li>
+<li><strong>Panel 2 — the detector's real failure is accusing humans.</strong> It flags <strong>37.6% of human writing as machine-generated</strong>. A detector this weak doesn't just miss AI text; it manufactures false "slop" accusations against people. And paraphrasing didn't hide GPT-4 from it: out-of-distribution GPT-4 texts were caught at 72.5%, and GPT-4-<em>paraphrased</em> texts at 73.1% — no change. (Human texts paraphrased by GPT-4 were flagged 62.9% of the time.)</li>
+<li><strong>Panel 3 — the fingerprint exploded anyway.</strong> "Delve"-family words (delve/delves/delving/delved) went from <strong>34.7 per 100,000 abstracts in 2022 to 592.9 in 2024 — a 17× jump in two years</strong> (and 107× the 2010 rate of 5.5). The control words did nothing comparable: "moreover" was flat (5,663 → 5,529) and "furthermore" rose modestly (5,998 → 7,577). Whatever is hard to detect sentence-by-sentence is unmistakable in aggregate word frequencies — consistent with Kobak et al.'s estimate that ≥13.5% of 2024 abstracts were LLM-processed.</li>
+<li><strong>The honest conclusion.</strong> By every measurable signal, AI text is simultaneously getting <em>better</em> (Panel 1) and leaving <em>bigger statistical fingerprints</em> (Panel 3), while per-text detectability (Panel 2) is already poor and doesn't track model quality in any clean way. None of these signals measures "slop" as Shub defines it — effort and care leave no column. What the data supports is narrower and stranger: "slop" is becoming a question about provenance and effort, not about visible quality — because visible quality is exactly what the numbers say is improving.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Text only.</strong> Every panel is about written text. Nothing here says anything about AI images, web design, or the "brown rounded-corner websites" of the original essay.</li>
+<li><strong>One detector, deliberately modest.</strong> Panel 2's numbers are one TF-IDF + logistic-regression baseline's numbers — a stronger (or differently trained) detector would score differently. The point is the <em>pattern across models for a fixed detector</em>, not state-of-the-art detection. Its 62.4% accuracy on human texts is part of the result, not a footnote to hide.</li>
+<li><strong>MAGE is a 2023-era testbed.</strong> Its newest generators are GPT-3.5-generation (plus the GPT-4 out-of-distribution set). There are no GPT-4-class-or-later models in the main splits, so Panel 2 cannot speak to 2025–26 frontier models.</li>
+<li><strong>Panel 1's scale is the dataset's, not LMSYS's raw scale.</strong> This dataset compresses Elo into 700–1,450 with a hard ceiling at 1,450 (91 of 290 models sit exactly on it), so the frontier's lead over the pack is understated; GPT-3.5 Turbo appears here at 1,365, not the ~1,000 anchor sometimes quoted from early Arena reporting. Pre-2023 Elo values are curator estimates, flagged per model in the drilldown data.</li>
+<li><strong>Panel 3 counts words, not authorship.</strong> A marker-word surge is population-level evidence of LLM influence on writing style (Kobak et al.'s method), not proof about any individual abstract; counts are as returned by NCBI E-utilities on Dec 21 2026 and indexing changes could shift them slightly.</li>
+<li><strong>"Slop" itself is unmeasured.</strong> No dataset here — or anywhere in this gallery — has a column for effort, care, or intent. The page's title question stays open by design; what closed is the easier assumption that better AI output and undetectable AI output are the same trend. In this data, they aren't.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit (Panel 1): "Best AI Models 2026 — 286 LLMs Compared" by Berat Erol ÇELİK (beraterolelk) — Kaggle: <a href="https://www.kaggle.com/datasets/beraterolelk/best-ai-models-2026-286-llms-compared">https://www.kaggle.com/datasets/beraterolelk/best-ai-models-2026-286-llms-compared</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Arena Elo originates from LMSYS Chatbot Arena.</p>
+<p>Credit (Panel 2): MAGE — "Machine-generated Text Detection in the Wild" by Yafu Li et al. (arXiv:2305.13242) — Hugging Face: <a href="https://huggingface.co/datasets/yaful/MAGE">https://huggingface.co/datasets/yaful/MAGE</a> — License: Apache 2.0 (<a href="https://www.apache.org/licenses/LICENSE-2.0">https://www.apache.org/licenses/LICENSE-2.0</a>). The detector was designed, trained, and evaluated by Butler for this page; its per-model results are Butler's own computation, not part of the MAGE dataset or paper.</p>
+<p>Credit (Panel 3): PubMed / NCBI E-utilities (public data, U.S. National Library of Medicine). Reference study: Kobak et al., "Delving into ChatGPT usage in academic writing through excess vocabulary", Science Advances (2025). Word counts computed by Butler via the NCBI E-utilities API.</p>
+<p>Chart computed from the datasets by Butler — the figures are aggregates and model evaluations calculated from the data, which changes the form of the original datasets.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/wow-twitch-audience/">&larr; World of Warcraft on Twitch</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  var pct1 = function (x) { return (x * 100).toFixed(1) + '%'; };
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+
+    /* Panel 1 — half-year median Elo climb */
+    var halves = D.panel1_half_year;
+    var p1main = document.getElementById('dfd-main1');
+    var p1detail = document.getElementById('dfd-detail1');
+    var p1controls = document.getElementById('dfd-controls1');
+    DFD.line(p1main, halves.map(function (h) { return { x: h.period, y: h.median_elo }; }), { unit: 'Elo' });
+    function show1(i) {
+      var h = halves[i];
+      DFD.panelAppend(p1detail, h.period + ' new models', [
+        ['Models', DFD.fmt(h.n)],
+        ['Median Elo', DFD.fmt(h.median_elo)],
+        ['Mean Elo', DFD.fmt(h.mean_elo)],
+        ['Share at ceiling', h.share_at_cap_pct + '%'],
+        ['Best model', h.best_model + ' (' + DFD.fmt(h.best_elo) + ')']
+      ]);
+    }
+    DFD.select(p1controls, 'Half-year:', halves.map(function (h) { return { value: h.period, text: h.period }; }), function (v) {
+      show1(halves.map(function (h) { return h.period; }).indexOf(v));
+    }, 'dfd-sel1');
+    DFD.reset(p1controls, 'Show climb', function () { DFD.clear(p1detail); });
+
+    /* Panel 2 — per-model detector accuracy (hero) */
+    var models = D.panel2_per_model;
+    var spec = D.panel2_human_specificity;
+    var ood = D.panel2_ood_gpt4;
+    var p2main = document.getElementById('dfd-main2');
+    var p2detail = document.getElementById('dfd-detail2');
+    var p2controls = document.getElementById('dfd-controls2');
+    function show2(i) {
+      var m = models[i];
+      DFD.panelAppend(p2detail, m.model, [
+        ['Balanced accuracy', pct1(m.balanced_accuracy)],
+        ['Machine recall', pct1(m.machine_recall) + ' of its texts flagged'],
+        ['Test texts', DFD.fmt(m.n)],
+        ['Release year', String(m.release_year)],
+        ['Human specificity (all models)', pct1(spec) + ' — detector flags ' + pct1(1 - spec) + ' of human writing'],
+        ['Out-of-distribution GPT-4', pct1(ood.direct.pooled_machine_recall.rate) + ' caught direct, ' + pct1(ood.paraphrased.pooled_machine_recall.rate) + ' caught paraphrased (pooled)']
+      ]);
+    }
+    DFD.barH(p2main, models.map(function (m) {
+      return { label: m.model, value: m.balanced_accuracy * 100, title: pct1(m.balanced_accuracy) + ' balanced accuracy, recall ' + pct1(m.machine_recall) + ', n=' + m.n };
+    }), { unit: '%', digits: 1, onSelect: function (i) { show2(i); } });
+    DFD.select(p2controls, 'Model:', models.map(function (m) { return { value: m.model_key, text: m.model }; }), function (v) {
+      show2(models.map(function (m) { return m.model_key; }).indexOf(v));
+    }, 'dfd-sel2');
+    DFD.reset(p2controls, 'Show all models', function () { DFD.clear(p2detail); });
+
+    /* Panel 3 — PubMed marker-word series */
+    var P3 = D.panel3_series, PY = P3.years;
+    var words = [
+      { key: 'delve_family', label: 'delve family' },
+      { key: 'delve', label: 'delve' },
+      { key: 'underscoring', label: 'underscoring' },
+      { key: 'showcasing', label: 'showcasing' },
+      { key: 'intricacies', label: 'intricacies' },
+      { key: 'pivotal', label: 'pivotal' },
+      { key: 'moreover_control', label: 'moreover (control)' },
+      { key: 'furthermore_control', label: 'furthermore (control)' }
+    ];
+    var p3main = document.getElementById('dfd-main3');
+    var p3detail = document.getElementById('dfd-detail3');
+    var p3controls = document.getElementById('dfd-controls3');
+    function draw3(key) {
+      DFD.line(p3main, PY.map(function (y) { return { x: String(y), y: P3.rate_per_100k[key][String(y)] }; }), { unit: 'per 100k', digits: 1 });
+    }
+    function show3(key, label) {
+      var r = P3.rate_per_100k[key];
+      var jump = (r['2024'] / r['2022']).toFixed(1);
+      DFD.panelAppend(p3detail, label, [
+        ['2022', DFD.fmt(r['2022']) + ' per 100k'],
+        ['2024', DFD.fmt(r['2024']) + ' per 100k'],
+        ['Change 2022 to 2024', jump + 'x']
+      ]);
+    }
+    draw3('delve_family');
+    DFD.select(p3controls, 'Word:', words.map(function (w) { return { value: w.key, text: w.label }; }), function (v) {
+      var w = null;
+      words.forEach(function (x) { if (x.key === v) w = x; });
+      if (w) { draw3(w.key); DFD.clear(p3detail); show3(w.key, w.label); }
+    }, 'dfd-sel3');
+    DFD.reset(p3controls, 'Show delve family', function () { draw3('delve_family'); DFD.clear(p3detail); });
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls2'), 'Interactive charts need the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>

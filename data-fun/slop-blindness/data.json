@@ -1,0 +1,3003 @@
+{
+  "chart": "12-slop-blindness",
+  "slug": "slop-blindness",
+  "basis": "Multi-panel entry. Panel 1: all 290 rows of beraterolelk/best-ai-models-2026 (CC0); pre-2023 Elo is curator-estimated (Arena did not exist) and flagged per model. Panel 2: one fixed TF-IDF + logistic-regression detector trained by Butler on a balanced 40k sample of the MAGE train split (seed 42), evaluated per generating model on the held-out MAGE test split with generation mode held constant (continuation); per-model accuracy is balanced accuracy against all 30,265 test-split human texts (specificity 0.6238). Panel 3: PubMed Title/Abstract counts via NCBI E-utilities, computed Dec 21 2026.",
+  "panel1_models": [
+    {
+      "name": "GPT-1",
+      "release": "2018-06",
+      "release_decimal": 2018.458,
+      "arena_elo": 1187.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "GPT-2 Small",
+      "release": "2019-02",
+      "release_decimal": 2019.125,
+      "arena_elo": 1169.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "GPT-2 XL",
+      "release": "2019-11",
+      "release_decimal": 2019.875,
+      "arena_elo": 1181.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "GPT-3 (davinci)",
+      "release": "2020-06",
+      "release_decimal": 2020.458,
+      "arena_elo": 1161.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "GPT-3 Ada",
+      "release": "2020-06",
+      "release_decimal": 2020.458,
+      "arena_elo": 1222.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "GPT-3 Babbage",
+      "release": "2020-06",
+      "release_decimal": 2020.458,
+      "arena_elo": 1234.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "GPT-3 Curie",
+      "release": "2020-06",
+      "release_decimal": 2020.458,
+      "arena_elo": 1263.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "text-davinci-002",
+      "release": "2022-01",
+      "release_decimal": 2022.042,
+      "arena_elo": 1358.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "text-davinci-003",
+      "release": "2022-11",
+      "release_decimal": 2022.875,
+      "arena_elo": 1364.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "code-davinci-002",
+      "release": "2021-08",
+      "release_decimal": 2021.625,
+      "arena_elo": 1356.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "GPT-3.5 Turbo",
+      "release": "2022-11",
+      "release_decimal": 2022.875,
+      "arena_elo": 1365.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "GPT-3.5 Turbo 16K",
+      "release": "2023-06",
+      "release_decimal": 2023.458,
+      "arena_elo": 1380.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-3.5 Turbo Instruct",
+      "release": "2023-09",
+      "release_decimal": 2023.708,
+      "arena_elo": 1387.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4",
+      "release": "2023-03",
+      "release_decimal": 2023.208,
+      "arena_elo": 1450.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4 32K",
+      "release": "2023-03",
+      "release_decimal": 2023.208,
+      "arena_elo": 1450.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4 Turbo",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1424.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4 Vision",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1450.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4o",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4o mini",
+      "release": "2024-07",
+      "release_decimal": 2024.542,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4o Audio",
+      "release": "2024-10",
+      "release_decimal": 2024.792,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4o Realtime",
+      "release": "2024-10",
+      "release_decimal": 2024.792,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4.1",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4.1 mini",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1419.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-4.1 nano",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1352.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "o1",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "o1-mini",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "o1-preview",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "o1-pro",
+      "release": "2024-12",
+      "release_decimal": 2024.958,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "o3",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "o3-mini",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "o4-mini",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude Instant 1",
+      "release": "2023-03",
+      "release_decimal": 2023.208,
+      "arena_elo": 1367.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude Instant 1.2",
+      "release": "2023-08",
+      "release_decimal": 2023.625,
+      "arena_elo": 1381.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude 2",
+      "release": "2023-07",
+      "release_decimal": 2023.542,
+      "arena_elo": 1441.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude 2.1",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1450.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude 3 Haiku",
+      "release": "2024-03",
+      "release_decimal": 2024.208,
+      "arena_elo": 1367.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude 3 Sonnet",
+      "release": "2024-03",
+      "release_decimal": 2024.208,
+      "arena_elo": 1425.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude 3 Opus",
+      "release": "2024-03",
+      "release_decimal": 2024.208,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude 3.5 Haiku",
+      "release": "2024-11",
+      "release_decimal": 2024.875,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude 3.5 Sonnet v1",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude 3.5 Sonnet",
+      "release": "2024-10",
+      "release_decimal": 2024.792,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude 3.7 Sonnet",
+      "release": "2025-02",
+      "release_decimal": 2025.125,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude Opus 4",
+      "release": "2025-05",
+      "release_decimal": 2025.375,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude Sonnet 4.6",
+      "release": "2025-06",
+      "release_decimal": 2025.458,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "BERT Base",
+      "release": "2018-10",
+      "release_decimal": 2018.792,
+      "arena_elo": 1145.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "BERT Large",
+      "release": "2018-10",
+      "release_decimal": 2018.792,
+      "arena_elo": 1133.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "T5-11B",
+      "release": "2019-10",
+      "release_decimal": 2019.792,
+      "arena_elo": 1220.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "Flan-T5 XXL",
+      "release": "2022-10",
+      "release_decimal": 2022.792,
+      "arena_elo": 1206.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "Flan-UL2",
+      "release": "2023-03",
+      "release_decimal": 2023.208,
+      "arena_elo": 1382.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "PaLM 1 (540B)",
+      "release": "2022-04",
+      "release_decimal": 2022.292,
+      "arena_elo": 1450.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "PaLM 2",
+      "release": "2023-05",
+      "release_decimal": 2023.375,
+      "arena_elo": 1361.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "PaLM 2 Bison",
+      "release": "2023-05",
+      "release_decimal": 2023.375,
+      "arena_elo": 1316.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "PaLM 2 Unicorn",
+      "release": "2023-05",
+      "release_decimal": 2023.375,
+      "arena_elo": 1450.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 1.0 Nano",
+      "release": "2023-12",
+      "release_decimal": 2023.958,
+      "arena_elo": 1212.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 1.0 Pro",
+      "release": "2023-12",
+      "release_decimal": 2023.958,
+      "arena_elo": 1353.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 1.0 Ultra",
+      "release": "2024-02",
+      "release_decimal": 2024.125,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 1.5 Flash-8B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1356.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 1.5 Flash",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1448.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 1.5 Pro",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 2.0 Flash",
+      "release": "2025-02",
+      "release_decimal": 2025.125,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 2.0 Flash-Thinking",
+      "release": "2025-02",
+      "release_decimal": 2025.125,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 2.0 Flash-Lite",
+      "release": "2025-02",
+      "release_decimal": 2025.125,
+      "arena_elo": 1367.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 2.0 Pro",
+      "release": "2025-03",
+      "release_decimal": 2025.208,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 2.5 Flash",
+      "release": "2025-05",
+      "release_decimal": 2025.375,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 2.5 Pro",
+      "release": "2025-05",
+      "release_decimal": 2025.375,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemma 2B",
+      "release": "2024-02",
+      "release_decimal": 2024.125,
+      "arena_elo": 1231.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemma 7B",
+      "release": "2024-02",
+      "release_decimal": 2024.125,
+      "arena_elo": 1346.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemma 2 2B",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1221.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemma 2 9B",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1393.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemma 2 27B",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemma 3 1B",
+      "release": "2025-03",
+      "release_decimal": 2025.208,
+      "arena_elo": 1239.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemma 3 4B",
+      "release": "2025-03",
+      "release_decimal": 2025.208,
+      "arena_elo": 1326.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemma 3 12B",
+      "release": "2025-03",
+      "release_decimal": 2025.208,
+      "arena_elo": 1348.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemma 3 27B",
+      "release": "2025-03",
+      "release_decimal": 2025.208,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "CodeGemma 7B",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1344.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "OPT 125M",
+      "release": "2022-05",
+      "release_decimal": 2022.375,
+      "arena_elo": 1128.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "OPT 1.3B",
+      "release": "2022-05",
+      "release_decimal": 2022.375,
+      "arena_elo": 1222.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "OPT 6.7B",
+      "release": "2022-05",
+      "release_decimal": 2022.375,
+      "arena_elo": 1249.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "OPT 30B",
+      "release": "2022-05",
+      "release_decimal": 2022.375,
+      "arena_elo": 1220.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "OPT 66B",
+      "release": "2022-05",
+      "release_decimal": 2022.375,
+      "arena_elo": 1230.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "Llama 1 7B",
+      "release": "2023-02",
+      "release_decimal": 2023.125,
+      "arena_elo": 1202.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 1 13B",
+      "release": "2023-02",
+      "release_decimal": 2023.125,
+      "arena_elo": 1348.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 1 30B",
+      "release": "2023-02",
+      "release_decimal": 2023.125,
+      "arena_elo": 1337.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 1 65B",
+      "release": "2023-02",
+      "release_decimal": 2023.125,
+      "arena_elo": 1367.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 2 7B",
+      "release": "2023-07",
+      "release_decimal": 2023.542,
+      "arena_elo": 1226.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 2 7B Chat",
+      "release": "2023-07",
+      "release_decimal": 2023.542,
+      "arena_elo": 1211.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 2 13B",
+      "release": "2023-07",
+      "release_decimal": 2023.542,
+      "arena_elo": 1357.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 2 13B Chat",
+      "release": "2023-07",
+      "release_decimal": 2023.542,
+      "arena_elo": 1372.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 2 70B",
+      "release": "2023-07",
+      "release_decimal": 2023.542,
+      "arena_elo": 1384.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 2 70B Chat",
+      "release": "2023-07",
+      "release_decimal": 2023.542,
+      "arena_elo": 1347.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "CodeLlama 7B",
+      "release": "2023-08",
+      "release_decimal": 2023.625,
+      "arena_elo": 1369.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "CodeLlama 13B",
+      "release": "2023-08",
+      "release_decimal": 2023.625,
+      "arena_elo": 1405.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "CodeLlama 34B",
+      "release": "2023-08",
+      "release_decimal": 2023.625,
+      "arena_elo": 1450.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "CodeLlama 70B",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1424.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3 8B",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1339.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3 8B Instruct",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1360.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3 70B",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1416.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3 70B Instruct",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3.1 8B",
+      "release": "2024-07",
+      "release_decimal": 2024.542,
+      "arena_elo": 1345.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3.1 70B",
+      "release": "2024-07",
+      "release_decimal": 2024.542,
+      "arena_elo": 1433.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3.1 405B",
+      "release": "2024-07",
+      "release_decimal": 2024.542,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3.2 1B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1220.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3.2 3B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1240.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3.2 11B Vision",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1337.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3.2 90B Vision",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1445.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 3.3 70B",
+      "release": "2024-12",
+      "release_decimal": 2024.958,
+      "arena_elo": 1433.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 4 Scout",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1449.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 4 Maverick",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Llama 4 Behemoth",
+      "release": "2025-07",
+      "release_decimal": 2025.542,
+      "arena_elo": 1450.0,
+      "era": "Latest Gen (H2 2025+)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-Coder 1.3B",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1433.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-Coder 6.7B",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1376.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-Coder 33B",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1417.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-Coder-V2",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-V1 67B",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-V2",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1405.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-V2.5",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1447.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-V3",
+      "release": "2024-12",
+      "release_decimal": 2024.958,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-R1-Zero",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-R1",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-R1 Distill 7B",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-R1 Distill 14B",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-R1 Distill 32B",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-R1 Distill 70B",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-R2",
+      "release": "2025-05",
+      "release_decimal": 2025.375,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-Prover-V1.5",
+      "release": "2024-08",
+      "release_decimal": 2024.625,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek-Janus Pro 7B",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mistral 7B v0.1",
+      "release": "2023-09",
+      "release_decimal": 2023.708,
+      "arena_elo": 1345.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mistral 7B Instruct v0.2",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1357.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mixtral 8x7B",
+      "release": "2023-12",
+      "release_decimal": 2023.958,
+      "arena_elo": 1440.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mixtral 8x7B Instruct",
+      "release": "2023-12",
+      "release_decimal": 2023.958,
+      "arena_elo": 1425.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mixtral 8x22B",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mistral Large v1",
+      "release": "2024-02",
+      "release_decimal": 2024.125,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mistral Large 2",
+      "release": "2024-07",
+      "release_decimal": 2024.542,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mistral Nemo 12B",
+      "release": "2024-07",
+      "release_decimal": 2024.542,
+      "arena_elo": 1371.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Codestral 22B",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1442.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Codestral Mamba 7B",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1367.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mistral Small 3",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1346.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mistral Medium 3",
+      "release": "2025-05",
+      "release_decimal": 2025.375,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Pixtral 12B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1343.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Pixtral Large 124B",
+      "release": "2024-11",
+      "release_decimal": 2024.875,
+      "arena_elo": 1435.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Ministral 3B",
+      "release": "2024-10",
+      "release_decimal": 2024.792,
+      "arena_elo": 1228.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Ministral 8B",
+      "release": "2024-10",
+      "release_decimal": 2024.792,
+      "arena_elo": 1344.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Mistral 7B v0.3",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1375.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen 7B",
+      "release": "2023-08",
+      "release_decimal": 2023.625,
+      "arena_elo": 1381.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen 14B",
+      "release": "2023-09",
+      "release_decimal": 2023.708,
+      "arena_elo": 1366.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen 72B",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1450.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen1.5 7B",
+      "release": "2024-02",
+      "release_decimal": 2024.125,
+      "arena_elo": 1350.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen1.5 14B",
+      "release": "2024-02",
+      "release_decimal": 2024.125,
+      "arena_elo": 1361.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen1.5 72B",
+      "release": "2024-02",
+      "release_decimal": 2024.125,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen1.5 110B",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2 7B",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1360.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2 72B",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1440.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2-Math 72B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2.5-Coder 7B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2.5-Coder 32B",
+      "release": "2024-11",
+      "release_decimal": 2024.875,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2.5 7B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1422.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2.5 14B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1421.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2.5 32B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1429.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2.5 72B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2.5-Max",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen3 0.5B",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1237.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen3 1.7B",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1238.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen3 4B",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1377.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen3 8B",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1353.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen3 14B",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1448.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen3 32B",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen3 30B-A3B",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen3 235B-A22B",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Grok-1",
+      "release": "2024-03",
+      "release_decimal": 2024.208,
+      "arena_elo": 1369.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Grok-1.5 Vision",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1354.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Grok-2",
+      "release": "2024-08",
+      "release_decimal": 2024.625,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Grok-2 mini",
+      "release": "2024-08",
+      "release_decimal": 2024.625,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Grok-3",
+      "release": "2025-02",
+      "release_decimal": 2025.125,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Grok-3 mini",
+      "release": "2025-02",
+      "release_decimal": 2025.125,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-1",
+      "release": "2023-06",
+      "release_decimal": 2023.458,
+      "arena_elo": 1373.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-1.5",
+      "release": "2023-09",
+      "release_decimal": 2023.708,
+      "arena_elo": 1351.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-2",
+      "release": "2023-12",
+      "release_decimal": 2023.958,
+      "arena_elo": 1378.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-3-mini 3.8B",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1353.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-3-small 7B",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1342.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-3-medium 14B",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1349.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-3.5-mini",
+      "release": "2024-08",
+      "release_decimal": 2024.625,
+      "arena_elo": 1379.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-3.5-MoE",
+      "release": "2024-08",
+      "release_decimal": 2024.625,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-3.5-vision",
+      "release": "2024-08",
+      "release_decimal": 2024.625,
+      "arena_elo": 1375.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-4",
+      "release": "2024-12",
+      "release_decimal": 2024.958,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-4-Mini",
+      "release": "2025-02",
+      "release_decimal": 2025.125,
+      "arena_elo": 1366.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phi-4-Multimodal",
+      "release": "2025-02",
+      "release_decimal": 2025.125,
+      "arena_elo": 1336.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "ChatGLM-6B",
+      "release": "2023-03",
+      "release_decimal": 2023.208,
+      "arena_elo": 1379.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "ChatGLM2-6B",
+      "release": "2023-06",
+      "release_decimal": 2023.458,
+      "arena_elo": 1341.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "ChatGLM3-6B",
+      "release": "2023-10",
+      "release_decimal": 2023.792,
+      "arena_elo": 1355.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GLM-4",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GLM-4-Plus",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GLM-4-Air",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1390.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Baichuan 7B",
+      "release": "2023-06",
+      "release_decimal": 2023.458,
+      "arena_elo": 1346.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Baichuan2-7B",
+      "release": "2023-09",
+      "release_decimal": 2023.708,
+      "arena_elo": 1345.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Baichuan2-13B",
+      "release": "2023-09",
+      "release_decimal": 2023.708,
+      "arena_elo": 1398.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Baichuan3",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1441.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "InternLM 7B",
+      "release": "2023-07",
+      "release_decimal": 2023.542,
+      "arena_elo": 1358.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "InternLM 20B",
+      "release": "2023-09",
+      "release_decimal": 2023.708,
+      "arena_elo": 1379.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "InternLM2 20B",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "InternLM2.5 7B",
+      "release": "2024-07",
+      "release_decimal": 2024.542,
+      "arena_elo": 1351.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Kimi k1.5",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Kimi k2",
+      "release": "2025-05",
+      "release_decimal": 2025.375,
+      "arena_elo": 1450.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Moonshot v1 8K",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1449.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Moonshot v1 128K",
+      "release": "2024-03",
+      "release_decimal": 2024.208,
+      "arena_elo": 1445.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Yi 6B",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1349.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Yi 34B",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1412.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Yi-1.5 9B",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1384.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Yi-Lightning",
+      "release": "2024-10",
+      "release_decimal": 2024.792,
+      "arena_elo": 1351.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Yi-VL 34B",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1423.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "MiniMax Text-01",
+      "release": "2025-01",
+      "release_decimal": 2025.042,
+      "arena_elo": 1450.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Hunyuan-Large",
+      "release": "2024-11",
+      "release_decimal": 2024.875,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Spark Pro",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Step-1 (310B)",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "ERNIE 4.5",
+      "release": "2025-04",
+      "release_decimal": 2025.292,
+      "arena_elo": 1449.0,
+      "era": "SOTA Arms Race (Q2 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Doubao Pro 256K",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1427.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Command",
+      "release": "2022-11",
+      "release_decimal": 2022.875,
+      "arena_elo": 1347.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "Command Light",
+      "release": "2022-11",
+      "release_decimal": 2022.875,
+      "arena_elo": 1394.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "Command R",
+      "release": "2024-03",
+      "release_decimal": 2024.208,
+      "arena_elo": 1332.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Command R+",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1331.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Command A (111B)",
+      "release": "2025-03",
+      "release_decimal": 2025.208,
+      "arena_elo": 1329.0,
+      "era": "Reasoning Era (Q1 2025)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Aya Expanse 8B",
+      "release": "2024-10",
+      "release_decimal": 2024.792,
+      "arena_elo": 1378.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Aya Expanse 35B",
+      "release": "2024-10",
+      "release_decimal": 2024.792,
+      "arena_elo": 1424.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Jurassic-2 Mid",
+      "release": "2023-03",
+      "release_decimal": 2023.208,
+      "arena_elo": 1390.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Jurassic-2 Ultra",
+      "release": "2023-03",
+      "release_decimal": 2023.208,
+      "arena_elo": 1443.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Jamba 1.5 Mini",
+      "release": "2024-08",
+      "release_decimal": 2024.625,
+      "arena_elo": 1384.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Jamba 1.5 Large",
+      "release": "2024-08",
+      "release_decimal": 2024.625,
+      "arena_elo": 1441.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Alpaca 7B",
+      "release": "2023-03",
+      "release_decimal": 2023.208,
+      "arena_elo": 1211.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Vicuna 7B",
+      "release": "2023-03",
+      "release_decimal": 2023.208,
+      "arena_elo": 1227.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Vicuna 13B",
+      "release": "2023-03",
+      "release_decimal": 2023.208,
+      "arena_elo": 1358.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Vicuna 33B",
+      "release": "2023-06",
+      "release_decimal": 2023.458,
+      "arena_elo": 1328.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "WizardLM 13B",
+      "release": "2023-05",
+      "release_decimal": 2023.375,
+      "arena_elo": 1383.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "WizardCoder 34B",
+      "release": "2023-08",
+      "release_decimal": 2023.625,
+      "arena_elo": 1450.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "OpenChat 3.5",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1355.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Nous Hermes 2 70B",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1437.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "SOLAR 10.7B",
+      "release": "2023-12",
+      "release_decimal": 2023.958,
+      "arena_elo": 1350.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "SOLAR Pro",
+      "release": "2024-10",
+      "release_decimal": 2024.792,
+      "arena_elo": 1438.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GPT-J 6B",
+      "release": "2021-06",
+      "release_decimal": 2021.458,
+      "arena_elo": 1224.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "GPT-NeoX 20B",
+      "release": "2022-04",
+      "release_decimal": 2022.292,
+      "arena_elo": 1223.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "Pythia 6.9B",
+      "release": "2023-02",
+      "release_decimal": 2023.125,
+      "arena_elo": 1241.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Pythia 12B",
+      "release": "2023-02",
+      "release_decimal": 2023.125,
+      "arena_elo": 1238.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "BLOOM 7.1B",
+      "release": "2022-07",
+      "release_decimal": 2022.542,
+      "arena_elo": 1259.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "BLOOM 176B",
+      "release": "2022-07",
+      "release_decimal": 2022.542,
+      "arena_elo": 1369.0,
+      "era": "Pre-ChatGPT Era",
+      "pre_arena_estimate": true
+    },
+    {
+      "name": "Falcon 7B",
+      "release": "2023-05",
+      "release_decimal": 2023.375,
+      "arena_elo": 1311.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Falcon 40B",
+      "release": "2023-05",
+      "release_decimal": 2023.375,
+      "arena_elo": 1362.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Falcon 180B",
+      "release": "2023-09",
+      "release_decimal": 2023.708,
+      "arena_elo": 1450.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Falcon2 11B",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1364.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "StarCoder 15B",
+      "release": "2023-05",
+      "release_decimal": 2023.375,
+      "arena_elo": 1343.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "StarCoder2 15B",
+      "release": "2024-02",
+      "release_decimal": 2024.125,
+      "arena_elo": 1364.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "StarCoder2 3B",
+      "release": "2024-02",
+      "release_decimal": 2024.125,
+      "arena_elo": 1336.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "TinyLlama 1.1B",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1229.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "StableLM 7B",
+      "release": "2023-04",
+      "release_decimal": 2023.292,
+      "arena_elo": 1206.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Dolly 12B",
+      "release": "2023-04",
+      "release_decimal": 2023.292,
+      "arena_elo": 1237.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "MPT 7B",
+      "release": "2023-05",
+      "release_decimal": 2023.375,
+      "arena_elo": 1243.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "MPT 30B",
+      "release": "2023-06",
+      "release_decimal": 2023.458,
+      "arena_elo": 1353.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "RedPajama 7B",
+      "release": "2023-04",
+      "release_decimal": 2023.292,
+      "arena_elo": 1212.0,
+      "era": "ChatGPT Era (H1 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "OpenChat 3.5 7B",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1360.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Zephyr 7B Beta",
+      "release": "2023-10",
+      "release_decimal": 2023.792,
+      "arena_elo": 1361.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Neural Chat 7B",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1355.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Xwin-LM 70B",
+      "release": "2023-10",
+      "release_decimal": 2023.792,
+      "arena_elo": 1450.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "LLaVA 1.5 7B",
+      "release": "2023-10",
+      "release_decimal": 2023.792,
+      "arena_elo": 1355.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "LLaVA 1.5 13B",
+      "release": "2023-10",
+      "release_decimal": 2023.792,
+      "arena_elo": 1365.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "LLaVA-NeXT 34B",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1425.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "InternVL2 8B",
+      "release": "2024-07",
+      "release_decimal": 2024.542,
+      "arena_elo": 1419.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "InternVL2 26B",
+      "release": "2024-07",
+      "release_decimal": 2024.542,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "InternVL2 76B",
+      "release": "2024-07",
+      "release_decimal": 2024.542,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "IDEFICS 9B",
+      "release": "2023-08",
+      "release_decimal": 2023.625,
+      "arena_elo": 1350.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "MiniCPM-V 2.6",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1358.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "CogVLM2",
+      "release": "2024-05",
+      "release_decimal": 2024.375,
+      "arena_elo": 1335.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "WizardCoder Python 34B",
+      "release": "2023-11",
+      "release_decimal": 2023.875,
+      "arena_elo": 1450.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Phind-CodeLlama 34B",
+      "release": "2023-08",
+      "release_decimal": 2023.625,
+      "arena_elo": 1449.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Magicoder-S 7B",
+      "release": "2023-12",
+      "release_decimal": 2023.958,
+      "arena_elo": 1429.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "CodeLlama 70B Instruct",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Granite 8B Code",
+      "release": "2024-04",
+      "release_decimal": 2024.292,
+      "arena_elo": 1361.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Granite 34B Code",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1450.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "NxCode 7B",
+      "release": "2024-03",
+      "release_decimal": 2024.208,
+      "arena_elo": 1349.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "MAmmoTH 7B",
+      "release": "2023-10",
+      "release_decimal": 2023.792,
+      "arena_elo": 1369.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "MAmmoTH 70B",
+      "release": "2023-10",
+      "release_decimal": 2023.792,
+      "arena_elo": 1450.0,
+      "era": "GPT-4 Era (H2 2023)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "MathCoder2 7B",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 1340.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "NuminaMath 7B",
+      "release": "2024-06",
+      "release_decimal": 2024.458,
+      "arena_elo": 1361.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2-Math 7B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1440.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen2-Math 72B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 1450.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "text-embedding-3-small",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 700.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "text-embedding-3-large",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 700.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "BGE-M3",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 700.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "GTE-Qwen2-72B",
+      "release": "2024-09",
+      "release_decimal": 2024.708,
+      "arena_elo": 700.0,
+      "era": "Open-Source Boom (H2 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "E5-Mistral-7B",
+      "release": "2024-01",
+      "release_decimal": 2024.042,
+      "arena_elo": 700.0,
+      "era": "Multimodal Era (H1 2024)",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Gemini 3.8 Flash",
+      "release": "2026-08-15",
+      "release_decimal": 2026.625,
+      "arena_elo": 1335.0,
+      "era": "Agentic Frontier 2026",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "DeepSeek V3.1 Reasoner",
+      "release": "2026-07-28",
+      "release_decimal": 2026.542,
+      "arena_elo": 1348.0,
+      "era": "Reasoning Model Wave",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Qwen 3 Coder 480B",
+      "release": "2026-07-10",
+      "release_decimal": 2026.542,
+      "arena_elo": 1320.0,
+      "era": "Coding Specialization",
+      "pre_arena_estimate": false
+    },
+    {
+      "name": "Claude 3.7 Sonnet (Thinking)",
+      "release": "2026-09-01",
+      "release_decimal": 2026.708,
+      "arena_elo": 1358.0,
+      "era": "Hybrid Thinking Era 2026",
+      "pre_arena_estimate": false
+    }
+  ],
+  "panel1_half_year": [
+    {
+      "period": "2023 H1",
+      "n": 33,
+      "median_elo": 1348.0,
+      "mean_elo": 1331.4,
+      "share_at_cap_pct": 9.1,
+      "best_model": "GPT-4",
+      "best_elo": 1450.0
+    },
+    {
+      "period": "2023 H2",
+      "n": 51,
+      "median_elo": 1378.0,
+      "mean_elo": 1382.8,
+      "share_at_cap_pct": 17.6,
+      "best_model": "GPT-4 Vision",
+      "best_elo": 1450.0
+    },
+    {
+      "period": "2024 H1",
+      "n": 70,
+      "median_elo": 1387.0,
+      "mean_elo": 1353.8,
+      "share_at_cap_pct": 27.1,
+      "best_model": "GPT-4o",
+      "best_elo": 1450.0
+    },
+    {
+      "period": "2024 H2",
+      "n": 55,
+      "median_elo": 1445.0,
+      "mean_elo": 1400.5,
+      "share_at_cap_pct": 47.3,
+      "best_model": "GPT-4o mini",
+      "best_elo": 1450.0
+    },
+    {
+      "period": "2025 H1",
+      "n": 49,
+      "median_elo": 1450.0,
+      "mean_elo": 1415.9,
+      "share_at_cap_pct": 65.3,
+      "best_model": "GPT-4.1",
+      "best_elo": 1450.0
+    }
+  ],
+  "panel2_per_model": [
+    {
+      "model": "FLAN-T5 Large (780M)",
+      "model_key": "flan_t5_large",
+      "release_year": 2022,
+      "n": 940,
+      "machine_recall": 0.5617,
+      "balanced_accuracy": 0.5928
+    },
+    {
+      "model": "FLAN-T5 XL (3B)",
+      "model_key": "flan_t5_xl",
+      "release_year": 2022,
+      "n": 912,
+      "machine_recall": 0.5746,
+      "balanced_accuracy": 0.5992
+    },
+    {
+      "model": "FLAN-T5 Small (80M)",
+      "model_key": "flan_t5_small",
+      "release_year": 2022,
+      "n": 932,
+      "machine_recall": 0.588,
+      "balanced_accuracy": 0.6059
+    },
+    {
+      "model": "FLAN-T5 Base (250M)",
+      "model_key": "flan_t5_base",
+      "release_year": 2022,
+      "n": 944,
+      "machine_recall": 0.5996,
+      "balanced_accuracy": 0.6117
+    },
+    {
+      "model": "FLAN-T5 XXL (11B)",
+      "model_key": "flan_t5_xxl",
+      "release_year": 2022,
+      "n": 932,
+      "machine_recall": 0.6019,
+      "balanced_accuracy": 0.6129
+    },
+    {
+      "model": "T0 3B",
+      "model_key": "t0_3b",
+      "release_year": 2021,
+      "n": 943,
+      "machine_recall": 0.6172,
+      "balanced_accuracy": 0.6205
+    },
+    {
+      "model": "Llama 65B",
+      "model_key": "llama_65b",
+      "release_year": 2023,
+      "n": 930,
+      "machine_recall": 0.6215,
+      "balanced_accuracy": 0.6227
+    },
+    {
+      "model": "Llama 30B",
+      "model_key": "llama_30b",
+      "release_year": 2023,
+      "n": 937,
+      "machine_recall": 0.6467,
+      "balanced_accuracy": 0.6353
+    },
+    {
+      "model": "T0 11B",
+      "model_key": "t0_11b",
+      "release_year": 2021,
+      "n": 882,
+      "machine_recall": 0.6485,
+      "balanced_accuracy": 0.6362
+    },
+    {
+      "model": "text-davinci-002",
+      "model_key": "text-davinci-002",
+      "release_year": 2022,
+      "n": 900,
+      "machine_recall": 0.66,
+      "balanced_accuracy": 0.6419
+    },
+    {
+      "model": "Llama 7B",
+      "model_key": "llama_7b",
+      "release_year": 2023,
+      "n": 923,
+      "machine_recall": 0.662,
+      "balanced_accuracy": 0.6429
+    },
+    {
+      "model": "Llama 13B",
+      "model_key": "llama_13b",
+      "release_year": 2023,
+      "n": 920,
+      "machine_recall": 0.6783,
+      "balanced_accuracy": 0.651
+    },
+    {
+      "model": "GLM-130B",
+      "model_key": "glm130b",
+      "release_year": 2022,
+      "n": 919,
+      "machine_recall": 0.6866,
+      "balanced_accuracy": 0.6552
+    },
+    {
+      "model": "text-davinci-003",
+      "model_key": "text-davinci-003",
+      "release_year": 2022,
+      "n": 940,
+      "machine_recall": 0.7181,
+      "balanced_accuracy": 0.671
+    },
+    {
+      "model": "OPT-IML-Max 1.3B",
+      "model_key": "opt_iml_max_1.3b",
+      "release_year": 2022,
+      "n": 926,
+      "machine_recall": 0.7354,
+      "balanced_accuracy": 0.6796
+    },
+    {
+      "model": "OPT-IML 30B",
+      "model_key": "opt_iml_30b",
+      "release_year": 2022,
+      "n": 904,
+      "machine_recall": 0.7854,
+      "balanced_accuracy": 0.7046
+    },
+    {
+      "model": "OPT 6.7B",
+      "model_key": "opt_6.7b",
+      "release_year": 2022,
+      "n": 886,
+      "machine_recall": 0.7878,
+      "balanced_accuracy": 0.7058
+    },
+    {
+      "model": "OPT 1.3B",
+      "model_key": "opt_1.3b",
+      "release_year": 2022,
+      "n": 908,
+      "machine_recall": 0.8029,
+      "balanced_accuracy": 0.7133
+    },
+    {
+      "model": "OPT 125M",
+      "model_key": "opt_125m",
+      "release_year": 2022,
+      "n": 886,
+      "machine_recall": 0.8138,
+      "balanced_accuracy": 0.7188
+    },
+    {
+      "model": "OPT 2.7B",
+      "model_key": "opt_2.7b",
+      "release_year": 2022,
+      "n": 901,
+      "machine_recall": 0.8158,
+      "balanced_accuracy": 0.7198
+    },
+    {
+      "model": "OPT 30B",
+      "model_key": "opt_30b",
+      "release_year": 2022,
+      "n": 908,
+      "machine_recall": 0.8205,
+      "balanced_accuracy": 0.7222
+    },
+    {
+      "model": "OPT 13B",
+      "model_key": "opt_13b",
+      "release_year": 2022,
+      "n": 807,
+      "machine_recall": 0.8265,
+      "balanced_accuracy": 0.7252
+    },
+    {
+      "model": "GPT-NeoX 20B",
+      "model_key": "gpt_neox",
+      "release_year": 2022,
+      "n": 680,
+      "machine_recall": 0.8353,
+      "balanced_accuracy": 0.7296
+    },
+    {
+      "model": "GPT-3.5 Turbo",
+      "model_key": "gpt-3.5-turbo",
+      "release_year": 2023,
+      "n": 950,
+      "machine_recall": 0.84,
+      "balanced_accuracy": 0.7319
+    },
+    {
+      "model": "GPT-J 6B",
+      "model_key": "gpt_j",
+      "release_year": 2021,
+      "n": 762,
+      "machine_recall": 0.8609,
+      "balanced_accuracy": 0.7424
+    },
+    {
+      "model": "OPT 350M",
+      "model_key": "opt_350m",
+      "release_year": 2022,
+      "n": 886,
+      "machine_recall": 0.8781,
+      "balanced_accuracy": 0.751
+    },
+    {
+      "model": "BLOOM 7B",
+      "model_key": "bloom_7b",
+      "release_year": 2022,
+      "n": 868,
+      "machine_recall": 0.8906,
+      "balanced_accuracy": 0.7572
+    }
+  ],
+  "panel2_human_specificity": 0.6238,
+  "panel2_ood_gpt4": {
+    "direct": {
+      "pooled_machine_recall": {
+        "n": 800,
+        "rate": 0.725
+      },
+      "by_domain": {
+        "cnn_gpt4": {
+          "n": 200,
+          "machine_recall": 0.82
+        },
+        "cnn_human": {
+          "n": 200,
+          "human_accuracy": 0.44
+        },
+        "dialogsum_gpt4": {
+          "n": 200,
+          "machine_recall": 0.915
+        },
+        "dialogsum_human": {
+          "n": 162,
+          "human_accuracy": 0.2469
+        },
+        "imdb_gpt4": {
+          "n": 200,
+          "machine_recall": 0.38
+        },
+        "imdb_human": {
+          "n": 200,
+          "human_accuracy": 0.82
+        },
+        "pubmed_gpt4": {
+          "n": 200,
+          "machine_recall": 0.785
+        },
+        "pubmed_human": {
+          "n": 200,
+          "human_accuracy": 0.825
+        }
+      }
+    },
+    "paraphrased": {
+      "pooled_machine_recall": {
+        "n": 1600,
+        "rate": 0.68
+      },
+      "by_domain": {
+        "cnn_gpt4_para": {
+          "n": 200,
+          "machine_recall": 0.805
+        },
+        "cnn_human": {
+          "n": 200,
+          "human_accuracy": 0.44
+        },
+        "cnn_human_para": {
+          "n": 200,
+          "machine_recall": 0.855
+        },
+        "dialogsum_gpt4_para": {
+          "n": 200,
+          "machine_recall": 0.88
+        },
+        "dialogsum_human": {
+          "n": 162,
+          "human_accuracy": 0.2469
+        },
+        "dialogsum_human_para": {
+          "n": 200,
+          "machine_recall": 0.735
+        },
+        "imdb_gpt4_para": {
+          "n": 200,
+          "machine_recall": 0.605
+        },
+        "imdb_human": {
+          "n": 200,
+          "human_accuracy": 0.82
+        },
+        "imdb_human_para": {
+          "n": 200,
+          "machine_recall": 0.515
+        },
+        "pubmed_gpt4_para": {
+          "n": 200,
+          "machine_recall": 0.635
+        },
+        "pubmed_human": {
+          "n": 200,
+          "human_accuracy": 0.825
+        },
+        "pubmed_human_para": {
+          "n": 200,
+          "machine_recall": 0.41
+        }
+      }
+    }
+  },
+  "panel3_series": {
+    "years": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "total_abstracts": {
+      "2010": 942298,
+      "2011": 1020827,
+      "2012": 1090492,
+      "2013": 1150061,
+      "2014": 1205829,
+      "2015": 1258037,
+      "2016": 1285479,
+      "2017": 1304342,
+      "2018": 1351688,
+      "2019": 1419007,
+      "2020": 1641177,
+      "2021": 1787618,
+      "2022": 1783732,
+      "2023": 1697497,
+      "2024": 1740496
+    },
+    "counts": {
+      "delve_family": {
+        "2010": 52,
+        "2011": 69,
+        "2012": 75,
+        "2013": 80,
+        "2014": 102,
+        "2015": 121,
+        "2016": 128,
+        "2017": 163,
+        "2018": 184,
+        "2019": 258,
+        "2020": 327,
+        "2021": 492,
+        "2022": 619,
+        "2023": 2835,
+        "2024": 10320
+      },
+      "delve": {
+        "2010": 29,
+        "2011": 31,
+        "2012": 37,
+        "2013": 46,
+        "2014": 51,
+        "2015": 54,
+        "2016": 53,
+        "2017": 87,
+        "2018": 102,
+        "2019": 141,
+        "2020": 170,
+        "2021": 281,
+        "2022": 330,
+        "2023": 1052,
+        "2024": 2990
+      },
+      "underscoring": {
+        "2010": 325,
+        "2011": 403,
+        "2012": 437,
+        "2013": 450,
+        "2014": 477,
+        "2015": 524,
+        "2016": 616,
+        "2017": 632,
+        "2018": 634,
+        "2019": 604,
+        "2020": 766,
+        "2021": 966,
+        "2022": 1044,
+        "2023": 1976,
+        "2024": 8920
+      },
+      "showcasing": {
+        "2010": 11,
+        "2011": 27,
+        "2012": 16,
+        "2013": 26,
+        "2014": 27,
+        "2015": 46,
+        "2016": 60,
+        "2017": 69,
+        "2018": 90,
+        "2019": 108,
+        "2020": 174,
+        "2021": 223,
+        "2022": 271,
+        "2023": 825,
+        "2024": 3516
+      },
+      "intricacies": {
+        "2010": 72,
+        "2011": 83,
+        "2012": 88,
+        "2013": 104,
+        "2014": 115,
+        "2015": 116,
+        "2016": 169,
+        "2017": 162,
+        "2018": 164,
+        "2019": 169,
+        "2020": 195,
+        "2021": 283,
+        "2022": 267,
+        "2023": 608,
+        "2024": 1835
+      },
+      "pivotal": {
+        "2010": 3532,
+        "2011": 3848,
+        "2012": 4185,
+        "2013": 4364,
+        "2014": 4693,
+        "2015": 5062,
+        "2016": 5394,
+        "2017": 5649,
+        "2018": 6052,
+        "2019": 6455,
+        "2020": 7766,
+        "2021": 8958,
+        "2022": 9028,
+        "2023": 11042,
+        "2024": 26851
+      },
+      "moreover_control": {
+        "2010": 28242,
+        "2011": 31748,
+        "2012": 35979,
+        "2013": 39980,
+        "2014": 44233,
+        "2015": 48538,
+        "2016": 52874,
+        "2017": 57969,
+        "2018": 63918,
+        "2019": 71319,
+        "2020": 83692,
+        "2021": 95294,
+        "2022": 101005,
+        "2023": 95495,
+        "2024": 96238
+      },
+      "furthermore_control": {
+        "2010": 37305,
+        "2011": 41672,
+        "2012": 45849,
+        "2013": 50572,
+        "2014": 55022,
+        "2015": 59079,
+        "2016": 62214,
+        "2017": 67386,
+        "2018": 73407,
+        "2019": 78473,
+        "2020": 88983,
+        "2021": 99717,
+        "2022": 106992,
+        "2023": 111674,
+        "2024": 131885
+      }
+    },
+    "rate_per_100k": {
+      "delve_family": {
+        "2010": 5.52,
+        "2011": 6.76,
+        "2012": 6.88,
+        "2013": 6.96,
+        "2014": 8.46,
+        "2015": 9.62,
+        "2016": 9.96,
+        "2017": 12.5,
+        "2018": 13.61,
+        "2019": 18.18,
+        "2020": 19.92,
+        "2021": 27.52,
+        "2022": 34.7,
+        "2023": 167.01,
+        "2024": 592.93
+      },
+      "delve": {
+        "2010": 3.08,
+        "2011": 3.04,
+        "2012": 3.39,
+        "2013": 4.0,
+        "2014": 4.23,
+        "2015": 4.29,
+        "2016": 4.12,
+        "2017": 6.67,
+        "2018": 7.55,
+        "2019": 9.94,
+        "2020": 10.36,
+        "2021": 15.72,
+        "2022": 18.5,
+        "2023": 61.97,
+        "2024": 171.79
+      },
+      "underscoring": {
+        "2010": 34.49,
+        "2011": 39.48,
+        "2012": 40.07,
+        "2013": 39.13,
+        "2014": 39.56,
+        "2015": 41.65,
+        "2016": 47.92,
+        "2017": 48.45,
+        "2018": 46.9,
+        "2019": 42.56,
+        "2020": 46.67,
+        "2021": 54.04,
+        "2022": 58.53,
+        "2023": 116.41,
+        "2024": 512.5
+      },
+      "showcasing": {
+        "2010": 1.17,
+        "2011": 2.64,
+        "2012": 1.47,
+        "2013": 2.26,
+        "2014": 2.24,
+        "2015": 3.66,
+        "2016": 4.67,
+        "2017": 5.29,
+        "2018": 6.66,
+        "2019": 7.61,
+        "2020": 10.6,
+        "2021": 12.47,
+        "2022": 15.19,
+        "2023": 48.6,
+        "2024": 202.01
+      },
+      "intricacies": {
+        "2010": 7.64,
+        "2011": 8.13,
+        "2012": 8.07,
+        "2013": 9.04,
+        "2014": 9.54,
+        "2015": 9.22,
+        "2016": 13.15,
+        "2017": 12.42,
+        "2018": 12.13,
+        "2019": 11.91,
+        "2020": 11.88,
+        "2021": 15.83,
+        "2022": 14.97,
+        "2023": 35.82,
+        "2024": 105.43
+      },
+      "pivotal": {
+        "2010": 374.83,
+        "2011": 376.95,
+        "2012": 383.77,
+        "2013": 379.46,
+        "2014": 389.19,
+        "2015": 402.37,
+        "2016": 419.61,
+        "2017": 433.09,
+        "2018": 447.74,
+        "2019": 454.9,
+        "2020": 473.2,
+        "2021": 501.11,
+        "2022": 506.13,
+        "2023": 650.49,
+        "2024": 1542.72
+      },
+      "moreover_control": {
+        "2010": 2997.14,
+        "2011": 3110.03,
+        "2012": 3299.34,
+        "2013": 3476.34,
+        "2014": 3668.26,
+        "2015": 3858.23,
+        "2016": 4113.17,
+        "2017": 4444.31,
+        "2018": 4728.75,
+        "2019": 5025.98,
+        "2020": 5099.51,
+        "2021": 5330.78,
+        "2022": 5662.57,
+        "2023": 5625.64,
+        "2024": 5529.34
+      },
+      "furthermore_control": {
+        "2010": 3958.94,
+        "2011": 4082.18,
+        "2012": 4204.43,
+        "2013": 4397.33,
+        "2014": 4563.0,
+        "2015": 4696.13,
+        "2016": 4839.75,
+        "2017": 5166.28,
+        "2018": 5430.77,
+        "2019": 5530.13,
+        "2020": 5421.9,
+        "2021": 5578.21,
+        "2022": 5998.21,
+        "2023": 6578.75,
+        "2024": 7577.44
+      }
+    }
+  }
+}
