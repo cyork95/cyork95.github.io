@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved — Stumble — York Develops</title>
+  <meta name="description" content="Everything you saved while stumbling. Stored in this browser only." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/stumble/likes/" />
+  <meta property="og:title" content="Saved — Stumble — York Develops" />
+  <meta property="og:description" content="Your Stumble saves, kept in this browser and nowhere else." />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/stumble/likes/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+</head>
+<body data-stumble-page="likes">
+  <a class="st-skip" href="#st-main">Skip to saved items</a>
+  <div id="site-nav"></div>
+
+  <main id="st-main">
+    <div class="st-wrap">
+      <section class="st-hero">
+        <p class="st-eyebrow">Stumble &middot; Saved</p>
+        <h1>Saved</h1>
+        <p class="st-lede">Everything you hit &ldquo;save it&rdquo; on, newest first. These live in this browser&rsquo;s local storage &mdash; no account, no sync, no trail. Copy the list before you clear your data, or it is gone like a good dream.</p>
+        <div class="st-actions">
+          <button type="button" class="st-btn st-btn--ghost" id="st-copy" hidden>Copy list</button>
+        </div>
+      </section>
+
+      <div id="st-likes-root"></div>
+      <noscript><div class="st-empty"><p style="margin:0">Saved items need JavaScript to display, because they live in this browser, not on the site.</p></div></noscript>
+
+      <a class="st-back" href="/stumble/">&larr; Back to Stumble</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../data.js"></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>

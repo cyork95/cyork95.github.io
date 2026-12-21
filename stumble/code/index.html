@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Code — Stumble — York Develops</title>
+  <meta name="description" content="Live commits from famous repos and random searches through working code." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/stumble/code/" />
+  <meta property="og:title" content="Good Code — Stumble — York Develops" />
+  <meta property="og:description" content="Every repo card links a project with 100,000+ stars. The bar is high on purpose." />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/stumble/code/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+</head>
+<body data-stumble-page="code">
+  <a class="st-skip" href="#st-main">Skip to the button</a>
+  <div id="site-nav"></div>
+
+  <main id="st-main">
+    <div class="st-wrap">
+      <section class="st-hero">
+        <p class="st-eyebrow">Stumble &middot; Channel</p>
+        <h1>Good Code</h1>
+        <p class="st-lede">Random repos from live search, plus the newest Linux commit on the side &mdash; clearly labelled latest, not random. Easy on the button: the API allows about ten searches a minute.</p>
+        <div class="st-actions">
+          <button type="button" class="st-btn" id="st-go">Stumble: random repo</button>
+          <button type="button" class="st-btn st-btn--ghost" data-extra="latest">Latest commit</button>
+        </div>
+        <div class="st-toggle" role="group" aria-label="Pick a tier">
+          <button type="button" data-tier="t1" aria-pressed="true">Tier 1 &middot; Random</button>
+          <button type="button" data-tier="t2" aria-pressed="false">Tier 2 &middot; Deeper</button>
+        </div>
+        <p class="st-why">Tier 1 and Tier 2 are both live-random searches (different query banks). The Latest button is fresh, not random. Results are cached ten minutes and fall back to the deck.</p>
+      </section>
+
+      <p class="st-status" id="st-status" role="status"></p>
+      <div class="st-stage" id="st-stage" aria-live="polite"></div>
+      <noscript><div class="st-empty"><p style="margin:0">The button needs JavaScript. The full deck is browsable without it: <a href="/stumble/browse/?channel=code">browse the code deck</a>.</p></div></noscript>
+
+      <section class="st-deck" aria-label="From the deck">
+        <h2>From the deck</h2>
+        <ul class="st-grid" id="st-deck-list"></ul>
+        <a class="st-btn st-btn--ghost" id="st-open-deck" href="/stumble/browse/">Open the full deck &rarr;</a>
+      </section>
+
+      <a class="st-back" href="/stumble/">&larr; All channels</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../data.js"></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>

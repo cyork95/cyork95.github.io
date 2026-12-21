@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stumble — York Develops</title>
+  <meta name="description" content="Stumble: press a button and land somewhere unexpected. Essays, repos, songs, toys, rabbit holes, videos, and memes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/stumble/" />
+  <meta property="og:title" content="Stumble — York Develops" />
+  <meta property="og:description" content="Press a button and land somewhere unexpected. No feed, no account, no tracking." />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/stumble/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+</head>
+<body data-stumble-page="home">
+  <a class="st-skip" href="#st-main">Skip to Stumble</a>
+  <div id="site-nav"></div>
+
+  <main id="st-main">
+    <div class="st-wrap">
+      <section class="st-hero">
+        <p class="st-eyebrow">York Develops &middot; A side quest</p>
+        <h1>Stumble</h1>
+        <p class="st-lede">Find something unexpected.</p>
+        <p class="st-lede">Stumble is a corner of this site for falling into things on purpose: essays, repos, songs, toys, rabbit holes, videos, memes, and the occasional dark corner. No feed, no account, no tracking &mdash; press a button and see what turns up.</p>
+        <div class="st-actions">
+          <a class="st-btn" href="/stumble/surprise/">Surprise Me</a>
+          <a class="st-btn st-btn--ghost" href="/stumble/browse/">Browse the decks</a>
+        </div>
+      </section>
+
+      <section aria-label="Channels">
+        <ul class="st-tiles" id="st-tiles"></ul>
+        <noscript>
+          <ul class="st-tiles">
+            <li><a class="st-tile" href="/stumble/blogs/"><h2>Good Blogs</h2><p>Long essays and personal blogs worth your tea.</p></a></li>
+            <li><a class="st-tile" href="/stumble/code/"><h2>Good Code</h2><p>Repos and commits with real stars.</p></a></li>
+            <li><a class="st-tile" href="/stumble/play/"><h2>Play Something</h2><p>Songs, toys, and clickable nonsense.</p></a></li>
+            <li><a class="st-tile" href="/stumble/learn/"><h2>Learn Something</h2><p>Rabbit holes with citations.</p></a></li>
+            <li><a class="st-tile" href="/stumble/media/"><h2>Good Media</h2><p>Videos worth pressing play on.</p></a></li>
+            <li><a class="st-tile" href="/stumble/weird/"><h2>Weird Web</h2><p>Cursed images and meme archaeology.</p></a></li>
+            <li><a class="st-tile" href="/stumble/dark/"><h2>Dark Corners</h2><p>Scams and horror, handled with care.</p></a></li>
+          </ul>
+        </noscript>
+      </section>
+
+      <section class="st-likes-preview" aria-label="Recently saved">
+        <h2>Recently saved</h2>
+        <div id="st-likes-list"></div>
+        <a href="/stumble/likes/">All saved &rarr;</a>
+      </section>
+
+      <p class="st-fineprint">Stumble keeps your saves in this browser only. Nothing leaves the page unless you open it.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

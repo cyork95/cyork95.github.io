@@ -1,0 +1,833 @@
+/* Stumble engine. Vanilla JS, no dependencies. Fetches third-party APIs
+   client-side; every failure degrades to a deck card with a human note. */
+(function () {
+  'use strict';
+
+  var DATA = window.STUMBLE || {};
+  var CHANNELS = DATA.CHANNELS || [];
+  var DECKS = DATA.DECKS || {};
+  var POOL = DATA.POOL || [];
+  var SEEDS = DATA.SEEDS || [];
+  var LIKE_KEY = 'stumble-likes-v1';
+  var LAST_KEY = 'stumble-last-shown-v1';
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice(), i, j, t;
+    for (i = a.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function channelName(id) {
+    for (var i = 0; i < CHANNELS.length; i++) {
+      if (CHANNELS[i].id === id) return CHANNELS[i].name;
+    }
+    return id;
+  }
+
+  /* ---------- likes ---------- */
+  function loadLikes() {
+    try {
+      var raw = window.localStorage.getItem(LIKE_KEY);
+      if (!raw) return [];
+      var list = JSON.parse(raw);
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (c) {
+        if (!c || !c.id) return false;
+        if (!c.u) return true;
+        return c.u.charAt(0) !== '#';
+      });
+    } catch (e) { return []; }
+  }
+
+  function saveLikes(list) {
+    try { window.localStorage.setItem(LIKE_KEY, JSON.stringify(list)); } catch (e) { /* private mode: memory only */ }
+  }
+
+  function isLiked(id) {
+    return loadLikes().some(function (c) { return c.id === id; });
+  }
+
+  function toggleLike(card) {
+    var list = loadLikes();
+    var at = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === card.id) { at = i; break; }
+    }
+    if (at >= 0) { list.splice(at, 1); }
+    else { list.unshift({ id: card.id, ch: card.ch, t: card.t, b: card.b, u: card.u }); }
+    saveLikes(list);
+    return at < 0;
+  }
+
+  function loadLast() {
+    try { return JSON.parse(window.localStorage.getItem(LAST_KEY) || '{}'); } catch (e) { return {}; }
+  }
+
+  function saveLast(map) {
+    try { window.localStorage.setItem(LAST_KEY, JSON.stringify(map)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- fetch with timeout ---------- */
+  var ghCache = {};
+
+  function ghFetch(url) {
+    var now = Date.now();
+    var hit = ghCache[url];
+    if (hit && now - hit.t < 600000) return Promise.resolve(hit.d);
+    return fetchJSON(url).then(function (d) {
+      ghCache[url] = { t: now, d: d };
+      return d;
+    });
+  }
+
+  function fetchJSON(url, ms) {
+    ms = ms || 12000;
+    var ctrl = null;
+    var opts = {};
+    try {
+      if (window.AbortController) {
+        ctrl = new window.AbortController();
+        opts.signal = ctrl.signal;
+        setTimeout(function () { try { ctrl.abort(); } catch (e) { /* done */ } }, ms);
+      }
+    } catch (e) { /* older browser: plain fetch */ }
+    return window.fetch(url, opts).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+  }
+
+  /* ---------- Tier 1 runners: each resolves a card ---------- */
+  var ITUNES_TERMS = ['midnight', 'paper planes', 'static noise', 'golden hour',
+    'neon skyline', 'slow parade', 'velvet static', 'half light', 'paperback writer',
+    'electric avenue', 'blue skies', 'night drive', 'paper moon', 'static bloom',
+    'hometown glory', 'red balloon', 'ultraviolet', 'cinnamon girl', 'video killed',
+    'radio ga ga', 'penny lane', 'strawberry fields', 'purple rain', 'tiny dancer',
+    'rocket man', 'blue suede', 'green onions', 'blackbird singing', 'yellow submarine',
+    'fire and rain', 'moon river', 'starman waiting', 'ziggy stardust', 'major tom',
+    'ground control', 'space oddity', 'life on mars', 'velvet morning', 'crimson king'];
+  var GH_FRESH = ['tiny roguelike terminal', 'single file game', 'generative art canvas',
+    'weird esoteric interpreter', 'useless machine arduino', 'terminal dashboard'];
+  var GH_DEEP = ['brainfuck quine', 'obscure cipher solver', 'single div css art',
+    'ascii roguelike engine', 'esolang playground', 'tiny demoscene intro'];
+  /* Weird rotation serves: memes, images, reddit-random, generators, deck. */
+  var WEIRD_ORDER = ['memes', 'images', 'reddit', 'generators', 'deck'];
+  var weirdIdx = Math.floor(Math.random() * WEIRD_ORDER.length);
+  var genIdx = Math.floor(Math.random() * 7);
+
+  function deckCard(ch, excludeId) {
+    var deck = DECKS[ch] || [];
+    if (!deck.length) throw new Error('empty deck');
+    var options = deck.filter(function (c) { return c.id !== excludeId; });
+    var raw = pick(options.length ? options : deck);
+    return { id: raw.id, ch: ch, t: raw.t, b: raw.b, u: raw.u };
+  }
+
+var T1 = {
+    blogs: function () {
+      var off = Math.floor(Math.random() * 24000);
+      var url = 'https://longreads.com/wp-json/wp/v2/posts?per_page=1&offset=' + off + '&_fields=link,title';
+      return fetchJSON(url).then(function (posts) {
+        var p = posts[0];
+        if (!p || !p.link) throw new Error('no essay');
+        return {
+          id: 't1-blog-' + p.link, ch: 'blogs', t: stripTags(p.title && p.title.rendered),
+          b: 'A random essay from the longform archive. Settle in; these run long.',
+          u: p.link
+        };
+      });
+    },
+    code: function () {
+      var q = pick(GH_FRESH);
+      var page = 1 + Math.floor(Math.random() * 3);
+      var url = 'https://api.github.com/search/repositories?q=' + encodeURIComponent(q) + '&per_page=10&page=' + page;
+      return ghFetch(url).then(function (data) {
+        var items = data.items || [];
+        if (!items.length) throw new Error('no repos');
+        var r = pick(items);
+        return {
+          id: 't1-code-' + r.id, ch: 'code',
+          t: r.full_name + ' \u2605 ' + (r.stargazers_count || 0).toLocaleString('en-US'),
+          b: (r.description || 'A repo the search dug up.').slice(0, 160),
+          u: r.html_url
+        };
+      });
+    },
+    play: function () {
+      var last = loadLast();
+      var games = SEEDS.filter(function (s) { return s.id !== 's-itch-rand' && s.id !== last.play; });
+      var raw = pick(games.length ? games : SEEDS);
+      last.play = raw.id;
+      saveLast(last);
+      return Promise.resolve({ id: raw.id, ch: 'play', t: raw.t, b: raw.b, u: raw.u });
+    },
+    learn: function () {
+      return fetchJSON('https://en.wikipedia.org/api/rest_v1/page/random/summary').then(function (d) {
+        if (!d.title) throw new Error('no page');
+        var extract = (d.extract || '').split('. ').slice(0, 2).join('. ');
+        if (extract && extract.charAt(extract.length - 1) !== '.') extract += '.';
+        return {
+          id: 't1-learn-' + d.pageid, ch: 'learn', t: d.title,
+          b: extract || 'A random article from the everything index.',
+          u: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) ||
+            'https://en.wikipedia.org/wiki/' + encodeURIComponent(d.title.replace(/ /g, '_')),
+          img: d.thumbnail && d.thumbnail.source
+        };
+      });
+    },
+    media: function () {
+      var term = pick(ITUNES_TERMS);
+      var off = Math.floor(Math.random() * 100);
+      var url = 'https://itunes.apple.com/search?term=' + encodeURIComponent(term) +
+        '&media=music&entity=song&limit=25&offset=' + off;
+      return fetchJSON(url).then(function (data) {
+        var songs = (data.results || []).filter(function (s) { return s.trackId && s.trackName; });
+        if (!songs.length) throw new Error('no songs');
+        var s = pick(songs);
+        var artist = s.artistName ? ' \u2014 ' + s.artistName : '';
+        return {
+          id: 't1-media-' + s.trackId, ch: 'media', t: s.trackName + artist,
+          b: 'A random pull from the music catalog. Open it to hear a preview.',
+          u: 'https://music.apple.com/song/id' + s.trackId,
+          img: s.artworkUrl100
+        };
+      });
+    },
+    weird: function () {
+      return weirdServe();
+    },
+    dark: function () {
+      var last = loadLast();
+      var deck = DECKS.dark || [];
+      var options = deck.filter(function (c) { return c.id !== last.dark; });
+      var raw = pick(options.length ? options : deck);
+      if (!raw) throw new Error('empty deck');
+      last.dark = raw.id;
+      saveLast(last);
+      return Promise.resolve({ id: raw.id, ch: 'dark', t: raw.t, b: raw.b, u: raw.u });
+    }
+  };
+
+  function stripTags(s) {
+    return String(s || '').replace(/<[^>]*>/g, '').trim();
+  }
+
+  /* ---------- Tier 2 runners: each resolves a card ---------- */
+  var LONGREADS_SPAN = 24000;
+
+  var T2 = {
+    blogs: function () {
+      return fetchJSON('https://www.themarginalian.org/wp-json/wp/v2/posts?per_page=1&_fields=link,title').then(function (posts) {
+        var p = posts[0];
+        if (!p || !p.link) throw new Error('no post');
+        return {
+          id: 't2-blog-' + p.link, ch: 'blogs', t: stripTags(p.title && p.title.rendered),
+          b: 'The latest entry from The Marginalian, a daily blog of art, science, and wonder.',
+          u: p.link
+        };
+      });
+    },
+    code: function () {
+      var q = pick(GH_DEEP);
+      var page = 1 + Math.floor(Math.random() * 5);
+      var url = 'https://api.github.com/search/repositories?q=' + encodeURIComponent(q) + '&per_page=10&page=' + page;
+      return ghFetch(url).then(function (data) {
+        var items = data.items || [];
+        if (!items.length) throw new Error('no repos');
+        var r = pick(items);
+        return {
+          id: 't2-code-' + r.id, ch: 'code',
+          t: r.full_name + ' \u2605 ' + (r.stargazers_count || 0).toLocaleString('en-US'),
+          b: (r.description || 'A repo the search dug up.').slice(0, 160),
+          u: r.html_url
+        };
+      });
+    },
+    play: function () {
+      var itch = null;
+      SEEDS.forEach(function (s) { if (s.id === 's-itch-rand') itch = s; });
+      if (!itch) throw new Error('no randomizer');
+      return Promise.resolve({ id: 't2-play-itch', ch: 'play', t: itch.t, b: itch.b, u: itch.u });
+    },
+    learn: function () {
+      return Promise.resolve(deckCard('learn'));
+    },
+    media: function () {
+      return Promise.resolve({
+        id: 't2-media-petittube', ch: 'media', t: 'Petittube: a random corner of video',
+        b: 'Zero views, maximum mystery. The next button rolls another one.',
+        u: 'https://www.petittube.com/',
+        embed: 'https://www.petittube.com/', embedTitle: 'Petittube random video player'
+      });
+    },
+    weird: function () {
+      return Promise.resolve({
+        id: 't2-weird-kym', ch: 'weird', t: 'A random meme, documented',
+        b: 'Opens a random entry in the meme database. New tab, bring context.',
+        u: 'https://knowyourmeme.com/random', blank: true
+      });
+    },
+    dark: function () {
+      var found = null;
+      (DECKS.dark || []).forEach(function (c) { if (c.id === 'd-nosleep') found = c; });
+      if (!found) throw new Error('no nosleep card');
+      return Promise.resolve({ id: found.id, ch: 'dark', t: found.t, b: found.b, u: found.u, blank: true });
+    },
+    surprise2: function () {
+      var seconds = ['blogs', 'code', 'play', 'learn', 'media', 'weird', 'dark'];
+      var ch = pick(seconds);
+      if (ch === 'learn') return Promise.resolve(deckCard('learn'));
+      return T2[ch]();
+    }
+  };
+
+  var SURPRISE_ORDER = ['blogs', 'code', 'play', 'learn', 'media', 'weird', 'dark'];
+  var surpriseIdx = Math.floor(Math.random() * SURPRISE_ORDER.length);
+
+  /* Extra serves: latest commit (code), pool draw (media video pool). */
+  function latestCommit() {
+    return fetchJSON('https://api.github.com/repos/torvalds/linux/commits?per_page=1').then(function (list) {
+      var c = list[0];
+      if (!c) throw new Error('no commit');
+      var msg = ((c.commit && c.commit.message) || 'A commit').split('\n')[0].slice(0, 90);
+      return {
+        id: 't1-code-' + c.sha, ch: 'code', t: msg,
+        b: 'The newest commit to the Linux kernel, straight from the repo. Labelled latest, not random.',
+        u: c.html_url || 'https://github.com/torvalds/linux/commits'
+      };
+    });
+  }
+
+  function poolDraw() {
+    var last = loadLast();
+    var options = POOL.filter(function (c) { return c.id !== last.pool; });
+    var raw = pick(options.length ? options : POOL);
+    last.pool = raw.id;
+    saveLast(last);
+    return Promise.resolve({ id: raw.id, ch: 'media', t: raw.t, b: raw.b, u: raw.u });
+  }
+
+  /* Weird rotation: memes, images, reddit-random, generators, deck. */
+  function imgflipMeme() {
+    return fetchJSON('https://api.imgflip.com/get_memes').then(function (data) {
+      var memes = (data.data && data.data.memes) || [];
+      if (!memes.length) throw new Error('no memes');
+      var m = pick(memes);
+      return {
+        id: 't1-weird-' + m.id, ch: 'weird', t: m.name + ' (meme template)',
+        b: 'A random template from the meme API. Caption it in your head.',
+        u: m.page_url || m.url, img: m.url
+      };
+    });
+  }
+
+  function cleanFileName(title) {
+    var t = String(title || '').replace(/^File:/, '').replace(/\.[A-Za-z0-9]+$/, '');
+    t = t.replace(/_/g, ' ').replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (t.length > 70) t = t.slice(0, 67) + '...';
+    return t || 'Untitled file';
+  }
+
+  function commonsImage() {
+    var url = 'https://commons.wikimedia.org/w/api.php?action=query&generator=random&grnnamespace=6&grnlimit=1' +
+      '&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=640&format=json&origin=*';
+    return fetchJSON(url).then(function (data) {
+      var pages = (data.query && data.query.pages) || {};
+      var pg = pages[Object.keys(pages)[0]];
+      if (!pg || !pg.imageinfo || !pg.imageinfo[0]) throw new Error('no image');
+      var ii = pg.imageinfo[0];
+      var meta = ii.extmetadata || {};
+      var artist = stripTags((meta.Artist && meta.Artist.value) || 'Unknown photographer');
+      return {
+        id: 't1-weird-commons-' + (pg.pageid || Date.now()), ch: 'weird',
+        t: 'Random image: ' + cleanFileName(pg.title),
+        b: 'A freely licensed image from Wikimedia Commons, served at random.',
+        img: ii.thumburl || ii.url, u: ii.descriptionurl,
+        credit: 'Photo: ' + artist + ' · via Wikimedia Commons',
+        shareable: true
+      };
+    });
+  }
+
+  function redditCard() {
+    return {
+      id: 't1-weird-reddit', ch: 'weird', t: 'A random subreddit',
+      b: 'Reddit\u2019s own random button, as a link-out. No fetch, no JSON \u2014 the visit is the surprise.',
+      u: 'https://www.reddit.com/r/random', blank: true
+    };
+  }
+
+  var GEN = {
+    names: {
+      first: ['Ash', 'Bram', 'Cora', 'Dain', 'Elswyth', 'Fen', 'Greta', 'Hollis', 'Ivo', 'Juniper', 'Kell', 'Liora', 'Merrick', 'Nia', 'Orin', 'Petra', 'Quill', 'Rosalind', 'Soren', 'Tilda'],
+      last: ['Ashdown', 'Blackbriar', 'Coppersmith', 'Dunmore', 'Elmsworth', 'Fairwind', 'Grimshaw', 'Honeycutt', 'Ironbrow', 'Lantern', 'Mossgrove', 'Nightingale', 'Oakhart', 'Puddleduck', 'Quarryman', 'Ravensworth', 'Stonebridge', 'Thistledown', 'Underbough', 'Weatherby']
+    },
+    tavernAdj: ['Rusty', 'Golden', 'Sleepy', 'Prancing', 'Salty', 'One-Eyed', 'Merry', 'Silent', 'Copper', 'Velvet', 'Crooked', 'Lazy'],
+    tavernNoun: ['Badger', 'Lantern', 'Tankard', 'Pony', 'Anchor', 'Parrot', 'Crown', 'Oak', 'Kettle', 'Fox', 'Bell', 'Dragon'],
+    madWho: ['the mayor', 'a retired dragon', 'the lighthouse keeper', 'a nervous bard', 'the tax collector', 'a sleepwalking knight'],
+    madDid: ['lost', 'enchanted', 'misplaced', 'married', 'painted gold'],
+    madThing: ['the town bell', 'everyone\u2019s left shoe', 'the harvest moon', 'the mayor\u2019s wig', 'Tuesday'],
+    excuses: ['the bus waved back but did not stop', 'my sourdough starter filed a complaint', 'a goose claimed my parking spot', 'the elevator is unionizing', 'my alarm joined a band', 'GPS sent me to 2019'],
+    bandAdj: ['Velvet', 'Static', 'Midnight', 'Paper', 'Copper', 'Sleepy', 'Electric', 'lonely', 'Crimson', 'Modest'],
+    bandNoun: ['Parachutes', 'Badgers', 'Antennas', 'Teacups', 'Fireflies', 'Postcards', 'Lanterns', 'Submarines'],
+    questWho: ['A mushroom farmer', 'The night-shift baker', 'A retired pirate', 'The village librarian', 'A time-travelling janitor'],
+    questTask: ['rescue', 'relocate', 'befriend', 'out-sing', 'hide'],
+    questThing: ['haunted teapot', 'runaway parade float', 'cursed trombone', 'sleepy griffin', 'enormous turnip'],
+    questWhen: ['the next full moon', 'closing time', 'the tide comes in', 'the inspector arrives'],
+    powers: ['turn stale bread fresh again', 'always find the good parking spot', 'hear what plants gossip about', 'pause pigeons mid-strut'],
+    catches: ['only on Tuesdays', 'but it narrates everything you do', 'but pigeons remember', 'and it smells faintly of soup']
+  };
+
+  function genCard() {
+    var kinds = ['name', 'tavern', 'madlib', 'excuse', 'band', 'quest', 'power'];
+    var kind = kinds[genIdx % kinds.length];
+    genIdx++;
+    var t, b;
+    if (kind === 'name') {
+      t = 'Fantasy name: ' + pick(GEN.names.first) + ' ' + pick(GEN.names.last);
+      b = 'A name for your next character, tavern NPC, or Wi-Fi network.';
+    } else if (kind === 'tavern') {
+      t = 'Tavern: The ' + pick(GEN.tavernAdj) + ' ' + pick(GEN.tavernNoun);
+      b = 'Every adventure starts somewhere warm with questionable stew.';
+    } else if (kind === 'madlib') {
+      t = 'Mini story: ' + pick(GEN.madWho) + ' ' + pick(GEN.madDid) + ' ' + pick(GEN.madThing);
+      b = 'A three-word epic. Tell it with total confidence.';
+    } else if (kind === 'excuse') {
+      t = 'Excuse: ' + pick(GEN.excuses);
+      b = 'Sorry you are late. This ought to cover it.';
+    } else if (kind === 'band') {
+      t = 'Band name: The ' + pick(GEN.bandAdj) + ' ' + pick(GEN.bandNoun);
+      b = 'Unclaimed as far as anyone here knows. First album writes itself.';
+    } else if (kind === 'quest') {
+      t = 'Quest: ' + pick(GEN.questWho) + ' needs you to ' + pick(GEN.questTask) + ' the ' + pick(GEN.questThing);
+      b = 'Deadline: ' + pick(GEN.questWhen) + '. Reward: glory (store credit).';
+    } else {
+      t = 'Superpower: ' + pick(GEN.powers);
+      b = 'The catch: it works ' + pick(GEN.catches) + '.';
+    }
+    return {
+      id: 't1-weird-gen-' + kind + '-' + Date.now() % 100000, ch: 'weird', t: t,
+      b: b + ' Made up on the spot \u2014 nothing to visit, but you can save it.'
+    };
+  }
+
+  function weirdServe() {
+    var kind = WEIRD_ORDER[weirdIdx % WEIRD_ORDER.length];
+    weirdIdx++;
+    if (kind === 'memes') return imgflipMeme();
+    if (kind === 'images') return commonsImage();
+    if (kind === 'reddit') return Promise.resolve(redditCard());
+    if (kind === 'generators') return Promise.resolve(genCard());
+    return Promise.resolve(deckCard('weird'));
+  }
+
+  function surpriseT1() {
+    var ch = SURPRISE_ORDER[surpriseIdx % SURPRISE_ORDER.length];
+    surpriseIdx++;
+    return T1[ch]();
+  }
+
+  /* ---------- card rendering ---------- */
+  function renderCard(stage, card, opts) {
+    opts = opts || {};
+    var liked = isLiked(card.id);
+    var media = '';
+    if (card.img) {
+      media = '<img src="' + esc(card.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"' +
+        ' onerror="this.remove()" />';
+    } else if (card.embed && opts.embed !== false) {
+      media = '<iframe src="' + esc(card.embed) + '" title="' + esc(card.embedTitle || card.t) +
+        '" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>';
+    }
+    var openAttrs = card.u
+      ? 'href="' + esc(card.u) + '"' + (card.blank ? ' target="_blank" rel="noopener"' : '')
+      : 'href="#stumble-' + esc(card.id) + '"';
+    var openLink = card.u
+      ? '<a class="st-card__open" ' + openAttrs + '>Open it &#8594;</a>'
+      : '<span class="st-card__open" aria-hidden="true">Made up on the spot &mdash; nothing to visit</span>';
+    var credit = card.credit
+      ? '<p class="st-card__credit">' + esc(card.credit) + '</p>'
+      : '';
+    stage.innerHTML =
+      '<article class="st-card" data-card-id="' + esc(card.id) + '">' +
+      '<p class="st-card__eyebrow">' + esc(channelName(card.ch)) + '</p>' +
+      '<h3>' + (card.u
+        ? '<a ' + openAttrs + '>' + esc(card.t) + '</a>'
+        : esc(card.t)) + '</h3>' +
+      '<p>' + esc(card.b) + '</p>' + media + credit +
+      '<div class="st-card__row">' + openLink +
+      '<button type="button" class="st-like-btn" data-like="' + esc(card.id) + '" aria-pressed="' +
+      (liked ? 'true' : 'false') + '">' + (liked ? 'Saved \u2665' : 'Save it \u2661') + '</button>' +
+      (card.shareable ? '<button type="button" class="st-like-btn" data-share>Share \u21AA</button>' : '') +
+      '</div></article>';
+    var likeBtn = stage.querySelector('[data-like]');
+    if (likeBtn) {
+      likeBtn.addEventListener('click', function () {
+        var now = toggleLike(card);
+        likeBtn.setAttribute('aria-pressed', now ? 'true' : 'false');
+        likeBtn.textContent = now ? 'Saved \u2665' : 'Save it \u2661';
+      });
+    }
+    var shareBtn = stage.querySelector('[data-share]');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        var text = card.t + (card.u ? ' \u2014 ' + card.u : '');
+        function done(label) {
+          shareBtn.textContent = label;
+          setTimeout(function () { shareBtn.textContent = 'Share \u21AA'; }, 2000);
+        }
+        if (navigator.share) {
+          navigator.share({ title: card.t, text: card.b, url: card.u }).then(function () { done('Shared!'); }, function () { done('Share \u21AA'); });
+        } else if (navigator.clipboard && navigator.clipboard.writeText && card.u) {
+          navigator.clipboard.writeText(text).then(function () { done('Copied!'); }, function () { done('Share \u21AA'); });
+        }
+      });
+    }
+    if (card.embed) {
+      var row = stage.querySelector('.st-card__row');
+      var next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'st-like-btn';
+      next.textContent = 'Next video \u21BB';
+      next.addEventListener('click', function () {
+        var frame = stage.querySelector('iframe');
+        if (frame) frame.src = frame.src;
+      });
+      if (row) row.appendChild(next);
+    }
+  }
+
+  function renderDeckList(root, cards, showChannel) {
+    root.innerHTML = cards.map(function (raw) {
+      var ch = raw.ch;
+      var chLine = showChannel ? '<p class="st-mini__ch">' + esc(channelName(ch)) + '</p>' : '';
+      return '<li class="st-mini">' + chLine + '<h3><a href="' + esc(raw.u) + '">' +
+        esc(raw.t) + '</a></h3><p>' + esc(raw.b) + '</p>' +
+        '<button type="button" class="st-like-btn" data-deck-like="' + esc(raw.id) + '|' + esc(ch) +
+        '" aria-pressed="' + (isLiked(raw.id) ? 'true' : 'false') + '">' +
+        (isLiked(raw.id) ? 'Saved \u2665' : 'Save \u2661') + '</button></li>';
+    }).join('');
+    $all('[data-deck-like]', root).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var parts = btn.getAttribute('data-deck-like').split('|');
+        var ch = parts[1];
+        var found = null;
+        (DECKS[ch] || []).forEach(function (c) { if (c.id === parts[0]) found = c; });
+        if (!found) return;
+        var now = toggleLike({ id: found.id, ch: ch, t: found.t, b: found.b, u: found.u });
+        btn.setAttribute('aria-pressed', now ? 'true' : 'false');
+        btn.textContent = now ? 'Saved \u2665' : 'Save \u2661';
+      });
+    });
+  }
+
+  /* ---------- channel pages ---------- */
+  function deckWithChannel(ch) {
+    return (DECKS[ch] || []).map(function (c) {
+      return { id: c.id, ch: ch, t: c.t, b: c.b, u: c.u };
+    });
+  }
+
+  function initChannel(page) {
+    var ch = page === 'surprise' ? 'surprise' : page;
+    var stage = $('#st-stage');
+    var status = $('#st-status');
+    var btn = $('#st-go');
+    var deckRoot = $('#st-deck-list');
+    var tierBtns = $all('[data-tier]');
+    var tier = 't1';
+
+    function setStatus(msg) { if (status) status.textContent = msg; }
+
+    function runner() {
+      if (ch === 'surprise') return tier === 't1' ? surpriseT1 : T2.surprise2;
+      return tier === 't1' ? T1[ch] : T2[ch];
+    }
+
+    function fallbackNote() {
+      return tier === 't1'
+        ? 'That live pull missed \u2014 here is one from the deck instead.'
+        : 'That deep cut missed \u2014 here is one from the deck instead.';
+    }
+
+    function deckFallbackId() {
+      return ch === 'surprise' ? pick(SURPRISE_ORDER) : ch;
+    }
+
+    function stumble() {
+      if (!stage) return;
+      setStatus(tier === 't1' ? 'Rolling the dice\u2026' : 'Digging deeper\u2026');
+      stage.innerHTML = '<p class="st-status">Loading\u2026</p>';
+      var run;
+      try { run = runner()(); }
+      catch (e) { run = Promise.reject(e); }
+      run.then(function (card) {
+        setStatus('');
+        renderCard(stage, card);
+      }).catch(function () {
+        try {
+          var fb = ch === 'surprise' ? deckCard(deckFallbackId()) : deckCard(ch);
+          if (!fb.u) fb = deckCard('learn');
+          setStatus(fallbackNote());
+          renderCard(stage, fb, { embed: false });
+        } catch (e) {
+          setStatus('The deck is empty somewhere. Try again?');
+          stage.innerHTML = '';
+        }
+      });
+    }
+
+    if (btn) btn.addEventListener('click', stumble);
+
+    $all('[data-extra]').forEach(function (x) {
+      x.addEventListener('click', function () {
+        var kind = x.getAttribute('data-extra');
+        if (!stage) return;
+        setStatus(kind === 'pool' ? 'Drawing from the pool\u2026' : 'Fetching the latest\u2026');
+        stage.innerHTML = '<p class="st-status">Loading\u2026</p>';
+        var run = kind === 'pool' ? poolDraw() : latestCommit();
+        run.then(function (card) {
+          setStatus('');
+          renderCard(stage, card);
+        }).catch(function () {
+          setStatus('That missed \u2014 try the main button instead.');
+          stage.innerHTML = '';
+        });
+      });
+    });
+
+    tierBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        tier = b.getAttribute('data-tier');
+        tierBtns.forEach(function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+      });
+    });
+
+    if (deckRoot) {
+      var pool = [];
+      if (ch === 'surprise') {
+        Object.keys(DECKS).forEach(function (k) { pool = pool.concat(deckWithChannel(k)); });
+      } else {
+        pool = deckWithChannel(ch);
+      }
+      var preview = shuffle(pool).slice(0, 5);
+      renderDeckList(deckRoot, preview, ch === 'surprise');
+      var openBtn = $('#st-open-deck');
+      if (openBtn) {
+        var target = ch === 'surprise' ? '/stumble/browse/' : '/stumble/browse/?channel=' + encodeURIComponent(ch);
+        openBtn.setAttribute('href', target);
+      }
+    }
+  }
+
+  /* ---------- home ---------- */
+  function initHome() {
+    var tiles = $('#st-tiles');
+    if (tiles) {
+      tiles.innerHTML = CHANNELS.filter(function (c) { return c.id !== 'surprise'; }).map(function (c) {
+        return '<li><a class="st-tile" href="/stumble/' + esc(c.id) + '/">' +
+          '<h2>' + esc(c.name) + '</h2><p>' + esc(c.tile) + '</p></a></li>';
+      }).join('');
+    }
+    var preview = $('#st-likes-list');
+    if (preview) {
+      var likes = loadLikes().slice(0, 3);
+      if (!likes.length) {
+        preview.innerHTML = '<p style="margin:0">Nothing saved yet. Hit \u201cSave it\u201d on anything good.</p>';
+      } else {
+        preview.innerHTML = '<ul>' + likes.map(function (c) {
+          return c.u
+            ? '<li><a href="' + esc(c.u) + '">' + esc(c.t) + '</a></li>'
+            : '<li>' + esc(c.t) + '</li>';
+        }).join('') + '</ul>';
+      }
+    }
+  }
+
+  /* ---------- likes page ---------- */
+  function initLikes() {
+    var root = $('#st-likes-root');
+    var copyBtn = $('#st-copy');
+    function draw() {
+      var likes = loadLikes();
+      if (copyBtn) copyBtn.hidden = !likes.length;
+      if (!likes.length) {
+        root.innerHTML = '<div class="st-empty"><p style="margin:0 0 0.75rem">No saves yet. Go press some buttons.</p>' +
+          '<a class="st-btn st-btn--ghost" href="/stumble/">Back to Stumble</a></div>';
+        return;
+      }
+      root.innerHTML = likes.map(function (c) {
+        var title = c.u
+          ? '<h3><a href="' + esc(c.u) + '">' + esc(c.t) + '</a></h3>'
+          : '<h3>' + esc(c.t) + '</h3>';
+        return '<div class="st-like-row"><div class="st-like-row__body">' +
+          '<p class="st-mini__ch">' + esc(channelName(c.ch)) + '</p>' +
+          title +
+          '<p>' + esc(c.b) + '</p></div>' +
+          '<button type="button" class="st-like-btn" data-unlike="' + esc(c.id) + '">Remove</button></div>';
+      }).join('');
+      $all('[data-unlike]', root).forEach(function (b) {
+        b.addEventListener('click', function () {
+          saveLikes(loadLikes().filter(function (c) { return c.id !== b.getAttribute('data-unlike'); }));
+          draw();
+        });
+      });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var text = loadLikes().map(function (c) { return c.u ? c.t + ' \u2014 ' + c.u : c.t + ' (made up on the spot)'; }).join('\n');
+        function done() { copyBtn.textContent = 'Copied!'; setTimeout(function () { copyBtn.textContent = 'Copy list'; }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+    }
+    draw();
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { window.prompt('Copy your saves:', text); }
+  }
+
+  /* ---------- browse page ---------- */
+  function initBrowse() {
+    var chipsRoot = $('#st-chips');
+    var search = $('#st-search');
+    var list = $('#st-list');
+    var params = {};
+    try {
+      window.location.search.replace(/^\?/, '').split('&').forEach(function (pair) {
+        var kv = pair.split('=');
+        if (kv[0]) params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || '');
+      });
+    } catch (e) { /* no params */ }
+    var active = params.channel || 'all';
+    var activeTag = 'all';
+    var query = '';
+
+    function allCards() {
+      var out = [];
+      Object.keys(DECKS).forEach(function (ch) {
+        (DECKS[ch] || []).forEach(function (c) {
+          out.push({ id: c.id, ch: ch, t: c.t, b: c.b, u: c.u, g: c.g || [] });
+        });
+      });
+      return out;
+    }
+
+    function allTags() {
+      var seen = {};
+      all.forEach(function (c) { c.g.forEach(function (t) { seen[t] = true; }); });
+      return Object.keys(seen).sort();
+    }
+
+    var all = allCards();
+
+    function drawChips() {
+      var chips = [{ id: 'all', name: 'All' }].concat(CHANNELS.filter(function (c) { return c.id !== 'surprise'; }));
+      chipsRoot.innerHTML = chips.map(function (c) {
+        return '<button type="button" class="st-chip" data-chip="' + esc(c.id) + '" aria-pressed="' +
+          (c.id === active ? 'true' : 'false') + '">' + esc(c.name) + '</button>';
+      }).join('');
+      $all('[data-chip]', chipsRoot).forEach(function (b) {
+        b.addEventListener('click', function () {
+          active = b.getAttribute('data-chip');
+          $all('[data-chip]', chipsRoot).forEach(function (x) {
+            x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+          });
+          drawList();
+        });
+      });
+    }
+
+    function drawTags() {
+      var root = $('#st-tags');
+      if (!root) return;
+      var tags = ['all'].concat(allTags());
+      root.innerHTML = tags.map(function (t) {
+        return '<button type="button" class="st-chip" data-tag="' + esc(t) + '" aria-pressed="' +
+          (t === activeTag ? 'true' : 'false') + '">' + (t === 'all' ? 'All tags' : esc(t)) + '</button>';
+      }).join('');
+      $all('[data-tag]', root).forEach(function (b) {
+        b.addEventListener('click', function () {
+          activeTag = b.getAttribute('data-tag');
+          $all('[data-tag]', root).forEach(function (x) {
+            x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+          });
+          drawList();
+        });
+      });
+    }
+
+    function drawList() {
+      var q = query.trim().toLowerCase();
+      var cards = all.filter(function (c) {
+        if (active !== 'all' && c.ch !== active) return false;
+        if (activeTag !== 'all' && c.g.indexOf(activeTag) < 0) return false;
+        if (q && (c.t + ' ' + c.b).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      });
+      if (!cards.length) {
+        list.innerHTML = '<li class="st-empty">Nothing matches. Try fewer words, or more chaos.</li>';
+        return;
+      }
+      renderDeckList(list, cards, active === 'all');
+    }
+
+    if (search) {
+      search.addEventListener('input', function () { query = search.value; drawList(); });
+    }
+    var resetBtn = $('#st-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        active = 'all';
+        activeTag = 'all';
+        query = '';
+        if (search) search.value = '';
+        drawChips();
+        drawTags();
+        drawList();
+      });
+    }
+    drawChips();
+    drawTags();
+    drawList();
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    var page = document.body.getAttribute('data-stumble-page');
+    if (!page) return;
+    if (page === 'home') initHome();
+    else if (page === 'likes') initLikes();
+    else if (page === 'browse') initBrowse();
+    else initChannel(page);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else { init(); }
+})();
