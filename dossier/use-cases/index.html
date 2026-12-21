@@ -1,137 +1,125 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How I use Dossier — Dossier — York Develops</title>
+  <title>How the developer uses it — Dossier</title>
   <meta name="description" content="Four stories from the developer's own roster: eleven characters run from exports, the Fang set hunt, the road to raid, and a comment that shipped.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://yorkdevelops.com/dossier/use-cases/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yorkdevelops.com/dossier/use-cases/">
-  <meta property="og:title" content="How I use Dossier">
+  <meta property="og:title" content="How the developer uses it — Dossier">
   <meta property="og:description" content="Four stories from the developer's own roster, run from exports instead of memory.">
-  <meta property="og:site_name" content="York Develops">
+  <meta property="og:site_name" content="Dossier">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="How I use Dossier">
+  <meta name="twitter:title" content="How the developer uses it — Dossier">
   <meta name="twitter:description" content="Four stories from the developer's own roster, run from exports instead of memory.">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/site-chrome.js"></script>
-  <script src="/js/main.js"></script>
   <style>
-    /* Dossier product identity — page-scoped, YorkDevelops tokens only. */
-    .dos-story {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      margin: 20px 0 0;
-    }
-    .dos-story h2 {
-      font-family: var(--font-heading);
-      font-size: 1.3rem;
-      margin: 0 0 12px;
-    }
-    .dos-story p {
-      color: var(--text-secondary);
-      max-width: 72ch;
-    }
-    .dos-story p:last-child { margin-bottom: 0; }
-    .dos-story strong { color: var(--text-primary); }
-    .dos-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 24px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    .dos-nav a {
-      display: inline-block;
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      text-decoration: none;
-    }
-    .dos-nav a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .dos-nav a[aria-current="page"] {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .dos-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-      margin: 28px 0 0;
-    }
-    .dos-fineprint {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      max-width: 70ch;
-    }
-    .dos-companion {
-      margin-top: 28px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    /* Dossier product identity — parchment chronicler. Page-scoped; shared tokens untouched. */
+    body.dossier { margin: 0; background: #F3E8CF; color: #2B2117; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
+    body.dossier a { color: #A31621; }
+    body.dossier a:hover { color: #7A0F19; }
+    .dwrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .dsite { background: #EDDFBE; border-bottom: 3px solid #A31621; }
+    .dsite__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 12px 20px; }
+    .dbrand { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.55rem; font-weight: 700; color: #2B2117; text-decoration: none; letter-spacing: .02em; margin-right: auto; }
+    .dbrand::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #A31621; margin-right: .45em; }
+    .dnav { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; padding: 0; list-style: none; font-size: .92rem; }
+    .dnav a { color: #2B2117; text-decoration: none; padding: 4px 2px; }
+    .dnav a:hover { color: #A31621; }
+    .dnav a[aria-current="page"] { color: #A31621; font-weight: 700; border-bottom: 2px solid #A31621; }
+    .dbtn { display: inline-block; background: #A31621; color: #FCF7E8 !important; text-decoration: none; font-weight: 700; padding: 10px 24px; border-radius: 10px; }
+    .dbtn:hover { background: #7A0F19; color: #FCF7E8 !important; }
+    .dhero { padding: 40px 0 8px; }
+    .dhero__eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #8A6A1C; margin: 0 0 10px; }
+    .dhero h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; margin: 0 0 10px; }
+    .dhero p { font-size: 1.1rem; color: #4A3A28; margin: 0; max-width: 62ch; }
+    .dstory { background: #FCF7E8; border: 1px solid #D9C69C; border-radius: 14px; padding: 26px; margin: 18px 0 0; }
+    .dstory__frame { font-size: .85rem; color: #8A6A1C; font-style: italic; margin: 0 0 10px; }
+    .dstory h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.4rem; margin: 0 0 10px; }
+    .dstory p { color: #4A3A28; max-width: 72ch; margin: 0; }
+    .dstory strong { color: #2B2117; }
+    .dcta-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 26px; }
+    .dfineprint { color: #4A3A28; font-size: .9rem; max-width: 70ch; }
+    .dcompanion { margin-top: 22px; font-size: .85rem; color: #6B5844; }
+    .dfoot { margin-top: 44px; border-top: 3px solid #A31621; background: #EDDFBE; }
+    .dfoot__row { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; padding: 20px; font-size: .88rem; }
+    .dfoot__row nav ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; padding: 0; list-style: none; }
+    .dfoot__row nav a { color: #2B2117; text-decoration: none; }
+    .dfoot__row nav a:hover { color: #A31621; }
+    .dfoot__fine { color: #6B5844; font-size: .82rem; padding: 0 20px 22px; margin: 0; }
   </style>
 </head>
-<body>
-  <div id="site-nav"></div>
-  <main>
-    <div class="page-header">
-      <div class="container">
-        <div class="page-header__content">
-          <p class="page-header__eyebrow">// dossier</p>
-          <h1 class="page-header__title">How I use Dossier</h1>
-          <p class="page-header__desc">Four stories from my own roster. Everything below happened in-game and was read back out of exports — no hypotheticals.</p>
-        </div>
-      </div>
+<body class="dossier">
+  <header class="dsite">
+    <div class="dwrap dsite__row">
+      <a class="dbrand" href="/dossier/">Dossier</a>
+      <nav aria-label="Dossier pages">
+        <ul class="dnav">
+          <li><a href="/dossier/">Home</a></li>
+          <li><a href="/dossier/use-cases/" aria-current="page">Inside Dossier</a></li>
+          <li><a href="/dossier/guide/">Guide</a></li>
+          <li><a href="/dossier/whats-coming/">What&rsquo;s coming</a></li>
+        </ul>
+      </nav>
+      <a class="dbtn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download</a>
     </div>
-    <div class="container">
-      <section aria-label="Use cases">
-        <article class="dos-story">
-          <h2>Eleven characters, one roster</h2>
-          <p>I run <strong>eleven characters</strong>: two hunters, a druid, a mage, a shaman, a warlock, a priest, a rogue, a warrior, a paladin — and a second druid who exists to gather. Around them orbit duo partners, bank alts, and dedicated crafters. That is far past what fits in anyone&rsquo;s head, and it never lived in a spreadsheet either: it lives in exports. When I need to know who can craft what, who is holding which bag space, or which alt is closest to useful, I ask the exports instead of logging in eleven times. My guild is <strong>Lament of the Fallen</strong>, and half the reason the roster works is that the data about it is always one export old, never one memory old.</p>
-        </article>
-        <article class="dos-story">
-          <h2>The Fang set and the whelpling</h2>
-          <p>My druid <strong>Sorinis holds one of five Embrace of the Viper pieces</strong> — a start, not a set. My hunter <strong>Orinis owns the full set: four worn, one banked</strong> — on the one character in the roster who can never use its serpent form bonus. That is the kind of irony you only catch when the data sits still long enough to look at. Same story with the <strong>Tiny Emerald Whelpling: 284 Dreaming Whelp kills recorded, no drop yet</strong>. Dossier doesn&rsquo;t make the whelpling drop. It makes the hunt legible — every session logged, every dry streak counted, so the decision to keep going is a decision instead of a shrug.</p>
-        </article>
-        <article class="dos-story">
-          <h2>The road to raid</h2>
-          <p>Sorinis went from <strong>level 1 to a level 53 raid healer</strong>, and the gear and talent decisions along the way came from exports, not vibes. Twice the numbers overruled my eyes: I valued <strong>spirit and stamina sustain over raw +healing</strong> because the data said the longer mana pool healed more over a fight than the bigger number — and I <strong>kept a banked staff over a shinier-looking option</strong> for the same reason. When the raid asked whether the healer was ready, the answer was already written down.</p>
-        </article>
-        <article class="dos-story">
-          <h2>A comment that shipped</h2>
-          <p>CurseForge comments became features. <strong>Kincayd&rsquo;s integration requests shipped in 4.0.0.</strong> Then user_uiufuh50g5zpv9a6 filed three reports — <strong>character name missing from exports, Lockpicking missing, and export presets</strong> — and all three shipped in <strong>4.1.0 &ldquo;The Beautify Update.&rdquo;</strong> That is the whole development model: players point at the gap, exports prove it, the next version closes it.</p>
-        </article>
-        <div class="dos-cta-row">
-          <a class="btn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download Dossier 4.1.0</a>
-          <a href="/dossier/whats-coming/">See what&rsquo;s coming &rarr;</a>
-        </div>
-        <p class="dos-fineprint">Dossier reads your character the way the game knows them and turns it into answers. Free on CurseForge, works on the Forever client.</p>
-        <ul class="dos-nav" aria-label="Dossier pages">
-          <li><a href="/dossier/">Dossier home</a></li>
-          <li><a href="/dossier/use-cases/" aria-current="page">How I use it</a></li>
-          <li><a href="/dossier/whats-coming/">What's coming</a></li>
+  </header>
+  <main class="dwrap">
+    <div class="dhero">
+      <p class="dhero__eyebrow">Field notes, not hypotheticals</p>
+      <h1>How the developer uses it</h1>
+      <p>Four stories from the developer&rsquo;s own roster. Everything below happened in-game and was read back out of exports — no hypotheticals.</p>
+    </div>
+    <section aria-label="Stories">
+      <article class="dstory">
+        <p class="dstory__frame">How the developer runs eleven characters without logging in eleven times.</p>
+        <h2>Eleven characters, one roster</h2>
+        <p>I run <strong>eleven characters</strong>: two hunters, a druid, a mage, a shaman, a warlock, a priest, a rogue, a warrior, a paladin — and a second druid who exists to gather. Around them orbit duo partners, bank alts, and dedicated crafters. That is far past what fits in anyone&rsquo;s head, and it never lived in a spreadsheet either: it lives in exports. When I need to know who can craft what, who is holding which bag space, or which alt is closest to useful, I ask the exports instead of logging in eleven times. My guild is <strong>Lament of the Fallen</strong>, and half the reason the roster works is that the data about it is always one export old, never one memory old.</p>
+      </article>
+      <article class="dstory">
+        <p class="dstory__frame">What the data catches that eyes miss.</p>
+        <h2>The Fang set and the whelpling</h2>
+        <p>My druid <strong>Sorinis holds one of five Embrace of the Viper pieces</strong> — a start, not a set. My hunter <strong>Orinis owns the full set: four worn, one banked</strong> — on the one character in the roster who can never use its serpent form bonus. That is the kind of irony you only catch when the data sits still long enough to look at. Same story with the <strong>Tiny Emerald Whelpling: 284 Dreaming Whelp kills recorded, no drop yet</strong>. Dossier doesn&rsquo;t make the whelpling drop. It makes the hunt legible — every session logged, every dry streak counted, so the decision to keep going is a decision instead of a shrug.</p>
+      </article>
+      <article class="dstory">
+        <p class="dstory__frame">How exports settled two gear arguments.</p>
+        <h2>The road to raid</h2>
+        <p>Sorinis went from <strong>level 1 to a level 53 raid healer</strong>, and the gear and talent decisions along the way came from exports, not vibes. Twice the numbers overruled my eyes: I valued <strong>spirit and stamina sustain over raw +healing</strong> because the data said the longer mana pool healed more over a fight than the bigger number — and I <strong>kept a banked staff over a shinier-looking option</strong> for the same reason. When the raid asked whether the healer was ready, the answer was already written down.</p>
+      </article>
+      <article class="dstory">
+        <p class="dstory__frame">How player comments become releases.</p>
+        <h2>A comment that shipped</h2>
+        <p>CurseForge comments became features. <strong>Kincayd&rsquo;s integration requests shipped in 4.0.0.</strong> Then user_uiufuh50g5zpv9a6 filed three reports — <strong>character name missing from exports, Lockpicking missing, and export presets</strong> — and all three shipped in <strong>4.1.0 &ldquo;The Beautify Update.&rdquo;</strong> That is the whole development model: players point at the gap, exports prove it, the next version closes it.</p>
+      </article>
+      <div class="dcta-row">
+        <a class="dbtn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download Dossier 4.1.0</a>
+        <a href="/dossier/guide/">Learn the workflow in the guide &rarr;</a>
+      </div>
+      <p class="dfineprint">Dossier reads your character the way the game knows them and turns it into answers. Free on CurseForge, works on the Forever client.</p>
+      <p class="dcompanion">Companion showcase: <a href="https://yorkdevelops.com/wow-forever-command-center/">The Command Center — the developer&rsquo;s full character showcase</a>.</p>
+    </section>
+  </main>
+  <footer class="dfoot">
+    <div class="dwrap dfoot__row">
+      <nav aria-label="Dossier pages">
+        <ul>
+          <li><a href="/dossier/">Home</a></li>
+          <li><a href="/dossier/use-cases/">Inside Dossier</a></li>
+          <li><a href="/dossier/guide/">Guide</a></li>
+          <li><a href="/dossier/whats-coming/">What&rsquo;s coming</a></li>
           <li><a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download</a></li>
         </ul>
-        <p class="dos-companion">Companion showcase: <a href="https://yorkdevelops.com/wow-forever-command-center/">The Command Center — the developer&rsquo;s full character showcase</a>.</p>
-      </section>
+      </nav>
     </div>
-  </main>
-  <div id="site-footer"></div>
+    <p class="dwrap dfoot__fine">Dossier is a free character chronicler for World of Warcraft Forever. 4.1.0 is live on CurseForge — the files page is the source of truth. Built by Cody.</p>
+  </footer>
 </body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What's coming — Dossier — York Develops</title>
+  <title>What's coming — Dossier</title>
   <meta name="description" content="The Dossier 5.0 roadmap: one home window for the whole addon family, a prompt builder, a character dashboard, Hardcore, PvP, and RP.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://yorkdevelops.com/dossier/whats-coming/">
@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://yorkdevelops.com/dossier/whats-coming/">
   <meta property="og:title" content="What's coming — Dossier">
   <meta property="og:description" content="Dossier is becoming a family. The 5.0 roadmap: one home, prompt builder, dashboard, Hardcore, PvP, RP.">
-  <meta property="og:site_name" content="York Develops">
+  <meta property="og:site_name" content="Dossier">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="What's coming — Dossier">
@@ -21,146 +21,124 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/site-chrome.js"></script>
-  <script src="/js/main.js"></script>
   <style>
-    /* Dossier product identity — page-scoped, YorkDevelops tokens only. */
-    .dos-road {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      margin: 20px 0 0;
-    }
-    .dos-road h2 {
-      font-family: var(--font-heading);
-      font-size: 1.3rem;
-      margin: 0 0 12px;
-    }
-    .dos-road p {
-      color: var(--text-secondary);
-      max-width: 72ch;
-    }
-    .dos-road p:last-child { margin-bottom: 0; }
-    .dos-road strong { color: var(--text-primary); }
-    .dos-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .dos-tag--muted {
-      border-color: var(--border);
-      color: var(--text-muted);
-    }
-    .dos-tag--amber {
-      border-color: var(--amber);
-      color: var(--amber);
-    }
-    .dos-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 24px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    .dos-nav a {
-      display: inline-block;
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      text-decoration: none;
-    }
-    .dos-nav a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .dos-nav a[aria-current="page"] {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .dos-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-      margin: 28px 0 0;
-    }
-    .dos-fineprint {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      max-width: 70ch;
-    }
-    .dos-companion {
-      margin-top: 28px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    /* Dossier product identity — parchment chronicler. Page-scoped; shared tokens untouched. */
+    body.dossier { margin: 0; background: #F3E8CF; color: #2B2117; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
+    body.dossier a { color: #A31621; }
+    body.dossier a:hover { color: #7A0F19; }
+    .dwrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .dsite { background: #EDDFBE; border-bottom: 3px solid #A31621; }
+    .dsite__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 12px 20px; }
+    .dbrand { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.55rem; font-weight: 700; color: #2B2117; text-decoration: none; letter-spacing: .02em; margin-right: auto; }
+    .dbrand::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #A31621; margin-right: .45em; }
+    .dnav { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; padding: 0; list-style: none; font-size: .92rem; }
+    .dnav a { color: #2B2117; text-decoration: none; padding: 4px 2px; }
+    .dnav a:hover { color: #A31621; }
+    .dnav a[aria-current="page"] { color: #A31621; font-weight: 700; border-bottom: 2px solid #A31621; }
+    .dbtn { display: inline-block; background: #A31621; color: #FCF7E8 !important; text-decoration: none; font-weight: 700; padding: 10px 24px; border-radius: 10px; }
+    .dbtn:hover { background: #7A0F19; color: #FCF7E8 !important; }
+    .dhero { padding: 40px 0 8px; }
+    .dhero__eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #8A6A1C; margin: 0 0 10px; }
+    .dhero h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; margin: 0 0 10px; }
+    .dhero p { font-size: 1.1rem; color: #4A3A28; margin: 0; max-width: 62ch; }
+    .droad { background: #FCF7E8; border: 1px solid #D9C69C; border-radius: 14px; padding: 24px; margin: 18px 0 0; }
+    .droad h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.3rem; margin: 0 0 10px; }
+    .droad p { color: #4A3A28; max-width: 72ch; margin: 0; }
+    .droad strong { color: #2B2117; }
+    .dtag { display: inline-block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; border: 1px solid #A31621; color: #A31621; margin-bottom: 10px; }
+    .dtag--muted { border-color: #6B5844; color: #6B5844; }
+    .dtag--amber { border-color: #8A6A1C; color: #8A6A1C; }
+    .dhardcore { display: grid; grid-template-columns: 140px 1fr; gap: 22px; align-items: center; background: #2B2117; color: #F3E8CF; border-radius: 16px; padding: 26px; margin: 18px 0 0; border: 2px solid #A31621; }
+    .dhardcore img { width: 140px; height: 140px; border-radius: 18px; border: 2px solid #8A6A1C; }
+    .dhardcore h2 { font-family: Georgia, serif; font-size: 1.3rem; margin: 0 0 8px; color: #F3E8CF; }
+    .dhardcore p { color: #D9C69C; margin: 0; }
+    .dhardcore strong { color: #F3E8CF; }
+    .dcta-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 26px; }
+    .dfineprint { color: #4A3A28; font-size: .9rem; max-width: 70ch; }
+    .dcompanion { margin-top: 22px; font-size: .85rem; color: #6B5844; }
+    .dfoot { margin-top: 44px; border-top: 3px solid #A31621; background: #EDDFBE; }
+    .dfoot__row { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; padding: 20px; font-size: .88rem; }
+    .dfoot__row nav ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; padding: 0; list-style: none; }
+    .dfoot__row nav a { color: #2B2117; text-decoration: none; }
+    .dfoot__row nav a:hover { color: #A31621; }
+    .dfoot__fine { color: #6B5844; font-size: .82rem; padding: 0 20px 22px; margin: 0; }
+    @media (max-width: 640px) {
+      .dhardcore { grid-template-columns: 1fr; }
+      .dsite__row { gap: 8px 14px; }
     }
   </style>
 </head>
-<body>
-  <div id="site-nav"></div>
-  <main>
-    <div class="page-header">
-      <div class="container">
-        <div class="page-header__content">
-          <p class="page-header__eyebrow">// dossier</p>
-          <h1 class="page-header__title">What&rsquo;s coming</h1>
-          <p class="page-header__desc">The Dossier 5.0 roadmap. 5.0 is in development throughout — 4.1.0 is the release you can download today.</p>
-        </div>
-      </div>
+<body class="dossier">
+  <header class="dsite">
+    <div class="dwrap dsite__row">
+      <a class="dbrand" href="/dossier/">Dossier</a>
+      <nav aria-label="Dossier pages">
+        <ul class="dnav">
+          <li><a href="/dossier/">Home</a></li>
+          <li><a href="/dossier/use-cases/">Inside Dossier</a></li>
+          <li><a href="/dossier/guide/">Guide</a></li>
+          <li><a href="/dossier/whats-coming/" aria-current="page">What&rsquo;s coming</a></li>
+        </ul>
+      </nav>
+      <a class="dbtn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download</a>
     </div>
-    <div class="container">
-      <section aria-label="Roadmap">
-        <div class="dos-road">
-          <span class="dos-tag">In development</span>
-          <h2>Dossier is becoming a family</h2>
-          <p><strong>5.0 rebuilds Dossier as the home every Dossier addon lives in</strong> — one window, addons as tabs down the side, and a home screen that asks <strong>&ldquo;what do you want to do?&rdquo;</strong> instead of showing you a settings panel. One place to live; the family moves in around you.</p>
-        </div>
-        <div class="dos-road">
-          <span class="dos-tag">In development</span>
-          <h2>The prompt builder</h2>
-          <p>Tell Dossier what you want to know and <strong>it builds the prompt from your live character</strong> — including exactly the data that question needs and nothing it doesn&rsquo;t. No more pasting stat dumps into a chat window and hoping you grabbed the right lines; the builder assembles the question, the relevant character data, and nothing else.</p>
-        </div>
-        <div class="dos-road">
-          <span class="dos-tag">In development</span>
-          <h2>The character dashboard</h2>
-          <p><strong>Sometimes you don&rsquo;t want to ask anything — you just want to look.</strong> The dashboard is the at-a-glance answer: your character&rsquo;s state, readable in one screen, no questions required.</p>
-        </div>
-        <div class="dos-road">
-          <span class="dos-tag dos-tag--amber">Feb 4, 2027</span>
+  </header>
+  <main class="dwrap">
+    <div class="dhero">
+      <p class="dhero__eyebrow">The Dossier 5.0 roadmap</p>
+      <h1>What&rsquo;s coming</h1>
+      <p>The Dossier 5.0 roadmap. 5.0 is in development throughout — 4.1.0 is the release you can download today.</p>
+    </div>
+    <section aria-label="Roadmap">
+      <div class="droad">
+        <span class="dtag">In development</span>
+        <h2>Dossier is becoming a family</h2>
+        <p><strong>5.0 rebuilds Dossier as the home every Dossier addon lives in</strong> — one window, addons as tabs down the side, and a home screen that asks <strong>&ldquo;what do you want to do?&rdquo;</strong> instead of showing you a settings panel. One place to live; the family moves in around you.</p>
+      </div>
+      <div class="droad">
+        <span class="dtag">In development</span>
+        <h2>The prompt builder</h2>
+        <p>Tell Dossier what you want to know and <strong>it builds the prompt from your live character</strong> — including exactly the data that question needs and nothing it doesn&rsquo;t. No more pasting stat dumps into a chat window and hoping you grabbed the right lines; the builder assembles the question, the relevant character data, and nothing else.</p>
+      </div>
+      <div class="droad">
+        <span class="dtag">In development</span>
+        <h2>The character dashboard</h2>
+        <p><strong>Sometimes you don&rsquo;t want to ask anything — you just want to look.</strong> The dashboard is the at-a-glance answer: your character&rsquo;s state, readable in one screen, no questions required.</p>
+      </div>
+      <div class="dhardcore">
+        <img src="/dossier/img/emblem-hardcore.png" alt="Dossier Hardcore key art emblem — a dark book and quill sealed in crimson wax" loading="lazy">
+        <div>
+          <span class="dtag dtag--amber">Feb 4, 2027</span>
           <h2>Dossier Hardcore</h2>
           <p><strong>Dossier Hardcore arrives with the Hardcore launch on February 4, 2027</strong> — survival checks for characters that only get one life.</p>
         </div>
-        <div class="dos-road">
-          <span class="dos-tag dos-tag--muted">Planned · no date</span>
-          <h2>Dossier PvP and Dossier RP</h2>
-          <p><strong>Planned, no dates.</strong> PvP tracking and RP voice join the family when they&rsquo;re ready — and not before.</p>
-        </div>
-        <div class="dos-cta-row">
-          <a class="btn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download Dossier 4.1.0</a>
-          <a href="/dossier/use-cases/">&larr; How I use it</a>
-        </div>
-        <p class="dos-fineprint">4.1.0 &ldquo;The Beautify Update&rdquo; is the available-now release, free on CurseForge. Everything above it is the plan — marked as such, no exceptions.</p>
-        <ul class="dos-nav" aria-label="Dossier pages">
-          <li><a href="/dossier/">Dossier home</a></li>
-          <li><a href="/dossier/use-cases/">How I use it</a></li>
-          <li><a href="/dossier/whats-coming/" aria-current="page">What's coming</a></li>
+      </div>
+      <div class="droad">
+        <span class="dtag dtag--muted">Planned · no date</span>
+        <h2>Dossier PvP and Dossier RP</h2>
+        <p><strong>Planned, no dates.</strong> PvP tracking and RP voice join the family when they&rsquo;re ready — and not before.</p>
+      </div>
+      <div class="dcta-row">
+        <a class="dbtn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download Dossier 4.1.0</a>
+        <a href="/dossier/use-cases/">&larr; Inside Dossier</a>
+      </div>
+      <p class="dfineprint">4.1.0 &ldquo;The Beautify Update&rdquo; is the available-now release, free on CurseForge. Everything above it is the plan — marked as such, no exceptions.</p>
+      <p class="dcompanion">Companion showcase: <a href="https://yorkdevelops.com/wow-forever-command-center/">The Command Center — the developer&rsquo;s full character showcase</a>.</p>
+    </section>
+  </main>
+  <footer class="dfoot">
+    <div class="dwrap dfoot__row">
+      <nav aria-label="Dossier pages">
+        <ul>
+          <li><a href="/dossier/">Home</a></li>
+          <li><a href="/dossier/use-cases/">Inside Dossier</a></li>
+          <li><a href="/dossier/guide/">Guide</a></li>
+          <li><a href="/dossier/whats-coming/">What&rsquo;s coming</a></li>
           <li><a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download</a></li>
         </ul>
-        <p class="dos-companion">Companion showcase: <a href="https://yorkdevelops.com/wow-forever-command-center/">The Command Center — the developer&rsquo;s full character showcase</a>.</p>
-      </section>
+      </nav>
     </div>
-  </main>
-  <div id="site-footer"></div>
+    <p class="dwrap dfoot__fine">Dossier is a free character chronicler for World of Warcraft Forever. 4.1.0 is live on CurseForge — the files page is the source of truth. Built by Cody.</p>
+  </footer>
 </body>
 </html>

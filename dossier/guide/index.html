@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide — Dossier</title>
+  <meta name="description" content="The Dossier guide: install, make an export, read it with an AI, every tab and command, and fixes for what usually goes wrong. Covers version 4.1.0.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yorkdevelops.com/dossier/guide/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yorkdevelops.com/dossier/guide/">
+  <meta property="og:title" content="Guide — Dossier">
+  <meta property="og:description" content="Install, export, ask: the full Dossier guide for version 4.1.0.">
+  <meta property="og:site_name" content="Dossier">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Guide — Dossier">
+  <meta name="twitter:description" content="Install, export, ask: the full Dossier guide for version 4.1.0.">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Dossier product identity — parchment chronicler. Page-scoped; shared tokens untouched. */
+    body.dossier { margin: 0; background: #F3E8CF; color: #2B2117; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
+    body.dossier a { color: #A31621; }
+    body.dossier a:hover { color: #7A0F19; }
+    .dwrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .dsite { background: #EDDFBE; border-bottom: 3px solid #A31621; }
+    .dsite__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 12px 20px; }
+    .dbrand { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.55rem; font-weight: 700; color: #2B2117; text-decoration: none; letter-spacing: .02em; margin-right: auto; }
+    .dbrand::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #A31621; margin-right: .45em; }
+    .dnav { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; padding: 0; list-style: none; font-size: .92rem; }
+    .dnav a { color: #2B2117; text-decoration: none; padding: 4px 2px; }
+    .dnav a:hover { color: #A31621; }
+    .dnav a[aria-current="page"] { color: #A31621; font-weight: 700; border-bottom: 2px solid #A31621; }
+    .dbtn { display: inline-block; background: #A31621; color: #FCF7E8 !important; text-decoration: none; font-weight: 700; padding: 10px 24px; border-radius: 10px; }
+    .dbtn:hover { background: #7A0F19; color: #FCF7E8 !important; }
+    .dhero { padding: 40px 0 8px; }
+    .dhero__eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #8A6A1C; margin: 0 0 10px; }
+    .dhero h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; margin: 0 0 10px; }
+    .dhero p { font-size: 1.1rem; color: #4A3A28; margin: 0; max-width: 62ch; }
+    .dtoc { background: #FCF7E8; border: 1px solid #D9C69C; border-radius: 14px; padding: 18px 22px; margin: 24px 0 0; }
+    .dtoc p { font-family: Georgia, serif; font-weight: 700; margin: 0 0 8px; }
+    .dtoc ol { margin: 0; padding-left: 22px; color: #4A3A28; }
+    .dtoc li { margin: 2px 0; }
+    .dsection { padding: 34px 0 0; }
+    .dsection__label { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #8A6A1C; margin: 0 0 6px; }
+    .dsection h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 8px; line-height: 1.2; }
+    .dsection p, .dsection li { color: #4A3A28; }
+    .dsection > p { max-width: 74ch; }
+    .dsection ol, .dsection ul { max-width: 74ch; }
+    .dsection code { font-size: .88em; background: #EFE1C2; padding: 1px 6px; border-radius: 6px; }
+    .dsection strong { color: #2B2117; }
+    .dnote { background: #FCF7E8; border-left: 4px solid #A31621; border-radius: 0 12px 12px 0; padding: 14px 18px; max-width: 74ch; margin-top: 14px; }
+    .dnote p { margin: 0; font-size: .93rem; }
+    .dtable-wrap { overflow-x: auto; max-width: 100%; }
+    .dtable { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-size: .9rem; background: #FCF7E8; border: 1px solid #D9C69C; }
+    .dtable th, .dtable td { text-align: left; vertical-align: top; padding: 9px 14px; border-top: 1px solid #E4D3A8; }
+    .dtable thead th { border-top: none; background: #EFE1C2; font-family: Georgia, serif; }
+    .dtable code { white-space: nowrap; }
+    .dprompt { background: #2B2117; color: #F3E8CF; border-radius: 12px; padding: 16px 20px; max-width: 74ch; margin-top: 12px; font-size: .9rem; }
+    .dprompt p { color: #D9C69C; margin: 0 0 8px; }
+    .dprompt p:last-child { margin-bottom: 0; }
+    .dprompt blockquote { margin: 0; padding-left: 14px; border-left: 3px solid #A31621; font-style: italic; color: #F3E8CF; }
+    .dcta-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 26px; }
+    .dfineprint { color: #4A3A28; font-size: .9rem; max-width: 70ch; }
+    .dfoot { margin-top: 44px; border-top: 3px solid #A31621; background: #EDDFBE; }
+    .dfoot__row { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; padding: 20px; font-size: .88rem; }
+    .dfoot__row nav ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; padding: 0; list-style: none; }
+    .dfoot__row nav a { color: #2B2117; text-decoration: none; }
+    .dfoot__row nav a:hover { color: #A31621; }
+    .dfoot__fine { color: #6B5844; font-size: .82rem; padding: 0 20px 22px; margin: 0; }
+  </style>
+</head>
+<body class="dossier">
+  <header class="dsite">
+    <div class="dwrap dsite__row">
+      <a class="dbrand" href="/dossier/">Dossier</a>
+      <nav aria-label="Dossier pages">
+        <ul class="dnav">
+          <li><a href="/dossier/">Home</a></li>
+          <li><a href="/dossier/use-cases/">Inside Dossier</a></li>
+          <li><a href="/dossier/guide/" aria-current="page">Guide</a></li>
+          <li><a href="/dossier/whats-coming/">What&rsquo;s coming</a></li>
+        </ul>
+      </nav>
+      <a class="dbtn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download</a>
+    </div>
+  </header>
+  <main class="dwrap">
+    <div class="dhero">
+      <p class="dhero__eyebrow">The full guide · covers 4.1.0</p>
+      <h1>Guide</h1>
+      <p>Install it, make an export, ask the assistant. Everything below describes version 4.1.0, the release you can download today.</p>
+    </div>
+
+    <nav class="dtoc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#export">Make an export</a></li>
+        <li><a href="#ask">Ask the assistant</a></li>
+        <li><a href="#tabs">Every tab</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#options">Switches and options</a></li>
+        <li><a href="#trouble">When something looks wrong</a></li>
+        <li><a href="#history">What changed</a></li>
+      </ol>
+    </nav>
+
+    <section class="dsection" id="install" aria-label="Install">
+      <p class="dsection__label">1 · Install</p>
+      <h2>Install</h2>
+      <p>Dossier is for the World of Warcraft Forever client, and it needs no other addon. To install:</p>
+      <ol>
+        <li>Download the zip from the <a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">CurseForge project</a> and open it.</li>
+        <li>Copy the <code>Dossier</code> folder into <code>World of Warcraft\_classic_beta_\Interface\AddOns\</code>.</li>
+        <li>Check that <code>Dossier.toc</code> sits directly inside <code>AddOns\Dossier\</code> — a zip often unpacks one folder too deep.</li>
+        <li>On the character select screen, open <strong>AddOns</strong> and make sure Dossier is ticked.</li>
+        <li>Log in and type <code>/dossier</code>.</li>
+      </ol>
+      <div class="dnote">
+        <p><strong>Coming from AIExport?</strong> Dossier was called AIExport before version 2.0.0. The game stores each addon&rsquo;s data under its own name, so copy it over once, with the game closed, before Dossier runs the first time — otherwise the Biography, kills, and settings start empty. In each character&rsquo;s <code>SavedVariables</code> folder, copy <code>AIExport.lua</code> to <code>Dossier.lua</code> and change <code>AIExportDBChar</code> on the first line to <code>DossierDBChar</code>. <code>/aixport</code> still opens Dossier, and if AIExport is still loaded the chat reminds you to turn it off so kills and screenshots aren&rsquo;t recorded twice.</p>
+      </div>
+      <p>After a normal update, <code>/reload</code> is enough. When a release adds files, the game needs a full restart — exit to the desktop and start the client again, because a reload doesn&rsquo;t load files that weren&rsquo;t there when the client started.</p>
+    </section>
+
+    <section class="dsection" id="export" aria-label="Make an export">
+      <p class="dsection__label">2 · Make an export</p>
+      <h2>Make an export</h2>
+      <p>The Export tab is the report. Tick the sections you want and press <strong>Create Export</strong>. The text is already selected, so Ctrl+C copies it. The first time, one hint line says what to tick; it never shows again once an export exists. <strong>View last export</strong> re-opens the current character&rsquo;s most recent export text without making it again.</p>
+      <p>The report starts with <code>Exported By: Dossier</code> and a <code>Character: Name-Realm (Level N Class)</code> identity line that is always there, even with every section switched off — then one block per section you left ticked. Sections you leave unticked are absent. A feature that is switched off is greyed with <code>(off)</code> and left out.</p>
+      <p><strong>Presets</strong> save a selection under a name so you can reuse it in one click; presets live on the account. Three ship with the addon, seeded once: <strong>Full Report</strong> (every section on), <strong>Character</strong> (location, stats, equipment, combat pet, reputations, currencies, skills, recipes, talents), and <strong>Inventory</strong> (bags, bank, auction prices, collections, appearances, shopping list).</p>
+      <div class="dnote">
+        <p><strong>Token size.</strong> The export window shows about how many tokens the text uses and which three sections are largest. Untick sections you don&rsquo;t need if the chat cuts the text off. Two long lists — Completed Achievements and Collected Appearances — start switched off for exactly this reason. <strong>Detailed export</strong>, on the Options tab, puts item, spell, and quest IDs back and makes the report several times larger: leave it off for a normal paste, turn it on when the assistant needs exact IDs.</p>
+      </div>
+      <p><strong>Bank and professions.</strong> The game only lets an addon read the bank and a profession&rsquo;s recipes while that window is open, so Dossier keeps the last copy it saw. Open your bank and each profession window once per session. The Export tab lists anything not saved yet, or saved more than a week ago, and marks those sections with <code>!</code> — the export repeats it as <code>Missing:</code>. Lines that say <code>unavailable</code>, <code>cached</code>, or <code>Saved copy from</code> are the last saved copy, not a live look.</p>
+    </section>
+
+    <section class="dsection" id="ask" aria-label="Ask the assistant">
+      <p class="dsection__label">3 · Ask the assistant</p>
+      <h2>Ask the assistant</h2>
+      <p>Paste one character per message. Say what you want in the same message as the export, or in the line above it. Paste a new export each session — the Biography is what changed, so the assistant sees what&rsquo;s new by comparing.</p>
+      <div class="dnote">
+        <p><strong>Share with care.</strong> The report includes your character&rsquo;s name and realm. Paste it only where you are comfortable sharing that.</p>
+      </div>
+      <p>Four starters that work well, with the request first and the export after it:</p>
+      <div class="dprompt">
+        <p><strong>Leveling plan</strong></p>
+        <blockquote>From this Dossier export, give me a leveling plan for the next few levels. Use only zones, quests, and skills in the report. Say what I finished recently from the Biography.</blockquote>
+      </div>
+      <div class="dprompt">
+        <p><strong>Gear check</strong></p>
+        <blockquote>Read the Equipment section. Tell me the weakest slots for my class and level, and which pieces are fine to keep. Do not invent items not in the report.</blockquote>
+      </div>
+      <div class="dprompt">
+        <p><strong>Shopping-list farm</strong></p>
+        <blockquote>Read the Shopping list section. The short items come first. Give me a gathering or vendor route for what I still need, using the zones in Location and Biography. Skip anything marked ready.</blockquote>
+      </div>
+      <div class="dprompt">
+        <p><strong>Session recap</strong></p>
+        <blockquote>Recap this play session in a short paragraph. Use This session, the Biography lines from today, and Recent sessions only as comparison.</blockquote>
+      </div>
+      <p>Before you paste, leave ticked only the sections the question needs — the window names the three largest, and Biography, completed quests, and profession recipes are often the heavy ones. If a line says <code>unavailable</code>, <code>cached</code>, or <code>Missing:</code>, tell the assistant to treat it as the last saved copy, or open the bank or profession window and make a new export.</p>
+      <p>If your assistant supports saved instruction files, <code>/dossier help</code> prints a skill text for this workflow, and <strong>Copy guide</strong> puts the in-game guide on the clipboard.</p>
+    </section>
+
+    <section class="dsection" id="tabs" aria-label="Every tab">
+      <p class="dsection__label">4 · Every tab</p>
+      <h2>Every tab</h2>
+      <p>Type <code>/dossier</code> or left-click the minimap button to open the window. The header band always says whose dossier it is — portrait, name, level, class, realm — and the tabs run down the side with icons plus labels. A feature you turn off also hides its tab. Export, Help, and Options stay. A status footer shows the addon version and the last export&rsquo;s token size.</p>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>Tab</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><th>Export</th><td>The report sections, grouped into cards with token sizes, a preset bar, and <strong>Create Export</strong>.</td></tr>
+            <tr><th>Auction House</th><td>The same Auction House Advice the export computes, with <strong>Refresh</strong>. The tab says plainly when advice can&rsquo;t be given: the switch is off, the price data isn&rsquo;t there, or there&rsquo;s no usable price history.</td></tr>
+            <tr><th>Biography</th><td>Your timeline — logins, level-ups, deaths, new zones, quest turn-ins, achievements, boss kills, profession gains, screenshots. 40 lines per page; <strong>Older</strong> and <strong>Newer</strong> move through the rest. Nothing is ever deleted.</td></tr>
+            <tr><th>Kills</th><td>Every creature you or your pet finished, with drops. Search by name, sort by most kills, name, or most recent; click a creature for its drops. A toggle adds kill counts to creature tooltips.</td></tr>
+            <tr><th>Session</th><td>The live timer: kills, gathering, gold, and XP with hourly rates, plus time to the next level. <strong>Pause</strong> stops the clock, <strong>Reset</strong> saves the session into your last 20 and starts a new one.</td></tr>
+            <tr><th>Mail</th><td>Letters you send and receive: who, subject, body, and whether each letter is waiting, taken, returned, or deleted. Search, and filter Received, Sent, or All. Dossier reads only — it never sends, takes, returns, or opens mail.</td></tr>
+            <tr><th>Lockouts</th><td>The instances you&rsquo;re saved to, plus a diary of your last 50 runs: when you entered and left, your level, how long it took, and mobs when Kills is on.</td></tr>
+            <tr><th>Shopping</th><td>What you plan to gather or buy, against what&rsquo;s already in your bags and bank. Shift-click or drag items on, <strong>+</strong> and <strong>-</strong> set how many, recipes add their reagents. Dossier only keeps track — it never buys anything or moves items for you.</td></tr>
+            <tr><th>Tasks</th><td>Notes you write — daily, weekly, monthly, yearly, or once — that can name a zone. Turning in a quest with the same name, or killing a matching rare, marks them done. <code>/dossier tasks</code> also opens a window for your current zone.</td></tr>
+            <tr><th>Notes</th><td>Boxes you add, edit, and delete. Each note has a title and a body, two sit on a line, and the body wraps so the whole note shows.</td></tr>
+            <tr><th>Screenshotter</th><td>Automatic screenshots at big moments — level-ups, deaths, achievements, boss kills, and more — each with its own switch. Take one right now with <strong>Take test screenshot</strong>. Shots are stamped into the Biography with the reason.</td></tr>
+            <tr><th>Options</th><td>Display, Core sections, Other addons, and Auction House switch groups, mirrored in the game&rsquo;s Settings under AddOns. A change in one place shows in the other.</td></tr>
+            <tr><th>Help</th><td>The in-game guide, and <strong>Copy guide</strong> to put it on the clipboard.</td></tr>
+            <tr><th>Ledger</th><td>Gold grouped by where it came from — Auction House, vendors, questing, looting, mail, trades — plus currencies and reputation. Other characters on the account show up from the account-wide save; only the character you&rsquo;re on is written.</td></tr>
+            <tr><th>Professions</th><td>Skill ranks and the saved recipe list behind the report&rsquo;s Skills and Profession Details sections.</td></tr>
+            <tr><th>Quests</th><td>Every quest the game says this character has completed, grouped by zone. A date shows only when Dossier saw the turn-in; the list can narrow to your current zone. It is not capped, and it is not only the turn-ins the Biography saw.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dsection" id="commands" aria-label="Commands">
+      <p class="dsection__label">5 · Commands</p>
+      <h2>Commands</h2>
+      <div class="dtable-wrap">
+        <table class="dtable">
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>/dossier</code></td><td>Open the Dossier window.</td></tr>
+            <tr><td><code>/dossier export</code></td><td>Open the Export tab.</td></tr>
+            <tr><td><code>/dossier auction</code></td><td>Open the Auction House tab.</td></tr>
+            <tr><td><code>/dossier bio</code></td><td>Open the Biography tab.</td></tr>
+            <tr><td><code>/dossier kills</code></td><td>Open the Kills tab.</td></tr>
+            <tr><td><code>/dossier session</code></td><td>Open the Session tab.</td></tr>
+            <tr><td><code>/dossier panel</code></td><td>Show or hide the live session panel.</td></tr>
+            <tr><td><code>/dossier shop</code></td><td>Open the Shopping tab.</td></tr>
+            <tr><td><code>/dossier shots</code></td><td>Open the Screenshotter tab.</td></tr>
+            <tr><td><code>/dossier shot</code></td><td>Take a screenshot now.</td></tr>
+            <tr><td><code>/dossier ledger</code></td><td>Open the Ledger tab.</td></tr>
+            <tr><td><code>/dossier tasks</code></td><td>Open Tasks and the zone window.</td></tr>
+            <tr><td><code>/dossier options</code></td><td>Open the Options tab.</td></tr>
+            <tr><td><code>/dossier settings</code></td><td>Open Dossier&rsquo;s page in the game&rsquo;s Settings.</td></tr>
+            <tr><td><code>/dossier help</code></td><td>Print the commands, and open the in-game guide.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>/dossier off &lt;feature&gt;</code> stops a part — <code>bio</code>, <code>kills</code>, <code>session</code>, <code>shop</code>, <code>pet</code>, <code>shots</code>, <code>companions</code> — and <code>/dossier on &lt;feature&gt;</code> turns it back on. Off stops the game events, hides the tab, greys the section out of the report, and its commands say how to turn it back on. Nothing already saved is deleted: turn it back on and the history is still there. The switches apply to every character on the account. <code>/dossier help</code> prints the full list.</p>
+    </section>
+
+    <section class="dsection" id="options" aria-label="Switches and options">
+      <p class="dsection__label">6 · Switches and options</p>
+      <h2>Switches and options</h2>
+      <p>The Options tab holds four groups. Display and the Auction House advice switch are saved per character; the Core sections and Other addons switches apply to every character on the account. The same options live in the game&rsquo;s Settings under AddOns, with an Open Dossier button.</p>
+      <p><strong>Core sections</strong> — Biography, Kills, Session, Mail, Lockouts, Tasks, Quests, Shopping list, Screenshotter, Other addons — each watch their part of the game and feed their part of the report. <strong>Other addons</strong> is one master switch that lets Dossier read character data another addon already saved — auction prices, gold tracking, roleplay profiles, collection counts, fishing logs, dungeon journals, saved lockouts and runs, recipes, planned talent builds, and old kill histories — and fold it into the normal report, each under its own switch. Dossier only reads what those addons already stored; it never acts for you.</p>
+      <p>Turning Session off also hides the session panel and saves the current session. Turning Other addons off stops Dossier reading any other addon. The Export tab, its other sections, Help, and Options are always on.</p>
+    </section>
+
+    <section class="dsection" id="trouble" aria-label="When something looks wrong">
+      <p class="dsection__label">7 · When something looks wrong</p>
+      <h2>When something looks wrong</h2>
+      <ul>
+        <li><strong>The addon doesn&rsquo;t load.</strong> <code>Dossier.toc</code> has to sit directly inside <code>Interface\AddOns\Dossier\</code> — move the inner folder up if the zip unpacked one level too deep. Then tick Dossier in the character select AddOns list and restart the client. Dossier is built for the Forever client; a retail AddOns folder won&rsquo;t load it.</li>
+        <li><strong>A tab is gone.</strong> That feature is off. The Options tab — or <code>/dossier on</code> plus the feature name — turns it back on, with history intact. Export, Help, and Options don&rsquo;t turn off.</li>
+        <li><strong>The bank or a profession has a !</strong> The game only shares those while the window is open. Open the bank, or open that profession, then close the window; the <code>!</code> clears when the copy is saved.</li>
+        <li><strong>The report is cut off in the chat.</strong> Untick the largest sections — the window names the three biggest — and keep Detailed export off unless you need IDs.</li>
+        <li><strong>Kills are missing inside a dungeon.</strong> The game hides which trash creature died, so trash kills aren&rsquo;t counted there; bosses land in the Biography. A creature someone else tagged first isn&rsquo;t counted either.</li>
+        <li><strong>The session timer stays at zero.</strong> The timer starts on your first kill, loot, gold, or XP. Mail and guild bank takings don&rsquo;t start it and aren&rsquo;t counted as earned.</li>
+        <li><strong>Screenshots aren&rsquo;t happening.</strong> Automatic shots have to be on, and the moment you expected has to be ticked. If Memento is loaded, the Screenshotter pauses and the tab says so.</li>
+        <li><strong>An update seems to have done nothing.</strong> Releases that add files need a full restart of the game, not only <code>/reload</code>.</li>
+      </ul>
+    </section>
+
+    <section class="dsection" id="history" aria-label="What changed">
+      <p class="dsection__label">8 · What changed</p>
+      <h2>What changed</h2>
+      <p><strong>4.1.0 &ldquo;The Beautify Update&rdquo;</strong> is the current release: export presets, the character name on every export, Lockpicking support, and the Auction House tab and advice. 4.0.0 brought the community integrations — auction prices, gold tracking, roleplay profiles, collection summaries, fishing and dungeon journals — requested on CurseForge. Earlier, 2.x added the Screenshotter, the Tasks tab with repeating schedules, and Notes as their own tab. The full version history lives with the addon in <a href="https://github.com/cyork95/wow-forever-command-center/blob/main/addon/Dossier/CHANGELOG.md">CHANGELOG.md</a>.</p>
+      <div class="dcta-row">
+        <a class="dbtn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download Dossier 4.1.0</a>
+      </div>
+      <p class="dfineprint">Free on CurseForge, works on the Forever client. Something missing from this guide? Ask in the comments on the CurseForge project.</p>
+    </section>
+  </main>
+  <footer class="dfoot">
+    <div class="dwrap dfoot__row">
+      <nav aria-label="Dossier pages">
+        <ul>
+          <li><a href="/dossier/">Home</a></li>
+          <li><a href="/dossier/use-cases/">Inside Dossier</a></li>
+          <li><a href="/dossier/guide/">Guide</a></li>
+          <li><a href="/dossier/whats-coming/">What&rsquo;s coming</a></li>
+          <li><a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="dwrap dfoot__fine">Dossier is a free character chronicler for World of Warcraft Forever. 4.1.0 is live on CurseForge — the files page is the source of truth. Built by Cody.</p>
+  </footer>
+</body>
+</html>

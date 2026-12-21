@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dossier — Your character, ready for AI — York Develops</title>
-  <meta name="description" content="Dossier reads your WoW character the way the game knows them and turns it into answers. Free on CurseForge.">
+  <title>Dossier — Your character, ready for AI</title>
+  <meta name="description" content="Dossier reads your WoW Forever character the way the game knows them and turns it into answers. Free on CurseForge.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://yorkdevelops.com/dossier/">
 
@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://yorkdevelops.com/dossier/">
   <meta property="og:title" content="Dossier — Your character, ready for AI">
   <meta property="og:description" content="Dossier reads your character the way the game knows them and turns it into answers.">
-  <meta property="og:site_name" content="York Develops">
+  <meta property="og:site_name" content="Dossier">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Dossier — Your character, ready for AI">
@@ -21,313 +21,213 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/site-chrome.js"></script>
-  <script src="/js/main.js"></script>
   <style>
-    /* Dossier product identity — page-scoped, YorkDevelops tokens only. */
-    .dos-hero {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .dos-emblem {
-      width: 120px;
-      height: 120px;
-      border-radius: 28px;
-      box-shadow: 0 0 28px -8px var(--accent);
-    }
-    .dos-hero__title {
-      font-family: var(--font-heading);
-      font-size: clamp(2rem, 6vw, 3rem);
-      margin: 0 0 8px;
-      line-height: 1.1;
-    }
-    .dos-hero__promise {
-      font-size: 1.15rem;
-      color: var(--text-secondary);
-      margin: 0 0 20px;
-      max-width: 44ch;
-    }
-    .dos-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-      margin: 0 0 12px;
-    }
-    .dos-proof {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-    .dos-shot {
-      margin: 0;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      background-color: var(--bg-card);
-    }
-    .dos-shot img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .dos-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 24px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    .dos-nav a {
-      display: inline-block;
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      text-decoration: none;
-    }
-    .dos-nav a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .dos-nav a[aria-current="page"] {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .dos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
-      margin: 20px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    .dos-tile {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-    }
-    .dos-tile h3 {
-      font-family: var(--font-heading);
-      font-size: 1.05rem;
-      margin: 0 0 8px;
-    }
-    .dos-tile p {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      margin: 0;
-    }
-    .dos-tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .dos-tag--amber {
-      border-color: var(--amber);
-      color: var(--amber);
-    }
-    .dos-tag--muted {
-      border-color: var(--border);
-      color: var(--text-muted);
-    }
-    .dos-status {
-      display: block;
-      margin-top: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-    .dos-status--live { color: var(--accent); }
-    .dos-status--soon { color: var(--amber); }
-    .dos-example {
-      font-style: italic;
-      color: var(--text-primary);
-    }
-    .dos-section-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin: 0 0 16px;
-    }
-    .dos-proofnum {
-      font-family: var(--font-heading);
-      font-size: 1.1rem;
-      color: var(--text-primary);
-    }
-    .dos-fineprint {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      max-width: 70ch;
-    }
-    .dos-footer-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-      margin-top: 20px;
-    }
-    .dos-companion {
-      margin-top: 28px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-    @media (max-width: 560px) {
-      .dos-hero { grid-template-columns: 1fr; }
-      .dos-emblem { width: 96px; height: 96px; }
+    /* Dossier product identity — parchment chronicler. Page-scoped; shared tokens untouched. */
+    body.dossier { margin: 0; background: #F3E8CF; color: #2B2117; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
+    body.dossier a { color: #A31621; }
+    body.dossier a:hover { color: #7A0F19; }
+    .dwrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .dsite { background: #EDDFBE; border-bottom: 3px solid #A31621; }
+    .dsite__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 12px 20px; }
+    .dbrand { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.55rem; font-weight: 700; color: #2B2117; text-decoration: none; letter-spacing: .02em; margin-right: auto; }
+    .dbrand::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #A31621; margin-right: .45em; }
+    .dnav { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; padding: 0; list-style: none; font-size: .92rem; }
+    .dnav a { color: #2B2117; text-decoration: none; padding: 4px 2px; }
+    .dnav a:hover { color: #A31621; }
+    .dnav a[aria-current="page"] { color: #A31621; font-weight: 700; border-bottom: 2px solid #A31621; }
+    .dbtn { display: inline-block; background: #A31621; color: #FCF7E8 !important; text-decoration: none; font-weight: 700; padding: 10px 24px; border-radius: 10px; }
+    .dbtn:hover { background: #7A0F19; color: #FCF7E8 !important; }
+    .dbtn--ghost { background: transparent; color: #A31621 !important; border: 2px solid #A31621; }
+    .dbtn--ghost:hover { background: #A31621; color: #FCF7E8 !important; }
+    .dhero { display: grid; grid-template-columns: 1fr 220px; gap: 28px; align-items: center; padding: 40px 0 8px; }
+    .dhero__eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #8A6A1C; margin: 0 0 10px; }
+    .dhero h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; margin: 0 0 10px; }
+    .dhero__promise { font-size: 1.15rem; color: #4A3A28; margin: 0 0 20px; max-width: 44ch; }
+    .dhero__proof { font-size: .85rem; color: #6B5844; margin: 14px 0 0; }
+    .dcta-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+    .demblem { width: 220px; height: 220px; border-radius: 24px; border: 3px solid #A31621; box-shadow: 0 0 0 4px #F3E8CF, 0 0 0 6px #8A6A1C, 0 12px 32px rgba(43, 33, 23, .25); }
+    .dshot { margin: 28px 0 0; border: 1px solid #D9C69C; border-radius: 14px; overflow: hidden; background: #FCF7E8; }
+    .dshot img { display: block; width: 100%; height: auto; }
+    .dshot figcaption { font-size: .82rem; color: #6B5844; padding: 8px 16px; }
+    .dsection { padding: 34px 0 0; }
+    .dsection__label { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #8A6A1C; margin: 0 0 6px; }
+    .dsection h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 8px; line-height: 1.2; }
+    .dsection > p { color: #4A3A28; max-width: 72ch; }
+    .dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .dcard { background: #FCF7E8; border: 1px solid #D9C69C; border-radius: 14px; padding: 20px; }
+    .dcard h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.1rem; margin: 0 0 8px; }
+    .dcard p { color: #4A3A28; font-size: .93rem; margin: 0; }
+    .dcard p + p { margin-top: 8px; }
+    .dcard strong { color: #2B2117; }
+    .dcard__frame { font-size: .85rem; color: #8A6A1C; font-style: italic; margin: 0 0 10px; }
+    .dtile-link { color: #2B2117; }
+    .dsteps { counter-reset: step; margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+    .dsteps li { background: #FCF7E8; border: 1px solid #D9C69C; border-radius: 14px; padding: 18px 20px 18px 64px; position: relative; }
+    .dsteps li::before { counter-increment: step; content: counter(step); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%; background: #A31621; color: #FCF7E8; font-family: Georgia, serif; font-weight: 700; text-align: center; line-height: 30px; }
+    .dsteps h3 { font-family: Georgia, serif; font-size: 1.05rem; margin: 0 0 6px; }
+    .dsteps p { color: #4A3A28; font-size: .93rem; margin: 0; }
+    .dsteps code { font-size: .88em; background: #EFE1C2; padding: 1px 6px; border-radius: 6px; }
+    .dfineprint { color: #4A3A28; font-size: .9rem; max-width: 70ch; }
+    .dhardcore { display: grid; grid-template-columns: 140px 1fr; gap: 22px; align-items: center; background: #2B2117; color: #F3E8CF; border-radius: 16px; padding: 26px; margin-top: 18px; border: 2px solid #A31621; }
+    .dhardcore img { width: 140px; height: 140px; border-radius: 18px; border: 2px solid #8A6A1C; }
+    .dhardcore h3 { font-family: Georgia, serif; font-size: 1.3rem; margin: 0 0 8px; color: #F3E8CF; }
+    .dhardcore p { color: #D9C69C; font-size: .93rem; margin: 0 0 8px; }
+    .dhardcore p:last-child { margin-bottom: 0; }
+    .dhardcore a { color: #F0B429; }
+    .dtable { width: 100%; border-collapse: collapse; margin: 18px 0 0; font-size: .92rem; background: #FCF7E8; border: 1px solid #D9C69C; border-radius: 14px; overflow: hidden; }
+    .dtable caption { text-align: left; font-family: Georgia, serif; font-size: 1.1rem; padding: 14px 18px 0; }
+    .dtable th, .dtable td { text-align: left; vertical-align: top; padding: 10px 18px; border-top: 1px solid #E4D3A8; }
+    .dtable th { font-family: Georgia, serif; white-space: nowrap; }
+    .dtable code { font-size: .86em; background: #EFE1C2; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+    .dtable-wrap { overflow-x: auto; }
+    .dfoot { margin-top: 44px; border-top: 3px solid #A31621; background: #EDDFBE; }
+    .dfoot__row { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; padding: 20px; font-size: .88rem; }
+    .dfoot__row nav ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; padding: 0; list-style: none; }
+    .dfoot__row nav a { color: #2B2117; text-decoration: none; }
+    .dfoot__row nav a:hover { color: #A31621; }
+    .dfoot__fine { color: #6B5844; font-size: .82rem; padding: 0 20px 22px; margin: 0; }
+    @media (max-width: 640px) {
+      .dhero { grid-template-columns: 1fr; }
+      .demblem { width: 160px; height: 160px; }
+      .dhardcore { grid-template-columns: 1fr; }
+      .dsite__row { gap: 8px 14px; }
     }
   </style>
 </head>
-<body>
-  <div id="site-nav"></div>
-  <main>
-    <div class="page-header">
-      <div class="container">
-        <div class="page-header__content">
-          <p class="page-header__eyebrow">// dossier</p>
-          <div class="dos-hero">
-            <img class="dos-emblem" src="assets/emblem.png" alt="Dossier emblem — book and quill" fetchpriority="high">
-            <div>
-              <h1 class="dos-hero__title">Dossier</h1>
-              <p class="dos-hero__promise">Your character, ready for AI. Dossier reads your character the way the game knows them and turns it into answers.</p>
-              <div class="dos-cta-row">
-                <a class="btn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download on CurseForge</a>
-                <a href="/dossier/use-cases/">See how I use it &rarr;</a>
-              </div>
-              <p class="dos-proof">Current version 4.1.0 &middot; free &middot; works on the Forever client.</p>
-            </div>
-          </div>
+<body class="dossier">
+  <header class="dsite">
+    <div class="dwrap dsite__row">
+      <a class="dbrand" href="/dossier/">Dossier</a>
+      <nav aria-label="Dossier pages">
+        <ul class="dnav">
+          <li><a href="/dossier/" aria-current="page">Home</a></li>
+          <li><a href="/dossier/use-cases/">Inside Dossier</a></li>
+          <li><a href="/dossier/guide/">Guide</a></li>
+          <li><a href="/dossier/whats-coming/">What&rsquo;s coming</a></li>
+        </ul>
+      </nav>
+      <a class="dbtn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download</a>
+    </div>
+  </header>
+  <main class="dwrap">
+    <div class="dhero">
+      <div>
+        <p class="dhero__eyebrow">A character chronicler for World of Warcraft Forever</p>
+        <h1>Dossier</h1>
+        <p class="dhero__promise">Your character, ready for AI. Dossier reads your character the way the game knows them and turns it into answers.</p>
+        <div class="dcta-row">
+          <a class="dbtn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download on CurseForge</a>
+          <a class="dbtn dbtn--ghost" href="/dossier/guide/">Read the guide</a>
+        </div>
+        <p class="dhero__proof">Version 4.1.0 &middot; free &middot; works on the Forever client.</p>
+      </div>
+      <img class="demblem" src="/dossier/img/emblem-hardcore.png" alt="Dossier Hardcore key art emblem — a dark book and quill sealed in crimson wax" fetchpriority="high">
+    </div>
+
+    <figure class="dshot">
+      <img src="/dossier/assets/dossier-export-window.png" alt="Dossier export window screenshot" loading="lazy">
+      <figcaption>The Export tab: tick the sections a question needs, press Create Export, paste.</figcaption>
+    </figure>
+
+    <section class="dsection" aria-label="How it works">
+      <p class="dsection__label">How it works</p>
+      <h2>It works like this</h2>
+      <ol class="dsteps">
+        <li>
+          <h3>Install it, open it</h3>
+          <p>Download the zip from CurseForge, copy the folder into the Forever client&rsquo;s <code>AddOns</code> folder, log in, and type <code>/dossier</code>.</p>
+        </li>
+        <li>
+          <h3>Tick what the question needs</h3>
+          <p>On the Export tab, leave ticked only the sections your question needs — the window shows an approximate token count and the three largest sections. Press <strong>Create Export</strong>; the text is already selected.</p>
+        </li>
+        <li>
+          <h3>Paste it with your question</h3>
+          <p>One character per message, with what you want in the same message. A leveling plan, a gear check, a profession route, a session recap — the assistant reads the export, you keep playing.</p>
+        </li>
+      </ol>
+      <p class="dfineprint">Two things to know up front: open your bank and each profession window once per session, so the game lets the addon read them — and keep pastes to places you trust with your character&rsquo;s name and realm. The <a href="/dossier/guide/">guide</a> covers both.</p>
+    </section>
+
+    <section class="dsection" aria-label="What the report holds">
+      <p class="dsection__label">What the report holds</p>
+      <h2>Six cards, nothing it doesn&rsquo;t need</h2>
+      <p>Every export is built from the same six cards. Untick a card&rsquo;s sections and they leave the report entirely.</p>
+      <ul class="dgrid">
+        <li class="dcard"><h3>Character</h3><p>Level, zone, gear, combat pet, reputations, currencies.</p></li>
+        <li class="dcard"><h3>Inventory</h3><p>Bags, bank, shopping list, collections, appearances.</p></li>
+        <li class="dcard"><h3>Progress</h3><p>Quests, achievements, lockouts, kills, lifetime statistics.</p></li>
+        <li class="dcard"><h3>Abilities</h3><p>Skills, recipes grouped by difficulty color, talents, spellbook.</p></li>
+        <li class="dcard"><h3>Story</h3><p>The biography timeline, this session&rsquo;s rates, gathering, recent sessions.</p></li>
+        <li class="dcard"><h3>System</h3><p>Addons, session currency and reputation, gold changes, rares.</p></li>
+      </ul>
+    </section>
+
+    <section class="dsection" aria-label="Proven on a real roster">
+      <p class="dsection__label">Proven on a real roster</p>
+      <h2>Run from exports, not memory</h2>
+      <p>Four stories from the developer&rsquo;s own roster. Everything below happened in-game and was read back out of exports — no hypotheticals.</p>
+      <ul class="dgrid">
+        <li class="dcard">
+          <p class="dcard__frame">How the developer runs eleven characters without logging in eleven times.</p>
+          <h3>Eleven characters, one roster</h3>
+          <p>I run <strong>eleven characters</strong>: two hunters, a druid, a mage, a shaman, a warlock, a priest, a rogue, a warrior, a paladin — and a second druid who exists to gather. Around them orbit duo partners, bank alts, and dedicated crafters. That is far past what fits in anyone&rsquo;s head, and it never lived in a spreadsheet either: it lives in exports. When I need to know who can craft what, who is holding which bag space, or which alt is closest to useful, I ask the exports instead of logging in eleven times. My guild is <strong>Lament of the Fallen</strong>, and half the reason the roster works is that the data about it is always one export old, never one memory old.</p>
+        </li>
+        <li class="dcard">
+          <p class="dcard__frame">What the data catches that eyes miss.</p>
+          <h3>The Fang set and the whelpling</h3>
+          <p>My druid <strong>Sorinis holds one of five Embrace of the Viper pieces</strong> — a start, not a set. My hunter <strong>Orinis owns the full set: four worn, one banked</strong> — on the one character in the roster who can never use its serpent form bonus. That is the kind of irony you only catch when the data sits still long enough to look at. Same story with the <strong>Tiny Emerald Whelpling: 284 Dreaming Whelp kills recorded, no drop yet</strong>. Dossier doesn&rsquo;t make the whelpling drop. It makes the hunt legible — every session logged, every dry streak counted, so the decision to keep going is a decision instead of a shrug.</p>
+        </li>
+        <li class="dcard">
+          <p class="dcard__frame">How exports settled two gear arguments.</p>
+          <h3>The road to raid</h3>
+          <p>Sorinis went from <strong>level 1 to a level 53 raid healer</strong>, and the gear and talent decisions along the way came from exports, not vibes. Twice the numbers overruled my eyes: I valued <strong>spirit and stamina sustain over raw +healing</strong> because the data said the longer mana pool healed more over a fight than the bigger number — and I <strong>kept a banked staff over a shinier-looking option</strong> for the same reason. When the raid asked whether the healer was ready, the answer was already written down.</p>
+        </li>
+        <li class="dcard">
+          <p class="dcard__frame">How player comments become releases.</p>
+          <h3>A comment that shipped</h3>
+          <p>CurseForge comments became features. <strong>Kincayd&rsquo;s integration requests shipped in 4.0.0.</strong> Then user_uiufuh50g5zpv9a6 filed three reports — <strong>character name missing from exports, Lockpicking missing, and export presets</strong> — and all three shipped in <strong>4.1.0 &ldquo;The Beautify Update.&rdquo;</strong> That is the whole development model: players point at the gap, exports prove it, the next version closes it.</p>
+        </li>
+      </ul>
+      <p class="dfineprint"><a href="/dossier/use-cases/">Read the full stories: how the developer uses it &rarr;</a></p>
+    </section>
+
+    <section class="dsection" aria-label="Dossier Hardcore">
+      <div class="dhardcore">
+        <img src="/dossier/img/emblem-hardcore.png" alt="Dossier Hardcore key art emblem — a dark book and quill sealed in crimson wax" loading="lazy">
+        <div>
+          <h3>Dossier Hardcore</h3>
+          <p><strong>Dossier Hardcore arrives with the Hardcore launch on February 4, 2027</strong> — survival checks for characters that only get one life.</p>
+          <p><a href="/dossier/whats-coming/">See what&rsquo;s coming &rarr;</a></p>
         </div>
       </div>
-    </div>
-    <div class="container">
-      <section style="padding-top: 0;" aria-label="Dossier">
-        <figure class="dos-shot">
-          <img src="assets/dossier-export-window.png" alt="Dossier export window screenshot" loading="lazy">
-        </figure>
-        <ul class="dos-nav" aria-label="Dossier pages">
-          <li><a href="/dossier/" aria-current="page">Dossier home</a></li>
-          <li><a href="/dossier/use-cases/">How I use it</a></li>
-          <li><a href="/dossier/whats-coming/">What's coming</a></li>
+    </section>
+
+    <section class="dsection" aria-label="Download">
+      <p class="dsection__label">Proof, real numbers only</p>
+      <h2>Shipping, not promising</h2>
+      <p><strong>Version 4.1.0 &ldquo;The Beautify Update&rdquo;</strong> is live on <a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">CurseForge</a> now.</p>
+      <p class="dfineprint">Total download counts live behind CurseForge&rsquo;s bot protection and can&rsquo;t be recounted from a static check, so no download figure is claimed here — the files page itself is the source of truth.</p>
+      <p class="dfineprint">Built with the community: Kincayd&rsquo;s integration work shaped 4.0; user_uiufuh50g5zpv9a6&rsquo;s reports and presets shaped 4.1.</p>
+      <div class="dcta-row">
+        <a class="dbtn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download Dossier 4.1.0</a>
+      </div>
+      <p class="dfineprint">Companion showcase: <a href="https://yorkdevelops.com/wow-forever-command-center/">The Command Center — the developer&rsquo;s full character showcase</a>.</p>
+    </section>
+  </main>
+  <footer class="dfoot">
+    <div class="dwrap dfoot__row">
+      <nav aria-label="Dossier pages">
+        <ul>
+          <li><a href="/dossier/">Home</a></li>
+          <li><a href="/dossier/use-cases/">Inside Dossier</a></li>
+          <li><a href="/dossier/guide/">Guide</a></li>
+          <li><a href="/dossier/whats-coming/">What&rsquo;s coming</a></li>
           <li><a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download</a></li>
         </ul>
-      </section>
-
-      <section aria-label="Dossier 5 coming soon">
-        <p class="dos-section-label">Dossier 5 — coming soon · in development</p>
-        <h2>We&rsquo;re working on our latest feature: prompt building</h2>
-        <p class="dos-fineprint">Tell Dossier what you want to know and it builds the prompt from your live character — including exactly the data that question needs and nothing it doesn&rsquo;t. Example prompts under study:</p>
-        <ul class="dos-grid">
-          <li class="dos-tile">
-            <span class="dos-tag">Raider</span>
-            <p class="dos-example">&ldquo;Am I ready for Barrow Deeps?&rdquo;</p>
-          </li>
-          <li class="dos-tile">
-            <span class="dos-tag">Raider</span>
-            <p class="dos-example">&ldquo;What&rsquo;s my BiS gap, and what should I farm next?&rdquo;</p>
-          </li>
-          <li class="dos-tile">
-            <span class="dos-tag">Direction</span>
-            <p class="dos-example">&ldquo;What is my character turning into — where should I take this build?&rdquo;</p>
-          </li>
-          <li class="dos-tile">
-            <span class="dos-tag dos-tag--amber">Hardcore</span>
-            <p class="dos-example">&ldquo;Am I in a good state to keep going with Hardcore, or do I need to fix something?&rdquo;</p>
-          </li>
-          <li class="dos-tile">
-            <span class="dos-tag dos-tag--muted">RP</span>
-            <p class="dos-example">&ldquo;Greetings, traveler. I am Sorinis of the Emerald Dream — healer of my party, keeper of the grove, and, lately, keeper of a staff the numbers told me not to replace.&rdquo;</p>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-label="What you can do">
-        <p class="dos-section-label">What you can do</p>
-        <h2>One outcome per player type</h2>
-        <ul class="dos-grid">
-          <li class="dos-tile">
-            <h3>Raid-ready checks</h3>
-            <p>Gear and readiness audits that answer the raid question directly.</p>
-            <span class="dos-status dos-status--soon">Dossier 5 prompt builder — coming soon</span>
-          </li>
-          <li class="dos-tile">
-            <h3>Hardcore survival checks</h3>
-            <p>State-of-character checks before you risk it all.</p>
-            <span class="dos-status">Dossier Hardcore — Feb 4, 2027</span>
-          </li>
-          <li class="dos-tile">
-            <h3>PvP tracking</h3>
-            <p>Your PvP character, read back to you.</p>
-            <span class="dos-status">Dossier PvP — planned</span>
-          </li>
-          <li class="dos-tile">
-            <h3>RP voice</h3>
-            <p>Introductions and voice, in character.</p>
-            <span class="dos-status">Dossier RP — planned</span>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-label="Family roadmap">
-        <p class="dos-section-label">Family roadmap</p>
-        <h2>Dossier is becoming a family</h2>
-        <ul class="dos-grid">
-          <li class="dos-tile">
-            <span class="dos-tag">v4.1.0 · Live</span>
-            <h3>Dossier</h3>
-            <p>The exporter everything else builds on. <a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download on CurseForge</a>.</p>
-          </li>
-          <li class="dos-tile">
-            <span class="dos-tag dos-tag--muted">In development</span>
-            <h3>Dossier 5</h3>
-            <p>The home every Dossier addon lives in — one window, tabs, prompt builder, dashboard.</p>
-          </li>
-          <li class="dos-tile">
-            <span class="dos-tag">Feb 4, 2027</span>
-            <h3>Dossier Hardcore</h3>
-            <p>Arriving with the Hardcore launch.</p>
-          </li>
-          <li class="dos-tile">
-            <span class="dos-tag dos-tag--muted">Planned</span>
-            <h3>Dossier PvP</h3>
-            <p>No date yet.</p>
-          </li>
-          <li class="dos-tile">
-            <span class="dos-tag dos-tag--muted">Planned</span>
-            <h3>Dossier RP</h3>
-            <p>No date yet.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-label="Proof">
-        <p class="dos-section-label">Proof, real numbers only</p>
-        <h2>Shipping, not promising</h2>
-        <p><span class="dos-proofnum">Version 4.1.0 &ldquo;The Beautify Update&rdquo;</span> is live on <a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">CurseForge</a> now.</p>
-        <p class="dos-fineprint">Total download counts live behind CurseForge&rsquo;s bot protection and can&rsquo;t be recounted from a static check, so no download figure is claimed here — the files page itself is the source of truth.</p>
-        <p class="dos-fineprint">Market side: <a href="https://yorkdevelops.com/wow-forever-command-center/ah-insights/">live Auction House price charts</a>, charted from wowfah&rsquo;s published daily reports.</p>
-        <p class="dos-fineprint">Built with the community: Kincayd&rsquo;s integration work shaped 4.0; user_uiufuh50g5zpv9a6&rsquo;s reports and presets shaped 4.1.</p>
-        <div class="dos-footer-cta">
-          <a class="btn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download Dossier 4.1.0</a>
-        </div>
-        <p class="dos-companion">Companion showcase: <a href="https://yorkdevelops.com/wow-forever-command-center/">The Command Center — the developer&rsquo;s full character showcase</a>.</p>
-      </section>
+      </nav>
     </div>
-  </main>
-  <div id="site-footer"></div>
+    <p class="dwrap dfoot__fine">Dossier is a free character chronicler for World of Warcraft Forever. 4.1.0 is live on CurseForge — the files page is the source of truth. Built by Cody.</p>
+  </footer>
 </body>
 </html>
