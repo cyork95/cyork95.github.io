@@ -22,50 +22,51 @@
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="stylesheet" href="/css/style.css">
   <style>
-    /* Dossier product identity — parchment chronicler. Page-scoped; shared tokens untouched. */
-    body.dossier { margin: 0; background: #F3E8CF; color: #2B2117; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
-    body.dossier a { color: #A31621; }
-    body.dossier a:hover { color: #7A0F19; }
+    /* Dossier product identity — dark ink-slate chronicler. Page-scoped; shared tokens untouched. */
+    body.dossier { margin: 0; background: #070D16; color: #F0E6CC; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
+    body.dossier a { color: #2BAFCE; }
+    body.dossier a:hover { color: #7FD8EC; }
     .dwrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    .dsite { background: #EDDFBE; border-bottom: 3px solid #A31621; }
+    .dsite { background: #0B1420; border-bottom: 3px solid #2BAFCE; }
     .dsite__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 12px 20px; }
-    .dbrand { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.55rem; font-weight: 700; color: #2B2117; text-decoration: none; letter-spacing: .02em; margin-right: auto; }
-    .dbrand::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #A31621; margin-right: .45em; }
+    .dbrand { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.55rem; font-weight: 700; color: #F0E6CC; text-decoration: none; letter-spacing: .02em; margin-right: auto; }
+    .dbrand::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #2BAFCE; margin-right: .45em; }
     .dnav { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; padding: 0; list-style: none; font-size: .92rem; }
-    .dnav a { color: #2B2117; text-decoration: none; padding: 4px 2px; }
-    .dnav a:hover { color: #A31621; }
-    .dnav a[aria-current="page"] { color: #A31621; font-weight: 700; border-bottom: 2px solid #A31621; }
-    .dbtn { display: inline-block; background: #A31621; color: #FCF7E8 !important; text-decoration: none; font-weight: 700; padding: 10px 24px; border-radius: 10px; }
-    .dbtn:hover { background: #7A0F19; color: #FCF7E8 !important; }
+    .dnav a { color: #F0E6CC; text-decoration: none; padding: 4px 2px; }
+    .dnav a:hover { color: #2BAFCE; }
+    .dnav a[aria-current="page"] { color: #2BAFCE; font-weight: 700; border-bottom: 2px solid #2BAFCE; }
+    .dbtn { display: inline-block; background: #2BAFCE; color: #062530 !important; text-decoration: none; font-weight: 700; padding: 10px 24px; border-radius: 10px; }
+    .dbtn:hover { background: #7FD8EC; color: #062530 !important; }
     .dhero { padding: 40px 0 8px; }
-    .dhero__eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #8A6A1C; margin: 0 0 10px; }
-    .dhero h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; margin: 0 0 10px; }
-    .dhero p { font-size: 1.1rem; color: #4A3A28; margin: 0; max-width: 62ch; }
-    .droad { background: #FCF7E8; border: 1px solid #D9C69C; border-radius: 14px; padding: 24px; margin: 18px 0 0; }
-    .droad h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.3rem; margin: 0 0 10px; }
-    .droad p { color: #4A3A28; max-width: 72ch; margin: 0; }
-    .droad strong { color: #2B2117; }
-    .dtag { display: inline-block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; border: 1px solid #A31621; color: #A31621; margin-bottom: 10px; }
-    .dtag--muted { border-color: #6B5844; color: #6B5844; }
-    .dtag--amber { border-color: #8A6A1C; color: #8A6A1C; }
-    .dhardcore { display: grid; grid-template-columns: 140px 1fr; gap: 22px; align-items: center; background: #2B2117; color: #F3E8CF; border-radius: 16px; padding: 26px; margin: 18px 0 0; border: 2px solid #A31621; }
-    .dhardcore img { width: 140px; height: 140px; border-radius: 18px; border: 2px solid #8A6A1C; }
-    .dhardcore h2 { font-family: Georgia, serif; font-size: 1.3rem; margin: 0 0 8px; color: #F3E8CF; }
-    .dhardcore p { color: #D9C69C; margin: 0; }
-    .dhardcore strong { color: #F3E8CF; }
+    .dhero__eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: #48B4D2; margin: 0 0 10px; }
+    .dhero h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; margin: 0 0 10px; color: #F3E9D2; }
+    .dhero p { font-size: 1.1rem; color: #CDBF9F; margin: 0; max-width: 62ch; }
+    .droad { background: #0E1725; border: 1px solid #274B5E; border-radius: 14px; padding: 24px; margin: 18px 0 0; }
+    .droad h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: 1.3rem; margin: 0 0 10px; color: #F3E9D2; }
+    .droad p { color: #CDBF9F; max-width: 72ch; margin: 0; }
+    .droad strong { color: #F0E6CC; }
+    .dtag { display: inline-block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; border: 1px solid #2BAFCE; color: #2BAFCE; margin-bottom: 10px; }
+    .dtag--muted { border-color: #9A8F76; color: #9A8F76; }
+    .dtag--amber { border-color: #D9A441; color: #D9A441; }
+    .dhardcore { display: grid; grid-template-columns: 140px 1fr; gap: 22px; align-items: center; background: linear-gradient(135deg, #C8102E 0%, #7A0F19 100%); border-radius: 16px; padding: 26px; margin: 18px 0 0; border: 2px solid #E5484D; box-shadow: 0 0 34px rgba(200, 16, 46, .45); }
+    .dhardcore img { width: 140px; height: 140px; border-radius: 18px; border: 2px solid #F0B429; }
+    .dhardcore h2 { font-family: Georgia, serif; font-size: 1.3rem; margin: 0 0 8px; color: #FFF3DC; }
+    .dhardcore p { color: #F6D9C8; margin: 0; }
+    .dhardcore strong { color: #FFF3DC; }
     .dcta-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 26px; }
-    .dfineprint { color: #4A3A28; font-size: .9rem; max-width: 70ch; }
-    .dcompanion { margin-top: 22px; font-size: .85rem; color: #6B5844; }
-    .dfoot { margin-top: 44px; border-top: 3px solid #A31621; background: #EDDFBE; }
+    .dfineprint { color: #CDBF9F; font-size: .9rem; max-width: 70ch; }
+    .dcompanion { margin-top: 22px; font-size: .85rem; color: #9A8F76; }
+    .dfoot { margin-top: 44px; border-top: 3px solid #2BAFCE; background: #0B1420; }
     .dfoot__row { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; padding: 20px; font-size: .88rem; }
     .dfoot__row nav ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; padding: 0; list-style: none; }
-    .dfoot__row nav a { color: #2B2117; text-decoration: none; }
-    .dfoot__row nav a:hover { color: #A31621; }
-    .dfoot__fine { color: #6B5844; font-size: .82rem; padding: 0 20px 22px; margin: 0; }
+    .dfoot__row nav a { color: #F0E6CC; text-decoration: none; }
+    .dfoot__row nav a:hover { color: #2BAFCE; }
+    .dfoot__fine { color: #9A8F76; font-size: .82rem; padding: 0 20px 22px; margin: 0; }
     @media (max-width: 640px) {
       .dhardcore { grid-template-columns: 1fr; }
       .dsite__row { gap: 8px 14px; }
     }
+
   </style>
 </head>
 <body class="dossier">
