@@ -463,7 +463,7 @@ var T1 = {
       ? '<p class="st-card__credit">' + esc(card.credit) + '</p>'
       : '';
     stage.innerHTML =
-      '<article class="st-card" data-card-id="' + esc(card.id) + '">' +
+      '<article class="st-card st-card--pop" data-card-id="' + esc(card.id) + '">' +
       '<p class="st-card__eyebrow">' + esc(channelName(card.ch)) + '</p>' +
       '<h3>' + (card.u
         ? '<a ' + openAttrs + '>' + esc(card.t) + '</a>'
@@ -641,9 +641,37 @@ var T1 = {
     var tiles = $('#st-tiles');
     if (tiles) {
       tiles.innerHTML = CHANNELS.filter(function (c) { return c.id !== 'surprise'; }).map(function (c) {
+        var n = (DECKS[c.id] || []).length;
         return '<li><a class="st-tile" href="/stumble/' + esc(c.id) + '/">' +
-          '<h2>' + esc(c.name) + '</h2><p>' + esc(c.tile) + '</p></a></li>';
+          '<h2>' + esc(c.name) + '</h2><p>' + esc(c.tile) + '</p>' +
+          '<span class="st-tile__count" aria-hidden="true">' + n + ' finds</span></a></li>';
       }).join('');
+      var savedN = loadLikes().length;
+      tiles.innerHTML += '<li><a class="st-tile" href="/stumble/likes/">' +
+        '<h2>Saved</h2><p>' + (savedN === 0
+          ? 'Nothing saved yet \u2014 go find something.'
+          : savedN + (savedN === 1 ? ' find saved.' : ' finds saved.')) + '</p>' +
+        '<span class="st-tile__count" aria-hidden="true">' + savedN + ' saved</span></a></li>';
+      $all('li', tiles).forEach(function (li, i) {
+        li.style.animationDelay = (i * 40) + 'ms';
+      });
+    }
+    var surpriseBtn = $('#st-surprise');
+    var slot = $('#st-next');
+    if (surpriseBtn && slot) {
+      surpriseBtn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        slot.innerHTML = '<p class="st-status">Rolling the dice\u2026</p>';
+        var run;
+        try { run = surpriseT1(); }
+        catch (e) { run = Promise.reject(e); }
+        run.then(function (card) {
+          renderCard(slot, card);
+        }).catch(function () {
+          try { renderCard(slot, deckCard(pick(SURPRISE_ORDER))); }
+          catch (e2) { slot.innerHTML = '<p class="st-status">The deck is empty somewhere. Try again?</p>'; }
+        });
+      });
     }
     var preview = $('#st-likes-list');
     if (preview) {
