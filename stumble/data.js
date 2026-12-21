@@ -37,7 +37,11 @@
     { id: 'dark', name: 'Dark Corners', tile: 'Scams and horror, handled with care.',
       lede: 'How cons work, the patterns that trick you, and horror for after midnight.',
       why: 'Security-awareness first. Nothing here links anything harmful. 18+ after dark.',
-      t1: 'Tier 3 pool draw', t2: 'Link-out' }
+      t1: 'Rotation', t2: 'Link-out' },
+    { id: 'archive', name: 'The Archive', tile: 'Everything humanity uploaded. One random piece at a time.',
+      lede: 'One random draw per press from across archive.org — books, films, concerts, software, images.',
+      why: 'Tier 2: uniform lane pick, random offset inside the lane (API paging caps the range at 10,000). Nothing curated, nothing filtered.',
+      t1: 'Tier 2 draw', t2: 'Deep cut' }
   ];
 
   /* Decks: original titles + blurbs, verified URLs. */
@@ -83,7 +87,8 @@
       { id: 'p-darkroom', t: 'A Dark Room', b: 'A text game that starts with fire and ends somewhere strange.', u: 'https://adarkroom.doublespeakgames.com/', g: ['game'] },
       { id: 'p-quickdraw', t: 'Quick, Draw!', b: 'Doodle against a neural net. It is better at it than you.', u: 'https://quickdraw.withgoogle.com/', g: ['game'] },
       { id: 'p-worldle', t: 'Worldle', b: 'Guess the country from its silhouette. Geography with stakes.', u: 'https://worldle.teuteuf.fr/', g: ['game'] },
-      { id: 'p-sporcle', t: 'Sporcle', b: 'Thousands of timed trivia quizzes on everything.', u: 'https://www.sporcle.com/', g: ['game'] }
+      { id: 'p-sporcle', t: 'Sporcle', b: 'Thousands of timed trivia quizzes on everything.', u: 'https://www.sporcle.com/', g: ['game'] },
+      { id: 's-dos', t: 'The DOS vault', b: 'Hundreds of free DOS games, sorted A to .zip. The 90s are load-bearing.', u: 'https://dos-zone.com/', g: ['game'] }
     ],
     learn: [
       { id: 'l-misconceptions', t: 'Things everyone gets wrong', b: 'Bulls don\u2019t hate red, lightning strikes twice, and 49 other corrections.', u: 'https://en.wikipedia.org/wiki/List_of_common_misconceptions', g: ['science'] },
@@ -98,7 +103,9 @@
       { id: 'l-green', t: 'The green children', b: 'Two green-skinned kids appeared in a Suffolk village in the 1100s. Maybe.', u: 'https://en.wikipedia.org/wiki/Green_children_of_Woolpit', g: ['history'] },
       { id: 'l-library', t: 'The library that burned', b: 'Alexandria\u2019s great library and the long argument over how it was lost.', u: 'https://en.wikipedia.org/wiki/Library_of_Alexandria', g: ['history'] },
       { id: 'l-cat', t: 'The cat, explained', b: 'Eight thousand years of domestication, one very confident animal.', u: 'https://en.wikipedia.org/wiki/Cat', g: ['cats'] },
-      { id: 'l-placebo', t: 'Sugar pills that work', b: 'Fake treatments that heal anyway. Medicine\u2019s strangest honest trick.', u: 'https://en.wikipedia.org/wiki/Placebo', g: ['science'] }
+      { id: 'l-placebo', t: 'Sugar pills that work', b: 'Fake treatments that heal anyway. Medicine\u2019s strangest honest trick.', u: 'https://en.wikipedia.org/wiki/Placebo', g: ['science'] },
+      { id: 'l-zelda', t: 'A random Zelda record', b: 'Hyrule deals you a random wiki page.', u: 'https://zelda.fandom.com/wiki/Special:Random', g: ['game'] },
+      { id: 'l-mario', t: 'A random Mario record', b: 'The Mushroom Kingdom deals you a random wiki page.', u: 'https://www.mariowiki.com/Special:Random', g: ['game'] }
     ],
     media: [
       { id: 'm-rober-glitter', t: 'Revenge, engineered', b: 'A glitter bomb versus porch pirates, filmed in glorious slow motion.', u: 'https://www.youtube.com/watch?v=xoxhDk-hwuo', g: ['video', 'science'] },
@@ -153,7 +160,17 @@
       { id: 'd-hibp', t: 'Have you been pwned?', b: 'Check whether your email appears in known breaches. Then change things.', u: 'https://haveibeenpwned.com/', g: ['safety'] },
       { id: 'd-deceptive', t: 'The hall of shame', b: 'A gallery of manipulative interfaces, named and screenshotted.', u: 'https://www.deceptive.design/hall-of-shame', g: ['safety'] },
       { id: 'd-reportfraud', t: 'Report the fraud', b: 'Scammed or nearly? The official place to file it and warn others.', u: 'https://reportfraud.ftc.gov/', g: ['safety'] },
-      { id: 'd-nosleep', t: 'Stories to read with the lights on', b: 'A horror-fiction community. First rule: everything posted is true in-story.', u: 'https://www.reddit.com/r/nosleep/', g: ['horror'] }
+      { id: 'd-pokedex-25', t: 'The original 25: trainers only', b: 'The 25 earliest cards, graded and priced. Pikachu leads; the market decides the rest.', u: 'https://www.pokedex.com/national/025', g: ['safety'] }
+    ],
+    archive: [
+      { id: 'a-prelinger', t: 'The Prelinger Archives', b: 'Thousands of ephemeral films: ads, school reels, home movies.', u: 'https://archive.org/details/prelinger', g: ['archive', 'film'] },
+      { id: 'a-gratefuldead', t: 'Grateful Dead live', b: 'The tapers’ section: thousands of live concert recordings.', u: 'https://archive.org/details/GratefulDead', g: ['archive', 'music'] },
+      { id: 'a-hauntedhill', t: 'House on Haunted Hill', b: 'Vincent Price, 1959, public domain. The skeleton in the vat awaits.', u: 'https://archive.org/details/house_on_haunted_hill', g: ['archive', 'film'] },
+      { id: 'a-bananas', t: 'About Bananas (1935)', b: 'An educational short on the world’s most committed fruit.', u: 'https://archive.org/details/AboutBan1935', g: ['archive', 'film'] },
+      { id: 'a-doctor', t: 'Doctor in Industry (1946)', b: 'Wartime plant medicine, narrated with total confidence.', u: 'https://archive.org/details/Doctorin1946', g: ['archive', 'film'] },
+      { id: 'a-posture', t: 'Health: Your Posture (1953)', b: 'Sit up straight. The film insists, with diagrams.', u: 'https://archive.org/details/HealthYo1953', g: ['archive', 'film'] },
+      { id: 'a-groundup', t: 'From the Ground Up (1954)', b: 'Mid-century building, one brick of optimism at a time.', u: 'https://archive.org/details/FromtheG1954', g: ['archive', 'film'] },
+      { id: 'a-sleep', t: 'Sleep for Health (1950)', b: 'A short film prescribing exactly what it says.', u: 'https://archive.org/details/Sleepfor1950', g: ['archive', 'film'] }
     ]
   };
 
@@ -188,8 +205,50 @@
     { id: 's-darkroom', t: 'A Dark Room', b: 'A text game that starts with fire and ends somewhere strange.', u: 'https://adarkroom.doublespeakgames.com/' },
     { id: 's-quickdraw', t: 'Quick, Draw!', b: 'Doodle against a neural net. It is better at it than you.', u: 'https://quickdraw.withgoogle.com/' },
     { id: 's-worldle', t: 'Worldle', b: 'Guess the country from its silhouette. Geography with stakes.', u: 'https://worldle.teuteuf.fr/' },
-    { id: 's-sporcle', t: 'Sporcle', b: 'Thousands of timed trivia quizzes on everything.', u: 'https://www.sporcle.com/' }
+    { id: 's-sporcle', t: 'Sporcle', b: 'Thousands of timed trivia quizzes on everything.', u: 'https://www.sporcle.com/' },
+    { id: 's-dos-zone', t: 'The DOS vault', b: 'Hundreds of free DOS games, sorted A to .zip. The 90s are load-bearing.', u: 'https://dos-zone.com/' }
   ];
 
-  window.STUMBLE = { CHANNELS: CHANNELS, DECKS: DECKS, POOL: POOL, SEEDS: SEEDS };
+  /* Garnish: one-line quips appended to served deck cards on tag overlap.
+     Kept OUT of DECKS so browse/surprise never list garnish as cards. */
+  var GARNISH = [
+    { id: 'g-caturday', b: 'Caturday lives. The internet\u2019s oldest holiday still delivers.', g: ['cats'] },
+    { id: 'g-vsauce', b: 'Do not adjust your set. The VSauce voice is normal now.', g: ['science'] },
+    { id: 'g-shadows', b: 'The shadows are decorative. Mostly.', g: ['horror'] },
+    { id: 'g-eatyou', b: 'Nothing here will eat you. Probably.', g: ['horror'] },
+    { id: 'g-popcorn', b: 'The popcorn is mandatory. The gavel is decorative.', g: ['film'] },
+    { id: 'g-secretlevel', b: 'You found the secret level. There is no princess. Sorry.', g: ['game'] },
+    { id: 'g-tutorial', b: 'This tool has no tutorial. You are the tutorial now.', g: ['tool'] },
+    { id: 'g-batteries', b: 'Batteries included. Wonder sold separately.', g: ['toy'] },
+    { id: 'g-leaves', b: 'No leaves were harmed in the making of this card.', g: ['nature'] },
+    { id: 'g-gravity', b: 'Gravity is optional. Wonder is load-bearing.', g: ['space'] },
+    { id: 'g-peerreview', b: 'Peer-reviewed by nobody. Enjoyed by everybody.', g: ['science'] },
+    { id: 'g-dumber', b: 'Fifty percent dumber than the documentary. Twice as fun.', g: ['learn'] },
+    { id: 'g-dusty', b: 'Older than the moon landing and twice as dusty.', g: ['history'] },
+    { id: 'g-haunted', b: 'Definitely haunted. Like, sixty percent.', g: ['horror'] },
+    { id: 'g-inbox', b: 'Still safer than your inbox.', g: ['scam'] },
+    { id: 'g-princes', b: 'No princes were involved in the making of this card.', g: ['scam'] },
+    { id: 'g-password', b: 'Your password called. It wants a raise and a special character.', g: ['safety'] },
+    { id: 'g-safetytip', b: 'This safety tip will self-destruct in ten seconds. (It will not.)', g: ['safety'] },
+    { id: 'g-certified', b: 'Certified fresh. The bassline signed for it.', g: ['music'] },
+    { id: 'g-onemore', b: 'One more track won\u2019t hurt. (It will. Play it anyway.)', g: ['music'] },
+    { id: 'g-sideeffects', b: 'Side effects include whistling in elevators.', g: ['music'] },
+    { id: 'g-lofi', b: 'Lo-fi? High-effort? This one chose violence (politely).', g: ['music'] },
+    { id: 'g-eleven', b: 'This one goes to eleven. It goes there loudly.', g: ['music'] },
+    { id: 'g-encrypt', b: 'Encrypt the planet. (Metaphorically. Mostly.)', g: ['music'] }
+  ];
+
+  /* Dark link-outs: Reddit vaults + horror-wiki random pages. Kept OUT of
+     DECKS so the channel deck stays 13 cards and browse stays deck-only. */
+  var DARK_LINKS = [
+    { id: 'k-nosleep', t: 'A random horror story', b: 'Reddit\u2019s own random button, pointed at the horror vault. No fetch, no JSON \u2014 the visit is the surprise.', u: 'https://www.reddit.com/r/nosleep/random/', g: ['horror'] },
+    { id: 'k-unresolved', t: 'A random cold case', b: 'Reddit\u2019s own random button, pointed at the mysteries vault. Same deal: the visit is the draw.', u: 'https://www.reddit.com/r/UnresolvedMysteries/random/', g: ['horror'] },
+    { id: 'k-creepypasta', t: 'A random creepypasta', b: 'The horror-story wiki deals a random page. Lights on.', u: 'https://creepypasta.fandom.com/wiki/Special:Random', g: ['horror'] },
+    { id: 'k-residentevil', t: 'A random Resident Evil file', b: 'The Raccoon City archives, dealt at random.', u: 'https://residentevil.fandom.com/wiki/Special:Random', g: ['horror'] },
+    { id: 'k-silenthill', t: 'A random Silent Hill record', b: 'The fog deals you a random page.', u: 'https://silenthill.fandom.com/wiki/Special:Random', g: ['horror'] },
+    { id: 'k-deadspace', t: 'A random Dead Space log', b: 'The Ishimura deals you a random page.', u: 'https://deadspace.fandom.com/wiki/Special:Random', g: ['horror'] },
+    { id: 'k-fnaf', t: 'A random Fazbear file', b: 'The pizzeria deals you a random page.', u: 'https://freddy-fazbears-pizza.fandom.com/wiki/Special:Random', g: ['horror'] }
+  ];
+
+  window.STUMBLE = { CHANNELS: CHANNELS, DECKS: DECKS, POOL: POOL, SEEDS: SEEDS, GARNISH: GARNISH, DARK_LINKS: DARK_LINKS };
 })();

@@ -431,25 +431,27 @@ a.st-btn:hover {
   text-decoration: underline;
 }
 
+/* Save/share/next controls stay plain text: the card's action link is its
+   single button-styled element. Still real buttons (focusable, 44px). */
 .st-like-btn {
   appearance: none;
   background: transparent;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border: none;
+  border-radius: 0;
   color: var(--text-secondary);
   font-size: 0.9rem;
-  padding: 0.55rem 1rem;
+  padding: 0.5rem 0.25rem;
   cursor: pointer;
   min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .st-like-btn:hover {
-  border-color: var(--accent);
   color: var(--accent);
 }
 
 .st-like-btn[aria-pressed="true"] {
-  border-color: var(--accent);
   color: var(--accent);
 }
 
@@ -599,7 +601,7 @@ a.st-btn:hover {
 
 @media (min-width: 1000px) {
   .st-wrap--wide .st-tiles {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -610,6 +612,11 @@ a.st-btn:hover {
 
   .st-tiles {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Nine tiles: the final row's single tile spans full width, deliberately. */
+  .st-tiles > li:last-child {
+    grid-column: span 2;
   }
 }
 
