@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse the decks — Stumble — York Develops</title>
+  <meta name="description" content="Every Stumble deck card in one place. Filter by channel or search the pile." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/stumble/browse/" />
+  <meta property="og:title" content="Browse the decks — Stumble — York Develops" />
+  <meta property="og:description" content="Every deck card in one place. Same deck, new order each visit." />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/stumble/browse/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+</head>
+<body data-stumble-page="browse">
+  <a class="st-skip" href="#st-main">Skip to the decks</a>
+  <div id="site-nav"></div>
+
+  <main id="st-main">
+    <div class="st-wrap">
+      <section class="st-hero">
+        <p class="st-eyebrow">Stumble &middot; Browse</p>
+        <h1>Browse the decks</h1>
+        <p class="st-lede">Every card in every deck, flat and searchable. Channel pages show five; this page shows all of them. Save anything good &mdash; it lands on your <a href="/stumble/likes/">saved page</a>.</p>
+        <div class="st-chips" id="st-chips" role="group" aria-label="Filter by channel"></div>
+        <div class="st-chips" id="st-tags" role="group" aria-label="Filter by tag"></div>
+        <label class="st-sr-only" for="st-search">Search the decks</label>
+        <input class="st-search" id="st-search" type="search" placeholder="Search titles and blurbs&hellip;" autocomplete="off" />
+        <div class="st-actions">
+          <button type="button" class="st-btn st-btn--ghost" id="st-reset">Reset filters</button>
+        </div>
+      </section>
+
+      <ul class="st-grid" id="st-list"></ul>
+      <noscript><div class="st-empty"><p style="margin:0">The decks need JavaScript to render. Channel pages describe each deck: <a href="/stumble/">pick a channel</a>.</p></div></noscript>
+
+      <a class="st-back" href="/stumble/">&larr; Back to Stumble</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../data.js"></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>

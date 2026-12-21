@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weird Web — Stumble — York Develops</title>
+  <meta name="description" content="Random meme templates, cursed photography, and the internet's attic." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/stumble/weird/" />
+  <meta property="og:title" content="Weird Web — Stumble — York Develops" />
+  <meta property="og:description" content="Documented, dated, and cited. Weird, but never mean." />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/stumble/weird/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+</head>
+<body data-stumble-page="weird">
+  <a class="st-skip" href="#st-main">Skip to the button</a>
+  <div id="site-nav"></div>
+
+  <main id="st-main">
+    <div class="st-wrap">
+      <section class="st-hero">
+        <p class="st-eyebrow">Stumble &middot; Channel</p>
+        <h1>Weird Web</h1>
+        <p class="st-lede">Random meme templates, freely licensed photography, a random-subreddit link-out, and a shelf of in-page generators &mdash; plus the deck. One button rotates through all five serves; the second serve opens a random documented entry in the meme database.</p>
+        <div class="st-actions">
+          <button type="button" class="st-btn" id="st-go">Stumble: surprise rotation</button>
+        </div>
+        <div class="st-toggle" role="group" aria-label="Pick a tier">
+          <button type="button" data-tier="t1" aria-pressed="true">Tier 1 &middot; Rotation</button>
+          <button type="button" data-tier="t2" aria-pressed="false">Tier 2 &middot; Link-out</button>
+        </div>
+        <p class="st-why">Rotation: memes, images, reddit-random, generators, deck. Documented, dated, and cited. Weird, but never mean.</p>
+      </section>
+
+      <p class="st-status" id="st-status" role="status"></p>
+      <div class="st-stage" id="st-stage" aria-live="polite"></div>
+      <noscript><div class="st-empty"><p style="margin:0">The button needs JavaScript. The full deck is browsable without it: <a href="/stumble/browse/?channel=weird">browse the weird deck</a>.</p></div></noscript>
+
+      <section class="st-deck" aria-label="From the deck">
+        <h2>From the deck</h2>
+        <ul class="st-grid" id="st-deck-list"></ul>
+        <a class="st-btn st-btn--ghost" id="st-open-deck" href="/stumble/browse/">Open the full deck &rarr;</a>
+      </section>
+
+      <a class="st-back" href="/stumble/">&larr; All channels</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../data.js"></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
