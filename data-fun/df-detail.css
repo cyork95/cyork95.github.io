@@ -1,0 +1,270 @@
+/* Data Fun detail charts. Page-local components, site tokens only, scoped under .dfd. */
+.dfd-chart {
+  background-color: #1C2128;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.dfd-chart h2 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem;
+}
+
+.dfd-chart__sub {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin: 0 0 1rem;
+}
+
+.dfd-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.dfd-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dfd-svg text {
+  fill: #E6EDF3;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.dfd-grid {
+  stroke: rgba(230, 237, 243, 0.12);
+  stroke-width: 1;
+}
+
+.dfd-axis {
+  stroke: rgba(230, 237, 243, 0.35);
+  stroke-width: 1;
+}
+
+.dfd-bar {
+  fill: #00D4AA;
+  cursor: pointer;
+}
+
+.dfd-bar:hover {
+  fill: #33e3c0;
+}
+
+.dfd-bar--alt {
+  fill: #F59E0B;
+}
+
+.dfd-bar--alt:hover {
+  fill: #f7b34c;
+}
+
+.dfd-bar--sel {
+  stroke: #E6EDF3;
+  stroke-width: 2;
+}
+
+.dfd-bar:focus-visible,
+.dfd-pt:focus-visible {
+  outline: 2px solid #00D4AA;
+  outline-offset: 2px;
+}
+
+.dfd-pt {
+  fill: #00D4AA;
+  fill-opacity: 0.75;
+  cursor: pointer;
+}
+
+.dfd-pt:hover {
+  fill-opacity: 1;
+}
+
+.dfd-pt--sel {
+  fill: #F59E0B;
+  fill-opacity: 1;
+  stroke: #E6EDF3;
+  stroke-width: 1.5;
+}
+
+.dfd-diag {
+  stroke: #F59E0B;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.dfd-line {
+  fill: none;
+  stroke: #00D4AA;
+  stroke-width: 2.5;
+}
+
+.dfd-dot {
+  fill: #00D4AA;
+}
+
+.dfd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 1rem 0 0;
+}
+
+.dfd-controls label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.dfd-select,
+.dfd-btn {
+  font-size: 0.9rem;
+  border-radius: var(--radius);
+  min-height: 44px;
+}
+
+.dfd-select {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  max-width: 100%;
+}
+
+.dfd-btn {
+  background: transparent;
+  color: #00D4AA;
+  border: 1px solid #00D4AA;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.dfd-btn:hover {
+  background: rgba(0, 212, 170, 0.12);
+}
+
+.dfd-btn:focus-visible,
+.dfd-select:focus-visible {
+  outline: 2px solid #00D4AA;
+  outline-offset: 2px;
+}
+
+.dfd-panel {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+  background-color: var(--bg-secondary);
+}
+
+.dfd-panel h3 {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.dfd-panel dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 1rem;
+  font-size: 0.88rem;
+}
+
+.dfd-panel dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-top: 0.15rem;
+}
+
+.dfd-panel dd {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.dfd-tip {
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  max-width: 260px;
+  z-index: 5;
+}
+
+.dfd-tip strong {
+  display: block;
+  font-family: var(--font-heading);
+}
+
+.dfd-note {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  margin: 0.75rem 0 0;
+}
+
+.dfd-pagenav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 2rem 0 0;
+}
+
+.dfd-pagenav a {
+  color: #00D4AA;
+}
+
+.dfd-back {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: #00D4AA;
+}
+
+.dfd-credit {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.dfd-credit a {
+  color: #00D4AA;
+  overflow-wrap: anywhere;
+}
+
+.dfd-detail h2 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+}
+
+@media (max-width: 560px) {
+  .dfd-chart {
+    padding: 0.9rem;
+  }
+
+  .dfd-panel dl {
+    grid-template-columns: 1fr;
+  }
+}

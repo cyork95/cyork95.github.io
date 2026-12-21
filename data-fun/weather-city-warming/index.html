@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World City Temperatures &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Did the world's big cities warm between 2015 and 2024 — and what does each city's decade actually look like year by year?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/weather-city-warming/" />
+  <meta property="og:title" content="World City Temperatures &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Did the world's big cities warm between 2015 and 2024 — and what does each city's decade actually look like year by year?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/weather-city-warming/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">World City Temperatures</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Did the world's big cities warm between 2015 and 2024 — and what does each city's decade actually look like year by year?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Click a city to see its 2015–2024 yearly series.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/06-weather-city-warming.png" alt="Weather data chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"Global Historical Weather Data — World Cities" (Kaggle) contains 215,527 daily observations (sourced from ECMWF ERA5 via Open-Meteo) with mean daily temperatures for world cities, 2015–2024.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>Daily mean temperatures were averaged per city per year. The chart compares 2024 against 2015 — and only <strong>59 cities</strong> have a yearly mean for both years, so the chart and drilldown use those 59 cities (see caveats). The drilldown (<code>weather-city-warming.json</code>) gives every one of the 59 cities its full 2015–2024 yearly series plus its 2024-vs-2015 change.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>45 of 59 cities were warmer in 2024 than in 2015</strong>, median change <strong>+0.42 °C</strong>.</li>
+<li>Biggest warmer: Chicago, <strong>+2.59 °C</strong> (9.21 → 11.8 °C) — but its series bounces year to year (9.45 °C in 2019), which is exactly why two endpoints aren't a trend.</li>
+<li>Biggest cooler: Los Angeles, <strong>-1.87 °C</strong>.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>59 cities, not 95:</strong> the dataset's name advertises 95 world cities, but only 59 have complete data for both comparison years; the other 36 are excluded rather than guessed at.</li>
+<li>Two single years do not make a climate trend — weather variability between individual years is large, and this page shows the decade series precisely so the endpoint comparison can be read in context.</li>
+<li>Values are reanalysis data (ERA5 via Open-Meteo), a model-observation blend, not raw thermometer readings from each city.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "Global Historical Weather Data — World Cities" by Mubashir Ul Hassan — Kaggle: <a href="https://www.kaggle.com/datasets/mubashirulhassan00/global-historical-weather-data-95-world-cities">https://www.kaggle.com/datasets/mubashirulhassan00/global-historical-weather-data-95-world-cities</a> — License: CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/).">https://creativecommons.org/licenses/by/4.0/).</a> Upstream data: ECMWF ERA5 via Open-Meteo. Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/spotify-genre-danceability/">&larr; Spotify Genres</a>
+        <a href="/data-fun/exoplanet-discoveries/">Exoplanet Discoveries &rarr;</a>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var cities = Object.keys(D.cities).sort(function (a, b) {
+      return (D.cities[b].yearly_mean_temp_c['2024'] - D.cities[b].yearly_mean_temp_c['2015']) -
+             (D.cities[a].yearly_mean_temp_c['2024'] - D.cities[a].yearly_mean_temp_c['2015']);
+    });
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    function change(c) {
+      var y = D.cities[c].yearly_mean_temp_c;
+      return y['2024'] - y['2015'];
+    }
+    function show(i) {
+      var c = cities[i], C = D.cities[c], yrs = Object.keys(C.yearly_mean_temp_c).sort();
+      DFD.line(detail, yrs.map(function (y) { return { x: y, y: C.yearly_mean_temp_c[y] }; }), { unit: '\u00b0C', digits: 2 });
+      DFD.panelAppend(detail, c + ', ' + C.country, [
+        ['2024 vs 2015', (change(c) >= 0 ? '+' : '') + change(c).toFixed(2) + ' \u00b0C'],
+        ['Series', 'Yearly mean temperature, 2015\u20132024 (chart above)']
+      ]);
+      draw(i);
+    }
+    function draw(sel) {
+      DFD.barH(main, cities.map(function (c) {
+        return { label: c, value: change(c), cls: change(c) < 0, title: (change(c) >= 0 ? '+' : '') + change(c).toFixed(2) + ' C' };
+      }), { unit: '\u00b0C change', selected: sel, onSelect: show });
+    }
+    draw(-1);
+    var sel = DFD.select(controls, 'City:', cities.map(function (c) { return { value: c, text: c + ', ' + D.cities[c].country }; }), function (v) { show(cities.indexOf(v)); }, 'dfd-sel');
+    DFD.reset(controls, 'Show all cities', function () { DFD.clear(detail); draw(-1); });
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>

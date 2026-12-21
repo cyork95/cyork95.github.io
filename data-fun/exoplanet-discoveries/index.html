@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exoplanet Discoveries &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="How did exoplanet discoveries explode over time — and which discovery methods did the finding, year by year?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/exoplanet-discoveries/" />
+  <meta property="og:title" content="Exoplanet Discoveries &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="How did exoplanet discoveries explode over time — and which discovery methods did the finding, year by year?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/exoplanet-discoveries/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Exoplanet Discoveries</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>How did exoplanet discoveries explode over time — and which discovery methods did the finding, year by year?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Click a year for its method mix, then a method for that method’s history.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/07-exoplanet-discoveries.png" alt="Space data chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"NASA Exoplanets: All Confirmed Planets" (Kaggle, from the NASA Exoplanet Archive) lists 6,473 confirmed planets around thousands of host stars, each with its discovery year and detection method, in a snapshot dated Dec 2026.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>Planets were counted by discovery year and by discovery method. The drilldown (<code>exoplanet-discoveries.json</code>) is the full cross-tab both ways: per year → counts per method, and per method → counts per year, so any year's method mix (or any method's history) can be pulled apart.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li>Only <strong>405 planets were found before 2010</strong>; the Kepler era changed everything, peaking in <strong>2016 with 1,504 confirmations</strong>.</li>
+<li>The 2016 spike was almost entirely one method: 1,432 of that year's 1,504 planets came from transits.</li>
+<li>Overall, transit accounts for 4,800 planets and radial velocity for 1,204 — together over 90% of everything found; the other 9 methods share the rest.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li>Discovery year is the year of confirmation/announcement in the archive, which can lag the actual observation.</li>
+<li>The archive is a living database: counts are this snapshot's, and later snapshots will revise some entries.</li>
+<li>Method names follow the archive's own labels ("Transit Timing Variations" is shortened to "Transit Timing Var." on the chart, as in the drilldown).</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "NASA Exoplanets: All Confirmed Planets" by Dhananjay Kothawale — Kaggle: <a href="https://www.kaggle.com/datasets/dhananjayk2609/nasa-exoplanets-all-confirmed-planets">https://www.kaggle.com/datasets/dhananjayk2609/nasa-exoplanets-all-confirmed-planets</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/).">https://creativecommons.org/publicdomain/zero/1.0/).</a> Upstream data: NASA Exoplanet Archive. Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/weather-city-warming/">&larr; World City Temperatures</a>
+        <a href="/data-fun/board-games-top-rated/">Top-Rated Board Games &rarr;</a>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var years = Object.keys(D.per_year_method_counts).sort();
+    var methods = Object.keys(D.per_method_year_counts).sort();
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    function yearTotal(y) {
+      return Object.keys(D.per_year_method_counts[y]).reduce(function (a, k) { return a + D.per_year_method_counts[y][k]; }, 0);
+    }
+    function showYear(i) {
+      var y = years[i], mix = D.per_year_method_counts[y];
+      DFD.barH(detail, Object.keys(mix).sort(function (a, b) { return mix[b] - mix[a]; }).map(function (m) {
+        return { label: m, value: mix[m], title: mix[m] + ' planets' };
+      }), { unit: 'planets', onSelect: function (j) {
+        var m = Object.keys(mix).sort(function (a, b) { return mix[b] - mix[a]; })[j];
+        showMethod(methods.indexOf(m));
+      } });
+      DFD.panelAppend(detail, y + ': ' + DFD.fmt(yearTotal(y)) + ' planets by method', [
+        ['Year total', DFD.fmt(yearTotal(y))],
+        ['Hint', 'Click a method bar to see that method across all years']
+      ]);
+      drawYears(i);
+      yearSel.set(y);
+    }
+    function showMethod(i) {
+      if (i < 0) return;
+      var m = methods[i], byYear = D.per_method_year_counts[m];
+      var yy = Object.keys(byYear).sort();
+      var tot = yy.reduce(function (a, y) { return a + byYear[y]; }, 0);
+      DFD.barV(detail, yy.map(function (y) {
+        return { label: String(y).slice(2), value: byYear[y], title: byYear[y] + ' planets in ' + y };
+      }), { unit: 'planets', onSelect: function () {} });
+      DFD.panelAppend(detail, m + ': ' + DFD.fmt(tot) + ' planets by year', [
+        ['Method total', DFD.fmt(tot) + ' of ' + DFD.fmt(D.planets_total)],
+        ['Hint', 'Pick a year above to see that year’s method mix']
+      ]);
+      methodSel.set(m);
+    }
+    function drawYears(sel) {
+      DFD.barV(main, years.map(function (y) {
+        return { label: String(y).slice(2), value: yearTotal(y), title: DFD.fmt(yearTotal(y)) + ' planets' };
+      }), { unit: 'planets', selected: sel, onSelect: showYear });
+    }
+    drawYears(-1);
+    var yearSel = DFD.select(controls, 'Year:', years.map(function (y) { return { value: y, text: y }; }), function (v) { showYear(years.indexOf(v)); }, 'dfd-year');
+    var methodSel = DFD.select(controls, 'Method:', methods.map(function (m) { return { value: m, text: m }; }), function (v) { showMethod(methods.indexOf(v)); }, 'dfd-method');
+    DFD.reset(controls, 'Show all years', function () { DFD.clear(detail); drawYears(-1); });
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>

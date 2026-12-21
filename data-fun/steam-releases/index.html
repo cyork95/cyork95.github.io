@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Releases &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="How did the number of games released on Steam grow from 2000 to 2023, and how many of them were free?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/steam-releases/" />
+  <meta property="og:title" content="Steam Releases &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="How did the number of games released on Steam grow from 2000 to 2023, and how many of them were free?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/steam-releases/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Steam Releases</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>How did the number of games released on Steam grow from 2000 to 2023, and how many of them were free?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Click a year bar to see that year’s free vs paid split and median paid price.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/01-steam-releases.png" alt="Video Games data chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"Game Recommendations on Steam" (Kaggle) is a snapshot of the Steam store. This page uses only its <code>games.csv</code> file — 50,872 rows of games and add-ons with release dates and prices. The snapshot's release dates end in 2023.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>Games with a valid release date in 2000–2023 were counted per year (50,866 games). A game counts as free when its final price is exactly $0. The drilldown (<code>steam-releases.json</code>) gives, for every year: total releases, free count, paid count, and the median price of the *paid* games that year.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li>Releases peaked in <strong>2022 with 7,265 games</strong> (5,698 paid, 1,567 free) — in 2006 there were just 56.</li>
+<li>Free games are a fifth of the modern store: 726 of 3,425 releases in 2023 were free (21.2%), and 21.2% of all games released since 2020 cost nothing.</li>
+<li>The median paid game cost <strong>$4.99 in 2006</strong> and <strong>$8.99 in 2022</strong> — prices rose even as the flood of releases arrived.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>2023 is incomplete in this snapshot</strong> (3,425 games vs 7,265 in 2022) — the apparent 2023 drop is a data cut-off, not a real decline.</li>
+<li>Prices are the snapshot's final prices, not launch prices; games that later went free-to-play count as free.</li>
+<li>Only <code>games.csv</code> was used; the dataset's much larger user/recommendation files were not needed and not crunched.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "Game Recommendations on Steam" by Anton Kozyriev — Kaggle: <a href="https://www.kaggle.com/datasets/antonkozyriev/game-recommendations-on-steam">https://www.kaggle.com/datasets/antonkozyriev/game-recommendations-on-steam</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/).">https://creativecommons.org/publicdomain/zero/1.0/).</a> Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <span></span>
+        <a href="/data-fun/cats-shelter-wait/">Shelter Cats &rarr;</a>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var years = Object.keys(D.years).sort();
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    function show(i) {
+      var y = years[i], d = D.years[y];
+      var share = d.count ? (100 * d.free_count / d.count) : 0;
+      DFD.panel(detail, y + ' releases', [
+        ['Releases', DFD.fmt(d.count)],
+        ['Free', DFD.fmt(d.free_count) + ' (' + share.toFixed(1) + '%)'],
+        ['Paid', DFD.fmt(d.paid_count)],
+        ['Median paid price', '$' + d.median_price_usd.toFixed(2)]
+      ]);
+      draw(i);
+    }
+    function draw(sel) {
+      DFD.barV(main, years.map(function (y) {
+        return { label: y.slice(2), value: D.years[y].count, title: DFD.fmt(D.years[y].count) + ' releases' };
+      }), { unit: 'games', selected: sel, onSelect: show });
+    }
+    draw(-1);
+    var sel = DFD.select(controls, 'Year:', years.map(function (y) { return { value: y, text: y }; }), function (v) { show(years.indexOf(v)); }, 'dfd-sel');
+    DFD.reset(controls, 'Show all years', function () { DFD.clear(detail); sel.set(years[0]); draw(-1); });
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>
