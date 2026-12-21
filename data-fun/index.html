@@ -204,6 +204,26 @@
              </article>
         -->
       <article class="card df-card">
+        <img class="df-card__img" src="charts/12-slop-blindness.png" alt="Slop blindness detector accuracy chart" loading="lazy">
+        <div class="df-card__body">
+          <p class="df-card__kicker">Chart 12 &middot; AI / Slop Blindness</p>
+          <h2 class="card__title"><a href="/data-fun/slop-blindness/">AI / Slop Blindness</a></h2>
+          <p class="card__desc">Is AI writing getting better, harder to spot, or both? Butler trained one simple detector (TF-IDF + logistic regression) on the MAGE corpus and scored it per generating model: accuracy spans just 59–76%, and it is <em>not</em> ordered by model strength — GPT-3.5 is one of the easiest models to catch (73%), while 2022's FLAN-T5 is the hardest (59%). The same detector flags 38% of human writing as machine-made. Meanwhile blind human preference keeps climbing (median Arena Elo 1,348 in early 2023 → 1,450 by 2025 in the Kaggle models table), and "delve"-family words in PubMed abstracts jumped 17× in two years. Better and harder to catch are not the same trend — and "slop" as a lack of effort leaves no column in any of this data.</p>
+          <details class="df-credit">
+            <summary>Dataset credit</summary>
+            <dl>
+              <div><dt>Dataset</dt><dd>Best AI Models 2026 — 286 LLMs Compared; MAGE; PubMed marker-word counts (NCBI E-utilities)</dd></div>
+              <div><dt>Creator</dt><dd>Berat Erol ÇELİK (beraterolelk); Yafu Li et al.; U.S. National Library of Medicine</dd></div>
+              <div><dt>Source</dt><dd><a href="https://www.kaggle.com/datasets/beraterolelk/best-ai-models-2026-286-llms-compared">Kaggle dataset page</a>; <a href="https://huggingface.co/datasets/yaful/MAGE">Hugging Face dataset page</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a></dd></div>
+              <div><dt>License</dt><dd><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>; <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>; Public data</dd></div>
+              <div><dt>Upstream</dt><dd>LMSYS Chatbot Arena; detector trained and evaluated by Butler; Kobak et al., Science Advances (2025)</dd></div>
+            </dl>
+            <p>Chart computed from the datasets by Butler — the figures are aggregates and model evaluations calculated from the data, which changes the form of the original datasets.</p>
+          </details>
+        </div>
+                <p class="card__desc"><a href="/data-fun/slop-blindness/">Explore the data &rarr;</a></p>
+</article>
+      <article class="card df-card">
         <img class="df-card__img" src="charts/ah-wow-forever.png" alt="WoW Forever Auction House Charts link tile" loading="lazy">
         <div class="df-card__body">
           <p class="df-card__kicker">WoW Forever &middot; Auction House</p>
@@ -492,6 +512,21 @@
           <p class="df-credit-entry__head"><strong>11 &middot; Top games on Twitch 2016 - 2023</strong> &mdash; Ran.Kirsh</p>
           <p><a href="https://www.kaggle.com/datasets/rankirsh/evolution-of-top-games-on-twitch">Kaggle dataset page</a> &middot; <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
           <p>Upstream / original source: sullygnome.com</p>
+        </div>
+        <div class="df-credit-entry">
+          <p class="df-credit-entry__head"><strong>12 (Panel 1) &middot; Best AI Models 2026 — 286 LLMs Compared</strong> &mdash; Berat Erol ÇELİK (beraterolelk)</p>
+          <p><a href="https://www.kaggle.com/datasets/beraterolelk/best-ai-models-2026-286-llms-compared">Kaggle dataset page</a> &middot; <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
+          <p>Upstream / original source: LMSYS Chatbot Arena (Arena Elo)</p>
+        </div>
+        <div class="df-credit-entry">
+          <p class="df-credit-entry__head"><strong>12 (Panel 2) &middot; MAGE — Machine-generated Text Detection in the Wild (Li et al., arXiv:2305.13242)</strong> &mdash; Yafu Li et al. (HF: yaful)</p>
+          <p><a href="https://huggingface.co/datasets/yaful/MAGE">Hugging Face dataset page</a> &middot; <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></p>
+          <p>Upstream / original source: Detector trained and evaluated by Butler — Butler's own computation, not part of the dataset</p>
+        </div>
+        <div class="df-credit-entry">
+          <p class="df-credit-entry__head"><strong>12 (Panel 3) &middot; PubMed abstracts (marker-word counts via NCBI E-utilities)</strong> &mdash; NCBI / U.S. National Library of Medicine</p>
+          <p><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> &middot; Public data</p>
+          <p>Upstream / original source: Reference study: Kobak et al., Science Advances (2025)</p>
         </div>
         </div>
         <p>Charts 2, 4, and 6 are CC BY 4.0: attribution to the creator is given
