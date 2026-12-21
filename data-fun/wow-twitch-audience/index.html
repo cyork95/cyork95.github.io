@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World of Warcraft on Twitch &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="How has World of Warcraft's Twitch audience risen and fallen since 2016?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/wow-twitch-audience/" />
+  <meta property="og:title" content="World of Warcraft on Twitch &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="How has World of Warcraft's Twitch audience risen and fallen since 2016?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/wow-twitch-audience/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">World of Warcraft on Twitch</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>How has World of Warcraft's Twitch audience risen and fallen since 2016?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Monthly hours watched, January 2016 to September 2024. Select a year for its monthly breakdown.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/11-wow-twitch-audience.png" alt="World of Warcraft Twitch audience chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"Top games on Twitch 2016 - 2023" (Kaggle) lists the monthly top 200 games/categories on Twitch, sourced from sullygnome.com. This page uses only its <code>Twitch_game_data.csv</code> file — 21,000 rows (200 per month × 105 months). Despite the title, version 17 (updated 2024-10-26) actually runs January 2016 through September 2024.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>Rows were filtered to <code>Game = "World of Warcraft"</code> — 105 rows, one for every month in the dataset, so WoW was in Twitch's top 200 in every single month covered. The chart plots monthly <code>Hours_watched</code>. The drilldown (<code>wow-twitch-audience.json</code>) gives, for every year, its total hours and best rank, and for every month: hours watched, rank, average viewers, peak viewers, and streamer count.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li>WoW's biggest Twitch month ever in this data was <strong>December 2020, with 90,202,480 hours watched</strong> (rank #4 that month) — just ahead of September 2019's 89,821,179 hours.</li>
+<li><strong>September 2019 was WoW's only #1 month</strong> in 105 months — the month after WoW Classic launched in late August 2019.</li>
+<li>The audience roughly tripled from the early years to the peak era: 149,529,985 total hours in 2016 vs. 453,886,109 in 2020, the biggest full year.</li>
+<li>Even the quietest month (February 2016, 6,330,745 hours, rank #10) kept WoW in the top 10 — its worst rank in the whole span was only #25 (October 2021).</li>
+<li>2023 was the second-biggest full year at 437,092,004 hours, ahead of 2022 (407,571,757).</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Top-200 truncation:</strong> a month where WoW fell out of the top 200 would appear as a gap, not a zero. In this dataset there are no gaps — WoW appears in all 105 months — but the chart cannot speak to any month outside the dataset's range.</li>
+<li><strong>2024 is partial:</strong> only January–September 2024 are present (241,639,936 hours), so 2024 totals are not comparable to full years.</li>
+<li>The dataset title says 2016–2023, but the actual data runs to September 2024 (v17); the chart labels the real range.</li>
+<li>Hours watched is the dataset's headline metric from sullygnome.com via the Kaggle creator; no independent verification of sullygnome's tracking was done.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "Top games on Twitch 2016 - 2023" by Ran.Kirsh — Kaggle: <a href="https://www.kaggle.com/datasets/rankirsh/evolution-of-top-games-on-twitch">https://www.kaggle.com/datasets/rankirsh/evolution-of-top-games-on-twitch</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Upstream data: sullygnome.com. Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/books-prolific-authors/">&larr; Most-Listed Authors</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var years = Object.keys(D.years);
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    function show(i) {
+      var y = years[i], Y = D.years[y];
+      DFD.barV(detail, Y.months.map(function (m) {
+        return { label: m.label.split(' ')[0], value: m.hours_watched, title: DFD.fmt(m.hours_watched) + ' hours watched, rank #' + m.rank };
+      }), { unit: 'hours', onSelect: function () {} });
+      var rows = [['Total hours', DFD.fmt(Y.total_hours_watched)], ['Best rank', '#' + Y.best_rank]];
+      Y.months.forEach(function (m) {
+        rows.push([m.label, DFD.fmt(m.hours_watched) + ' hrs \u00b7 rank #' + m.rank + ' \u00b7 ' + DFD.fmt(m.avg_viewers) + ' avg \u00b7 ' + DFD.fmt(m.peak_viewers) + ' peak \u00b7 ' + DFD.fmt(m.streamers) + ' streamers']);
+      });
+      DFD.panelAppend(detail, y + ' monthly breakdown', rows);
+    }
+    var pts = [];
+    years.forEach(function (y) {
+      D.years[y].months.forEach(function (m) {
+        pts.push({ x: m.month === 1 ? y : ' ', y: m.hours_watched });
+      });
+    });
+    DFD.line(main, pts, { unit: 'hours watched' });
+    DFD.select(controls, 'Year:', years.map(function (y) { return { value: y, text: y }; }), function (v) { show(years.indexOf(v)); }, 'dfd-sel');
+    DFD.reset(controls, 'Show all months', function () { DFD.clear(detail); });
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>

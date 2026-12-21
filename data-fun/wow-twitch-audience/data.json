@@ -1,0 +1,1113 @@
+{
+  "chart": "11-wow-twitch-audience",
+  "slug": "wow-twitch-audience",
+  "basis": "Twitch_game_data.csv only; Game == 'World of Warcraft'; all 105 months Jan 2016-Sep 2024 present in the monthly top 200, so there are no gaps to fill \u2014 a month outside the top 200 would be missing, not zero, and none are missing. 2024 is Jan-Sep only (dataset v17, updated 2024-10-26).",
+  "total_hours_watched": 2870508014,
+  "months_count": 105,
+  "years": {
+    "2016": {
+      "total_hours_watched": 149529985,
+      "best_rank": 4,
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan 2016",
+          "hours_watched": 8771452,
+          "hours_watched_m": 8.77,
+          "rank": 7,
+          "avg_viewers": 11805,
+          "peak_viewers": 46130,
+          "streamers": 33375
+        },
+        {
+          "month": 2,
+          "label": "Feb 2016",
+          "hours_watched": 6330745,
+          "hours_watched_m": 6.33,
+          "rank": 10,
+          "avg_viewers": 9108,
+          "peak_viewers": 29872,
+          "streamers": 28060
+        },
+        {
+          "month": 3,
+          "label": "Mar 2016",
+          "hours_watched": 6873120,
+          "hours_watched_m": 6.87,
+          "rank": 9,
+          "avg_viewers": 9250,
+          "peak_viewers": 45853,
+          "streamers": 28167
+        },
+        {
+          "month": 4,
+          "label": "Apr 2016",
+          "hours_watched": 7675362,
+          "hours_watched_m": 7.68,
+          "rank": 7,
+          "avg_viewers": 10675,
+          "peak_viewers": 55342,
+          "streamers": 27131
+        },
+        {
+          "month": 5,
+          "label": "May 2016",
+          "hours_watched": 8532283,
+          "hours_watched_m": 8.53,
+          "rank": 7,
+          "avg_viewers": 11483,
+          "peak_viewers": 57379,
+          "streamers": 29295
+        },
+        {
+          "month": 6,
+          "label": "Jun 2016",
+          "hours_watched": 7683385,
+          "hours_watched_m": 7.68,
+          "rank": 9,
+          "avg_viewers": 10686,
+          "peak_viewers": 43534,
+          "streamers": 29549
+        },
+        {
+          "month": 7,
+          "label": "Jul 2016",
+          "hours_watched": 9957230,
+          "hours_watched_m": 9.96,
+          "rank": 8,
+          "avg_viewers": 13401,
+          "peak_viewers": 73797,
+          "streamers": 32835
+        },
+        {
+          "month": 8,
+          "label": "Aug 2016",
+          "hours_watched": 20187726,
+          "hours_watched_m": 20.19,
+          "rank": 5,
+          "avg_viewers": 27170,
+          "peak_viewers": 227428,
+          "streamers": 47423
+        },
+        {
+          "month": 9,
+          "label": "Sep 2016",
+          "hours_watched": 27553668,
+          "hours_watched_m": 27.55,
+          "rank": 4,
+          "avg_viewers": 38322,
+          "peak_viewers": 111546,
+          "streamers": 60610
+        },
+        {
+          "month": 10,
+          "label": "Oct 2016",
+          "hours_watched": 18819570,
+          "hours_watched_m": 18.82,
+          "rank": 5,
+          "avg_viewers": 25329,
+          "peak_viewers": 105419,
+          "streamers": 49782
+        },
+        {
+          "month": 11,
+          "label": "Nov 2016",
+          "hours_watched": 15045660,
+          "hours_watched_m": 15.05,
+          "rank": 6,
+          "avg_viewers": 20925,
+          "peak_viewers": 89235,
+          "streamers": 40077
+        },
+        {
+          "month": 12,
+          "label": "Dec 2016",
+          "hours_watched": 12099784,
+          "hours_watched_m": 12.1,
+          "rank": 7,
+          "avg_viewers": 16285,
+          "peak_viewers": 52035,
+          "streamers": 14620
+        }
+      ]
+    },
+    "2017": {
+      "total_hours_watched": 134721259,
+      "best_rank": 7,
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan 2017",
+          "hours_watched": 12870858,
+          "hours_watched_m": 12.87,
+          "rank": 7,
+          "avg_viewers": 17322,
+          "peak_viewers": 45003,
+          "streamers": 43302
+        },
+        {
+          "month": 2,
+          "label": "Feb 2017",
+          "hours_watched": 11513629,
+          "hours_watched_m": 11.51,
+          "rank": 8,
+          "avg_viewers": 17158,
+          "peak_viewers": 36882,
+          "streamers": 37872
+        },
+        {
+          "month": 3,
+          "label": "Mar 2017",
+          "hours_watched": 9118258,
+          "hours_watched_m": 9.12,
+          "rank": 9,
+          "avg_viewers": 12272,
+          "peak_viewers": 29497,
+          "streamers": 31735
+        },
+        {
+          "month": 4,
+          "label": "Apr 2017",
+          "hours_watched": 9155878,
+          "hours_watched_m": 9.16,
+          "rank": 9,
+          "avg_viewers": 12734,
+          "peak_viewers": 39841,
+          "streamers": 32234
+        },
+        {
+          "month": 5,
+          "label": "May 2017",
+          "hours_watched": 8179253,
+          "hours_watched_m": 8.18,
+          "rank": 10,
+          "avg_viewers": 11008,
+          "peak_viewers": 30738,
+          "streamers": 37316
+        },
+        {
+          "month": 6,
+          "label": "Jun 2017",
+          "hours_watched": 10237012,
+          "hours_watched_m": 10.24,
+          "rank": 10,
+          "avg_viewers": 14237,
+          "peak_viewers": 50661,
+          "streamers": 38995
+        },
+        {
+          "month": 7,
+          "label": "Jul 2017",
+          "hours_watched": 11158771,
+          "hours_watched_m": 11.16,
+          "rank": 9,
+          "avg_viewers": 15018,
+          "peak_viewers": 50871,
+          "streamers": 41261
+        },
+        {
+          "month": 8,
+          "label": "Aug 2017",
+          "hours_watched": 9335595,
+          "hours_watched_m": 9.34,
+          "rank": 10,
+          "avg_viewers": 12564,
+          "peak_viewers": 51350,
+          "streamers": 38208
+        },
+        {
+          "month": 9,
+          "label": "Sep 2017",
+          "hours_watched": 11502481,
+          "hours_watched_m": 11.5,
+          "rank": 9,
+          "avg_viewers": 15997,
+          "peak_viewers": 66513,
+          "streamers": 38641
+        },
+        {
+          "month": 10,
+          "label": "Oct 2017",
+          "hours_watched": 9800138,
+          "hours_watched_m": 9.8,
+          "rank": 12,
+          "avg_viewers": 13189,
+          "peak_viewers": 79204,
+          "streamers": 37948
+        },
+        {
+          "month": 11,
+          "label": "Nov 2017",
+          "hours_watched": 17687599,
+          "hours_watched_m": 17.69,
+          "rank": 10,
+          "avg_viewers": 24600,
+          "peak_viewers": 114050,
+          "streamers": 45047
+        },
+        {
+          "month": 12,
+          "label": "Dec 2017",
+          "hours_watched": 14161787,
+          "hours_watched_m": 14.16,
+          "rank": 9,
+          "avg_viewers": 19060,
+          "peak_viewers": 54073,
+          "streamers": 48039
+        }
+      ]
+    },
+    "2018": {
+      "total_hours_watched": 260234955,
+      "best_rank": 4,
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan 2018",
+          "hours_watched": 12127995,
+          "hours_watched_m": 12.13,
+          "rank": 12,
+          "avg_viewers": 16323,
+          "peak_viewers": 111552,
+          "streamers": 49035
+        },
+        {
+          "month": 2,
+          "label": "Feb 2018",
+          "hours_watched": 15185590,
+          "hours_watched_m": 15.19,
+          "rank": 9,
+          "avg_viewers": 22631,
+          "peak_viewers": 85439,
+          "streamers": 49978
+        },
+        {
+          "month": 3,
+          "label": "Mar 2018",
+          "hours_watched": 11303385,
+          "hours_watched_m": 11.3,
+          "rank": 10,
+          "avg_viewers": 15213,
+          "peak_viewers": 56918,
+          "streamers": 48940
+        },
+        {
+          "month": 4,
+          "label": "Apr 2018",
+          "hours_watched": 12359684,
+          "hours_watched_m": 12.36,
+          "rank": 10,
+          "avg_viewers": 17190,
+          "peak_viewers": 93738,
+          "streamers": 47290
+        },
+        {
+          "month": 5,
+          "label": "May 2018",
+          "hours_watched": 13250690,
+          "hours_watched_m": 13.25,
+          "rank": 9,
+          "avg_viewers": 17834,
+          "peak_viewers": 70073,
+          "streamers": 46595
+        },
+        {
+          "month": 6,
+          "label": "Jun 2018",
+          "hours_watched": 12006116,
+          "hours_watched_m": 12.01,
+          "rank": 12,
+          "avg_viewers": 16698,
+          "peak_viewers": 138109,
+          "streamers": 45116
+        },
+        {
+          "month": 7,
+          "label": "Jul 2018",
+          "hours_watched": 22008322,
+          "hours_watched_m": 22.01,
+          "rank": 9,
+          "avg_viewers": 29620,
+          "peak_viewers": 128223,
+          "streamers": 56431
+        },
+        {
+          "month": 8,
+          "label": "Aug 2018",
+          "hours_watched": 56190633,
+          "hours_watched_m": 56.19,
+          "rank": 4,
+          "avg_viewers": 75626,
+          "peak_viewers": 590245,
+          "streamers": 95903
+        },
+        {
+          "month": 9,
+          "label": "Sep 2018",
+          "hours_watched": 47191970,
+          "hours_watched_m": 47.19,
+          "rank": 4,
+          "avg_viewers": 65635,
+          "peak_viewers": 308114,
+          "streamers": 88373
+        },
+        {
+          "month": 10,
+          "label": "Oct 2018",
+          "hours_watched": 25504161,
+          "hours_watched_m": 25.5,
+          "rank": 6,
+          "avg_viewers": 34325,
+          "peak_viewers": 110915,
+          "streamers": 66777
+        },
+        {
+          "month": 11,
+          "label": "Nov 2018",
+          "hours_watched": 19390576,
+          "hours_watched_m": 19.39,
+          "rank": 9,
+          "avg_viewers": 26968,
+          "peak_viewers": 266514,
+          "streamers": 54828
+        },
+        {
+          "month": 12,
+          "label": "Dec 2018",
+          "hours_watched": 13715833,
+          "hours_watched_m": 13.72,
+          "rank": 14,
+          "avg_viewers": 18460,
+          "peak_viewers": 63603,
+          "streamers": 46933
+        }
+      ]
+    },
+    "2019": {
+      "total_hours_watched": 421573659,
+      "best_rank": 1,
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan 2019",
+          "hours_watched": 18179362,
+          "hours_watched_m": 18.18,
+          "rank": 10,
+          "avg_viewers": 24467,
+          "peak_viewers": 156889,
+          "streamers": 49517
+        },
+        {
+          "month": 2,
+          "label": "Feb 2019",
+          "hours_watched": 21710870,
+          "hours_watched_m": 21.71,
+          "rank": 8,
+          "avg_viewers": 32355,
+          "peak_viewers": 211037,
+          "streamers": 46004
+        },
+        {
+          "month": 3,
+          "label": "Mar 2019",
+          "hours_watched": 14566760,
+          "hours_watched_m": 14.57,
+          "rank": 12,
+          "avg_viewers": 19605,
+          "peak_viewers": 83100,
+          "streamers": 47566
+        },
+        {
+          "month": 4,
+          "label": "Apr 2019",
+          "hours_watched": 17304829,
+          "hours_watched_m": 17.3,
+          "rank": 11,
+          "avg_viewers": 24067,
+          "peak_viewers": 99545,
+          "streamers": 44269
+        },
+        {
+          "month": 5,
+          "label": "May 2019",
+          "hours_watched": 40716238,
+          "hours_watched_m": 40.72,
+          "rank": 6,
+          "avg_viewers": 54799,
+          "peak_viewers": 207693,
+          "streamers": 53664
+        },
+        {
+          "month": 6,
+          "label": "Jun 2019",
+          "hours_watched": 31345561,
+          "hours_watched_m": 31.35,
+          "rank": 6,
+          "avg_viewers": 43596,
+          "peak_viewers": 210299,
+          "streamers": 49401
+        },
+        {
+          "month": 7,
+          "label": "Jul 2019",
+          "hours_watched": 36942422,
+          "hours_watched_m": 36.94,
+          "rank": 8,
+          "avg_viewers": 49720,
+          "peak_viewers": 218084,
+          "streamers": 47346
+        },
+        {
+          "month": 8,
+          "label": "Aug 2019",
+          "hours_watched": 67894760,
+          "hours_watched_m": 67.89,
+          "rank": 4,
+          "avg_viewers": 91379,
+          "peak_viewers": 1103295,
+          "streamers": 111263
+        },
+        {
+          "month": 9,
+          "label": "Sep 2019",
+          "hours_watched": 89821179,
+          "hours_watched_m": 89.82,
+          "rank": 1,
+          "avg_viewers": 124925,
+          "peak_viewers": 376038,
+          "streamers": 126563
+        },
+        {
+          "month": 10,
+          "label": "Oct 2019",
+          "hours_watched": 36044063,
+          "hours_watched_m": 36.04,
+          "rank": 6,
+          "avg_viewers": 48511,
+          "peak_viewers": 139148,
+          "streamers": 76104
+        },
+        {
+          "month": 11,
+          "label": "Nov 2019",
+          "hours_watched": 26848994,
+          "hours_watched_m": 26.85,
+          "rank": 9,
+          "avg_viewers": 37342,
+          "peak_viewers": 163200,
+          "streamers": 62881
+        },
+        {
+          "month": 12,
+          "label": "Dec 2019",
+          "hours_watched": 20198621,
+          "hours_watched_m": 20.2,
+          "rank": 9,
+          "avg_viewers": 27185,
+          "peak_viewers": 83895,
+          "streamers": 55256
+        }
+      ]
+    },
+    "2020": {
+      "total_hours_watched": 453886109,
+      "best_rank": 4,
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan 2020",
+          "hours_watched": 27563181,
+          "hours_watched_m": 27.56,
+          "rank": 8,
+          "avg_viewers": 37097,
+          "peak_viewers": 167799,
+          "streamers": 59799
+        },
+        {
+          "month": 2,
+          "label": "Feb 2020",
+          "hours_watched": 31740780,
+          "hours_watched_m": 31.74,
+          "rank": 8,
+          "avg_viewers": 45670,
+          "peak_viewers": 293197,
+          "streamers": 61087
+        },
+        {
+          "month": 3,
+          "label": "Mar 2020",
+          "hours_watched": 20337340,
+          "hours_watched_m": 20.34,
+          "rank": 13,
+          "avg_viewers": 27371,
+          "peak_viewers": 73509,
+          "streamers": 65578
+        },
+        {
+          "month": 4,
+          "label": "Apr 2020",
+          "hours_watched": 33013013,
+          "hours_watched_m": 33.01,
+          "rank": 10,
+          "avg_viewers": 45915,
+          "peak_viewers": 150840,
+          "streamers": 68562
+        },
+        {
+          "month": 5,
+          "label": "May 2020",
+          "hours_watched": 36702327,
+          "hours_watched_m": 36.7,
+          "rank": 11,
+          "avg_viewers": 49397,
+          "peak_viewers": 123076,
+          "streamers": 69030
+        },
+        {
+          "month": 6,
+          "label": "Jun 2020",
+          "hours_watched": 32400568,
+          "hours_watched_m": 32.4,
+          "rank": 11,
+          "avg_viewers": 45063,
+          "peak_viewers": 137907,
+          "streamers": 59924
+        },
+        {
+          "month": 7,
+          "label": "Jul 2020",
+          "hours_watched": 35243547,
+          "hours_watched_m": 35.24,
+          "rank": 10,
+          "avg_viewers": 47434,
+          "peak_viewers": 247146,
+          "streamers": 64159
+        },
+        {
+          "month": 8,
+          "label": "Aug 2020",
+          "hours_watched": 30251347,
+          "hours_watched_m": 30.25,
+          "rank": 12,
+          "avg_viewers": 40715,
+          "peak_viewers": 125034,
+          "streamers": 66062
+        },
+        {
+          "month": 9,
+          "label": "Sep 2020",
+          "hours_watched": 28332755,
+          "hours_watched_m": 28.33,
+          "rank": 12,
+          "avg_viewers": 39405,
+          "peak_viewers": 114189,
+          "streamers": 62389
+        },
+        {
+          "month": 10,
+          "label": "Oct 2020",
+          "hours_watched": 33429794,
+          "hours_watched_m": 33.43,
+          "rank": 13,
+          "avg_viewers": 44992,
+          "peak_viewers": 210166,
+          "streamers": 67486
+        },
+        {
+          "month": 11,
+          "label": "Nov 2020",
+          "hours_watched": 54668977,
+          "hours_watched_m": 54.67,
+          "rank": 7,
+          "avg_viewers": 76034,
+          "peak_viewers": 933430,
+          "streamers": 93850
+        },
+        {
+          "month": 12,
+          "label": "Dec 2020",
+          "hours_watched": 90202480,
+          "hours_watched_m": 90.2,
+          "rank": 4,
+          "avg_viewers": 121403,
+          "peak_viewers": 411898,
+          "streamers": 108723
+        }
+      ]
+    },
+    "2021": {
+      "total_hours_watched": 364258350,
+      "best_rank": 9,
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan 2021",
+          "hours_watched": 44718092,
+          "hours_watched_m": 44.72,
+          "rank": 12,
+          "avg_viewers": 60185,
+          "peak_viewers": 146763,
+          "streamers": 91451
+        },
+        {
+          "month": 2,
+          "label": "Feb 2021",
+          "hours_watched": 29403463,
+          "hours_watched_m": 29.4,
+          "rank": 15,
+          "avg_viewers": 43820,
+          "peak_viewers": 139533,
+          "streamers": 74435
+        },
+        {
+          "month": 3,
+          "label": "Mar 2021",
+          "hours_watched": 34198319,
+          "hours_watched_m": 34.2,
+          "rank": 12,
+          "avg_viewers": 46027,
+          "peak_viewers": 196676,
+          "streamers": 71429
+        },
+        {
+          "month": 4,
+          "label": "Apr 2021",
+          "hours_watched": 28935795,
+          "hours_watched_m": 28.94,
+          "rank": 12,
+          "avg_viewers": 40244,
+          "peak_viewers": 155795,
+          "streamers": 61988
+        },
+        {
+          "month": 5,
+          "label": "May 2021",
+          "hours_watched": 34319608,
+          "hours_watched_m": 34.32,
+          "rank": 14,
+          "avg_viewers": 46190,
+          "peak_viewers": 144825,
+          "streamers": 60848
+        },
+        {
+          "month": 6,
+          "label": "Jun 2021",
+          "hours_watched": 52816476,
+          "hours_watched_m": 52.82,
+          "rank": 10,
+          "avg_viewers": 73458,
+          "peak_viewers": 428127,
+          "streamers": 64312
+        },
+        {
+          "month": 7,
+          "label": "Jul 2021",
+          "hours_watched": 47511323,
+          "hours_watched_m": 47.51,
+          "rank": 9,
+          "avg_viewers": 63945,
+          "peak_viewers": 315079,
+          "streamers": 60203
+        },
+        {
+          "month": 8,
+          "label": "Aug 2021",
+          "hours_watched": 19746958,
+          "hours_watched_m": 19.75,
+          "rank": 16,
+          "avg_viewers": 26577,
+          "peak_viewers": 57948,
+          "streamers": 48563
+        },
+        {
+          "month": 9,
+          "label": "Sep 2021",
+          "hours_watched": 17060029,
+          "hours_watched_m": 17.06,
+          "rank": 19,
+          "avg_viewers": 23727,
+          "peak_viewers": 97202,
+          "streamers": 46353
+        },
+        {
+          "month": 10,
+          "label": "Oct 2021",
+          "hours_watched": 12460845,
+          "hours_watched_m": 12.46,
+          "rank": 25,
+          "avg_viewers": 16770,
+          "peak_viewers": 44862,
+          "streamers": 37297
+        },
+        {
+          "month": 11,
+          "label": "Nov 2021",
+          "hours_watched": 20714195,
+          "hours_watched_m": 20.71,
+          "rank": 16,
+          "avg_viewers": 28809,
+          "peak_viewers": 122036,
+          "streamers": 38257
+        },
+        {
+          "month": 12,
+          "label": "Dec 2021",
+          "hours_watched": 22373247,
+          "hours_watched_m": 22.37,
+          "rank": 15,
+          "avg_viewers": 30112,
+          "peak_viewers": 76285,
+          "streamers": 38289
+        }
+      ]
+    },
+    "2022": {
+      "total_hours_watched": 407571757,
+      "best_rank": 3,
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan 2022",
+          "hours_watched": 22633405,
+          "hours_watched_m": 22.63,
+          "rank": 19,
+          "avg_viewers": 30462,
+          "peak_viewers": 129626,
+          "streamers": 54443
+        },
+        {
+          "month": 2,
+          "label": "Feb 2022",
+          "hours_watched": 16710842,
+          "hours_watched_m": 16.71,
+          "rank": 22,
+          "avg_viewers": 24904,
+          "peak_viewers": 132968,
+          "streamers": 50465
+        },
+        {
+          "month": 3,
+          "label": "Mar 2022",
+          "hours_watched": 55904658,
+          "hours_watched_m": 55.9,
+          "rank": 9,
+          "avg_viewers": 75241,
+          "peak_viewers": 284679,
+          "streamers": 52850
+        },
+        {
+          "month": 4,
+          "label": "Apr 2022",
+          "hours_watched": 25343860,
+          "hours_watched_m": 25.34,
+          "rank": 16,
+          "avg_viewers": 35248,
+          "peak_viewers": 514105,
+          "streamers": 54490
+        },
+        {
+          "month": 5,
+          "label": "May 2022",
+          "hours_watched": 22437537,
+          "hours_watched_m": 22.44,
+          "rank": 13,
+          "avg_viewers": 30198,
+          "peak_viewers": 129241,
+          "streamers": 55681
+        },
+        {
+          "month": 6,
+          "label": "Jun 2022",
+          "hours_watched": 19591211,
+          "hours_watched_m": 19.59,
+          "rank": 18,
+          "avg_viewers": 27247,
+          "peak_viewers": 122452,
+          "streamers": 49719
+        },
+        {
+          "month": 7,
+          "label": "Jul 2022",
+          "hours_watched": 22417006,
+          "hours_watched_m": 22.42,
+          "rank": 16,
+          "avg_viewers": 30170,
+          "peak_viewers": 170747,
+          "streamers": 49156
+        },
+        {
+          "month": 8,
+          "label": "Aug 2022",
+          "hours_watched": 25666800,
+          "hours_watched_m": 25.67,
+          "rank": 13,
+          "avg_viewers": 34544,
+          "peak_viewers": 123167,
+          "streamers": 52733
+        },
+        {
+          "month": 9,
+          "label": "Sep 2022",
+          "hours_watched": 45288384,
+          "hours_watched_m": 45.29,
+          "rank": 9,
+          "avg_viewers": 62988,
+          "peak_viewers": 388768,
+          "streamers": 64551
+        },
+        {
+          "month": 10,
+          "label": "Oct 2022",
+          "hours_watched": 33151997,
+          "hours_watched_m": 33.15,
+          "rank": 10,
+          "avg_viewers": 44619,
+          "peak_viewers": 146514,
+          "streamers": 61314
+        },
+        {
+          "month": 11,
+          "label": "Nov 2022",
+          "hours_watched": 43377335,
+          "hours_watched_m": 43.38,
+          "rank": 9,
+          "avg_viewers": 60330,
+          "peak_viewers": 800359,
+          "streamers": 65545
+        },
+        {
+          "month": 12,
+          "label": "Dec 2022",
+          "hours_watched": 75048722,
+          "hours_watched_m": 75.05,
+          "rank": 3,
+          "avg_viewers": 101007,
+          "peak_viewers": 308544,
+          "streamers": 73006
+        }
+      ]
+    },
+    "2023": {
+      "total_hours_watched": 437092004,
+      "best_rank": 5,
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan 2023",
+          "hours_watched": 34357942,
+          "hours_watched_m": 34.36,
+          "rank": 13,
+          "avg_viewers": 46242,
+          "peak_viewers": 106922,
+          "streamers": 68854
+        },
+        {
+          "month": 2,
+          "label": "Feb 2023",
+          "hours_watched": 25372324,
+          "hours_watched_m": 25.37,
+          "rank": 13,
+          "avg_viewers": 37812,
+          "peak_viewers": 126916,
+          "streamers": 58427
+        },
+        {
+          "month": 3,
+          "label": "Mar 2023",
+          "hours_watched": 22226550,
+          "hours_watched_m": 22.23,
+          "rank": 14,
+          "avg_viewers": 29914,
+          "peak_viewers": 95917,
+          "streamers": 54386
+        },
+        {
+          "month": 4,
+          "label": "Apr 2023",
+          "hours_watched": 23651679,
+          "hours_watched_m": 23.65,
+          "rank": 11,
+          "avg_viewers": 32895,
+          "peak_viewers": 125509,
+          "streamers": 52618
+        },
+        {
+          "month": 5,
+          "label": "May 2023",
+          "hours_watched": 53185999,
+          "hours_watched_m": 53.19,
+          "rank": 7,
+          "avg_viewers": 71582,
+          "peak_viewers": 319816,
+          "streamers": 61778
+        },
+        {
+          "month": 6,
+          "label": "Jun 2023",
+          "hours_watched": 19396410,
+          "hours_watched_m": 19.4,
+          "rank": 18,
+          "avg_viewers": 26976,
+          "peak_viewers": 60750,
+          "streamers": 47973
+        },
+        {
+          "month": 7,
+          "label": "Jul 2023",
+          "hours_watched": 21465454,
+          "hours_watched_m": 21.47,
+          "rank": 16,
+          "avg_viewers": 28890,
+          "peak_viewers": 93232,
+          "streamers": 45018
+        },
+        {
+          "month": 8,
+          "label": "Aug 2023",
+          "hours_watched": 28002057,
+          "hours_watched_m": 28.0,
+          "rank": 12,
+          "avg_viewers": 37687,
+          "peak_viewers": 179973,
+          "streamers": 48226
+        },
+        {
+          "month": 9,
+          "label": "Sep 2023",
+          "hours_watched": 38648599,
+          "hours_watched_m": 38.65,
+          "rank": 8,
+          "avg_viewers": 53753,
+          "peak_viewers": 162785,
+          "streamers": 52721
+        },
+        {
+          "month": 10,
+          "label": "Oct 2023",
+          "hours_watched": 39698964,
+          "hours_watched_m": 39.7,
+          "rank": 9,
+          "avg_viewers": 53430,
+          "peak_viewers": 302578,
+          "streamers": 52207
+        },
+        {
+          "month": 11,
+          "label": "Nov 2023",
+          "hours_watched": 81543837,
+          "hours_watched_m": 81.54,
+          "rank": 5,
+          "avg_viewers": 113412,
+          "peak_viewers": 579740,
+          "streamers": 66416
+        },
+        {
+          "month": 12,
+          "label": "Dec 2023",
+          "hours_watched": 49542189,
+          "hours_watched_m": 49.54,
+          "rank": 5,
+          "avg_viewers": 66678,
+          "peak_viewers": 438880,
+          "streamers": 69012
+        }
+      ]
+    },
+    "2024": {
+      "total_hours_watched": 241639936,
+      "best_rank": 5,
+      "months": [
+        {
+          "month": 1,
+          "label": "Jan 2024",
+          "hours_watched": 23318426,
+          "hours_watched_m": 23.32,
+          "rank": 13,
+          "avg_viewers": 31384,
+          "peak_viewers": 65973,
+          "streamers": 54843
+        },
+        {
+          "month": 2,
+          "label": "Feb 2024",
+          "hours_watched": 22170225,
+          "hours_watched_m": 22.17,
+          "rank": 13,
+          "avg_viewers": 31899,
+          "peak_viewers": 148977,
+          "streamers": 47339
+        },
+        {
+          "month": 3,
+          "label": "Mar 2024",
+          "hours_watched": 22291781,
+          "hours_watched_m": 22.29,
+          "rank": 12,
+          "avg_viewers": 30002,
+          "peak_viewers": 175971,
+          "streamers": 43768
+        },
+        {
+          "month": 4,
+          "label": "Apr 2024",
+          "hours_watched": 20780487,
+          "hours_watched_m": 20.78,
+          "rank": 14,
+          "avg_viewers": 28901,
+          "peak_viewers": 108696,
+          "streamers": 41504
+        },
+        {
+          "month": 5,
+          "label": "May 2024",
+          "hours_watched": 25562048,
+          "hours_watched_m": 25.56,
+          "rank": 12,
+          "avg_viewers": 34403,
+          "peak_viewers": 112934,
+          "streamers": 42794
+        },
+        {
+          "month": 6,
+          "label": "Jun 2024",
+          "hours_watched": 16697382,
+          "hours_watched_m": 16.7,
+          "rank": 18,
+          "avg_viewers": 23223,
+          "peak_viewers": 67124,
+          "streamers": 37562
+        },
+        {
+          "month": 7,
+          "label": "Jul 2024",
+          "hours_watched": 19721270,
+          "hours_watched_m": 19.72,
+          "rank": 14,
+          "avg_viewers": 26542,
+          "peak_viewers": 105398,
+          "streamers": 33543
+        },
+        {
+          "month": 8,
+          "label": "Aug 2024",
+          "hours_watched": 33972493,
+          "hours_watched_m": 33.97,
+          "rank": 9,
+          "avg_viewers": 45723,
+          "peak_viewers": 318524,
+          "streamers": 48330
+        },
+        {
+          "month": 9,
+          "label": "Sep 2024",
+          "hours_watched": 57125824,
+          "hours_watched_m": 57.13,
+          "rank": 5,
+          "avg_viewers": 79451,
+          "peak_viewers": 231770,
+          "streamers": 56870
+        }
+      ]
+    }
+  }
+}
