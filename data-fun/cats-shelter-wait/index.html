@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shelter Cats &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="How long do cats wait in a shelter before being adopted — and does the answer change with the cat's age or the shelter?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/cats-shelter-wait/" />
+  <meta property="og:title" content="Shelter Cats &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="How long do cats wait in a shelter before being adopted — and does the answer change with the cat's age or the shelter?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/cats-shelter-wait/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Shelter Cats</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>How long do cats wait in a shelter before being adopted — and does the answer change with the cat's age or the shelter?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Click an age group to see per-shelter waits and the outcome mix.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/02-cats-shelter-wait.png" alt="Cats &amp; Pets data chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"US Animal Shelter Stays: Intakes and Outcomes" (Kaggle) records 358,869 shelter stays from four US shelters (Austin TX, Long Beach CA, Montgomery County MD, San Jose CA), Oct 2013–Dec 2026. Of those, 167,504 stays are cats.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>The chart uses adopted cats only (outcome = adoption) with a known age and stay length — 72,569 cats — split into the chart's five age groups, taking the median <code>days_in_shelter</code> per group. The drilldown (<code>cats-shelter-wait.json</code>) adds, per age group: the median wait <strong>per shelter</strong>, and the <strong>outcome mix across all cat stays</strong> in that age group (adopted / transferred / everything else), so the adopted-only chart can be read against the full picture.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li>Young adults (1–2 yrs) are adopted fastest, median <strong>16.3 days</strong>; seniors (11+) wait longest at <strong>28.1 days</strong>.</li>
+<li>Kittens are the volume story: 111,014 kitten stays, of which 50.4% ended in adoption and 35.5% in a transfer to another organisation — transfers, not quick adoptions, are a big part of how kittens leave.</li>
+<li>The same age group waits differently by shelter: kittens at Long Beach waited a median of 33.0 days vs 26.1 at Austin.</li>
+<li>Overall, an adopted cat's median stay was 24.0 days.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li>Medians hide long tails: some cats stay far longer than the median, and the mix counts *stays*, so a cat with two stays appears twice.</li>
+<li>"Other" outcomes bundle return-to-owner, euthanasia, death in care, foster, release and missing outcomes — very different endings grouped only to keep the chart honest and readable.</li>
+<li>The four shelters cover different date ranges (San Jose starts 2021, Montgomery County 2017), so shelter comparisons mix era effects with shelter effects.</li>
+<li>Kitten waits are partly structural: very young kittens often can't be adopted until they're old enough, which inflates their median.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "US Animal Shelter Stays: Intakes and Outcomes" by Hailey Cheng — Kaggle: <a href="https://www.kaggle.com/datasets/haileycheng/us-animal-shelter-intakes-and-outcomes">https://www.kaggle.com/datasets/haileycheng/us-animal-shelter-intakes-and-outcomes</a> — License: CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/).">https://creativecommons.org/licenses/by/4.0/).</a> Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/steam-releases/">&larr; Steam Releases</a>
+        <a href="/data-fun/movies-budget-vs-revenue/">Movie Budgets vs Box Office &rarr;</a>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  var GROUPS = ['Kitten (under 1 yr)', 'Young adult (1-2 yrs)', 'Adult (3-6 yrs)', 'Mature (7-10 yrs)', 'Senior (11+ yrs)'];
+  var SHORT = ['Kitten', 'Young adult', 'Adult', 'Mature', 'Senior'];
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    function show(i) {
+      var g = GROUPS[i], d = D.age_groups[g];
+      var rows = [
+        ['Adopted median wait', d.adopted_median_days_overall + ' days (' + DFD.fmt(d.adopted_n) + ' adoptions)'],
+        ['All stays', DFD.fmt(d.all_stays_n)]
+      ];
+      Object.keys(d.per_shelter_adopted).forEach(function (s) {
+        var p = d.per_shelter_adopted[s];
+        rows.push([s, p.median_days + ' days median (' + DFD.fmt(p.n) + ')']);
+      });
+      ['adopted', 'transferred', 'other'].forEach(function (k) {
+        var o = d.outcome_mix_all_stays[k];
+        rows.push(['Outcome: ' + k, DFD.fmt(o.count) + ' stays (' + o.share_pct + '%)']);
+      });
+      DFD.panel(detail, g, rows);
+      draw(i);
+    }
+    function draw(sel) {
+      DFD.barV(main, GROUPS.map(function (g, i) {
+        return { label: SHORT[i], value: D.age_groups[g].adopted_median_days_overall, title: 'median ' + D.age_groups[g].adopted_median_days_overall + ' days' };
+      }), { unit: 'days', selected: sel, onSelect: show });
+    }
+    draw(-1);
+    var sel = DFD.select(controls, 'Age group:', GROUPS.map(function (g) { return { value: g, text: g }; }), function (v) { show(GROUPS.indexOf(v)); }, 'dfd-sel');
+    DFD.reset(controls, 'Show all groups', function () { DFD.clear(detail); draw(-1); });
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>

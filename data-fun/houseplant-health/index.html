@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Houseplant Health &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="For each houseplant species in this disease-spotting dataset, what share of photos are healthy vs diseased — and which disease shows up most?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/houseplant-health/" />
+  <meta property="og:title" content="Houseplant Health &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="For each houseplant species in this disease-spotting dataset, what share of photos are healthy vs diseased — and which disease shows up most?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/houseplant-health/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Houseplant Health</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>For each houseplant species in this disease-spotting dataset, what share of photos are healthy vs diseased — and which disease shows up most?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Click a species to see its disease-class breakdown.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/04-houseplant-health.png" alt="Gardening &amp; Plants data chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"Indoor Plant Disease Detection Dataset" (Kaggle) is an image dataset — 21,097 photos of five houseplants (Aloe Vera, Cactus, Money Plant, Snake Plant, Spider Plant) sorted into class folders like <code>Aloe_Anthracnose</code>, built to train disease-recognition models.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>There is no CSV: the counts come from the downloaded zip's file listing, one count per class folder. Files named <code>Augmented_*</code> are machine-made copies and are <strong>excluded</strong> — the chart and drilldown count original photos only (4,865). The drilldown (<code>houseplant-health.json</code>) gives the full per-species, per-disease-class counts.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li>Healthy share ranges from <strong>Aloe at 30%</strong> to <strong>Cactus at 45%</strong> — most photos in the set are of sick plants, because the set exists to teach disease-spotting.</li>
+<li>Aloe's most common problem class is anthracnose (494 original photos), just ahead of leaf spot (489) and sunburn (493).</li>
+<li>Cactus has only two classes in the set: healthy (285) and the cochineal pest class Dactylopius opuntiae (343) — which is why cactus looks "healthiest": it was given the fewest ways to be sick.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Augmented duplicates excluded:</strong> the published dataset adds 16,232 augmented copies, all in the Aloe classes; counting them would swamp every comparison, so all figures here are originals only.</li>
+<li>Class balance reflects what the dataset's creators collected, not how often these diseases occur in real homes — this is a training set, not a survey of houseplant health.</li>
+<li>A "disease class" is a folder label; no independent verification of each photo's diagnosis was possible.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "Indoor Plant Disease Detection Dataset" by Abdul Ahad0296 — Kaggle: <a href="https://www.kaggle.com/datasets/abdulahad0296/indoor-plant-disease-detection-dataset">https://www.kaggle.com/datasets/abdulahad0296/indoor-plant-disease-detection-dataset</a> — License: CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/).">https://creativecommons.org/licenses/by/4.0/).</a> Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/movies-budget-vs-revenue/">&larr; Movie Budgets vs Box Office</a>
+        <a href="/data-fun/spotify-genre-danceability/">Spotify Genres &rarr;</a>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var species = Object.keys(D.species);
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    function total(s) {
+      return Object.keys(D.species[s]).reduce(function (a, k) { return a + D.species[s][k]; }, 0);
+    }
+    function show(i) {
+      var s = species[i], t = total(s);
+      var rows = Object.keys(D.species[s]).map(function (k) {
+        var n = D.species[s][k];
+        return [k, DFD.fmt(n) + ' photos (' + (100 * n / t).toFixed(1) + '%)'];
+      });
+      rows.unshift(['Original photos', DFD.fmt(t)]);
+      DFD.panel(detail, s, rows);
+      draw(i);
+    }
+    function draw(sel) {
+      DFD.barV(main, species.map(function (s) {
+        return { label: s, value: total(s), title: DFD.fmt(total(s)) + ' original photos' };
+      }), { unit: 'photos', selected: sel, onSelect: show });
+    }
+    draw(-1);
+    var sel = DFD.select(controls, 'Species:', species.map(function (s) { return { value: s, text: s }; }), function (v) { show(species.indexOf(v)); }, 'dfd-sel');
+    DFD.reset(controls, 'Show all species', function () { DFD.clear(detail); draw(-1); });
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>

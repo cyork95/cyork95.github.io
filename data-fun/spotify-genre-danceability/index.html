@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Genres &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Which music genres are the most danceable — and what else do Spotify's audio features say about each genre?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/spotify-genre-danceability/" />
+  <meta property="og:title" content="Spotify Genres &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Which music genres are the most danceable — and what else do Spotify's audio features say about each genre?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/spotify-genre-danceability/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Spotify Genres</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Which music genres are the most danceable — and what else do Spotify's audio features say about each genre?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Pick a genre to see its 7-feature audio profile.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/05-spotify-genre-danceability.png" alt="Music data chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"Spotify Tracks Dataset" (Kaggle) holds 114,000 tracks spread evenly across 114 genres (1,000 tracks each), with Spotify's own audio features per track: danceability, energy, valence, acousticness, instrumentalness, tempo and popularity.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>Tracks were grouped by genre and each audio feature averaged. The chart plots mean danceability against mean energy per genre. The drilldown (<code>spotify-genre-danceability.json</code>) carries all seven feature means plus the track count for every one of the 114 genres.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li>Most danceable: <strong>kids</strong> (0.779), then chicago-house (0.766) and reggaeton (0.759). Least danceable: <strong>sleep</strong> (0.168).</li>
+<li>Danceability and energy barely move together (correlation 0.212): grindcore averages 0.924 energy with just 0.272 danceability.</li>
+<li>Popularity tells a different story from the features: kids' tracks are the most danceable but average only 14.888 popularity, while pop-film and k-pop tracks sit near the top on popularity (see the drilldown).</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li>Features are Spotify's proprietary model outputs, not measurements — "danceability" is Spotify's opinion, computed its way.</li>
+<li>The dataset's even 1,000-tracks-per-genre sampling means genre averages describe this collection, not everything on Spotify; obscure genres are weighted the same as pop.</li>
+<li>Averages hide spread: a genre's mean says nothing about how varied its tracks are.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "Spotify Tracks Dataset" by yashdev01 — Kaggle: <a href="https://www.kaggle.com/datasets/yashdev01/spotify-tracks-dataset">https://www.kaggle.com/datasets/yashdev01/spotify-tracks-dataset</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/).">https://creativecommons.org/publicdomain/zero/1.0/).</a> Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/houseplant-health/">&larr; Houseplant Health</a>
+        <a href="/data-fun/weather-city-warming/">World City Temperatures &rarr;</a>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  var FEATS = [['danceability', 'Danceability'], ['energy', 'Energy'], ['valence', 'Valence'],
+    ['acousticness', 'Acousticness'], ['instrumentalness', 'Instrumentalness'],
+    ['tempo', 'Tempo (BPM)'], ['popularity', 'Popularity (0-100)']];
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var genres = Object.keys(D.genres).sort();
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    DFD.scatter(main, genres.map(function (g) {
+      return { x: D.genres[g].danceability, y: D.genres[g].energy, label: g,
+        sub: 'danceability ' + D.genres[g].danceability.toFixed(3) + ' · energy ' + D.genres[g].energy.toFixed(3) };
+    }), {
+      xLabel: 'Danceability', yLabel: 'Energy',
+      onPick: function (i) { show(genres[i]); }
+    });
+    function show(g) {
+      var G = D.genres[g];
+      var rows = [['Tracks', DFD.fmt(G.track_count)]].concat(FEATS.map(function (f) {
+        var v = G[f[0]];
+        return [f[1], f[0] === 'tempo' ? v.toFixed(1) + ' BPM' : (f[0] === 'popularity' ? v.toFixed(1) : v.toFixed(3))];
+      }));
+      DFD.panel(detail, g, rows);
+      sel.set(g);
+    }
+    var sel = DFD.select(controls, 'Genre:', genres.map(function (g) { return { value: g, text: g }; }), show, 'dfd-sel');
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>

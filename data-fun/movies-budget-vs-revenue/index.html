@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Budgets vs Box Office &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Do bigger production budgets mean bigger box office — and does the answer depend on genre?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/movies-budget-vs-revenue/" />
+  <meta property="og:title" content="Movie Budgets vs Box Office &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Do bigger production budgets mean bigger box office — and does the answer depend on genre?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/movies-budget-vs-revenue/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Movie Budgets vs Box Office</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Do bigger production budgets mean bigger box office — and does the answer depend on genre?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Pick a genre, then hover or tap a dot for the film behind it. Dashed line = break-even.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/03-movies-budget-vs-revenue.png" alt="Movies data chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"The Movies Dataset" (Kaggle) covers 45,466 films released on or before July 2017, with budgets, revenues, genres and TMDB vote averages. Only 5,381 films report *both* a budget and a revenue, and only those can be charted.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>Films were filtered to budget &gt; 0 and revenue &gt; 0 (the chart's rule). Each film's genre is its <strong>primary genre</strong> — the first genre listed. The drilldown (<code>movies-budget-vs-revenue.json</code>) gives per genre: the film count, the median revenue-to-budget ratio, and scatter points [title, budget, revenue, vote_average]. Points are capped at 800 per genre, largest budgets first; the genres hit by the cap are: Action, Comedy, Drama.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li>Budget and revenue move together, loosely: log–log correlation <strong>0.704</strong>, and the median film earned <strong>2.06×</strong> its budget.</li>
+<li>69.8% of films earned more than their budget — which means <strong>30.2% did not</strong>, even before marketing costs.</li>
+<li>Drama is the biggest primary-genre group with 1,316 films (median revenue-to-budget 1.74×); Animation's median is 2.45× and Horror's is 3.03× — the drilldown has all 21 genres.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li>Revenue is worldwide box office as recorded by TMDB; budget figures are self-reported and famously unreliable, and neither is inflation-adjusted — a 1970s dollar and a 2010s dollar are mixed freely.</li>
+<li>Films missing either figure (the large majority of the dataset) are excluded, which biases the sample toward bigger, better-documented productions.</li>
+<li>"Earned back its budget" ignores marketing, distribution and the theatre's cut, so break-even here is optimistic.</li>
+<li>Three genres' scatter points are capped at 800 (largest budgets first), so small-budget films in Action, Comedy, Drama are under-represented in the point cloud — counts and medians still use every film.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "The Movies Dataset" by Rounak Banik — Kaggle: <a href="https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset">https://www.kaggle.com/datasets/rounakbanik/the-movies-dataset</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/).">https://creativecommons.org/publicdomain/zero/1.0/).</a> Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/cats-shelter-wait/">&larr; Shelter Cats</a>
+        <a href="/data-fun/houseplant-health/">Houseplant Health &rarr;</a>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var genres = Object.keys(D.genres).sort();
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var def = genres.indexOf('Drama') >= 0 ? 'Drama' : genres[0];
+    function showGenre(g) {
+      var G = D.genres[g];
+      var pts = G.points.map(function (p) {
+        var ratio = p[2] / p[1];
+        return { x: p[1], y: p[2], label: p[0],
+          sub: 'Budget ' + DFD.money(p[1]) + ' · Revenue ' + DFD.money(p[2]) + ' · ' + ratio.toFixed(2) + '× budget · ★ ' + p[3] };
+      });
+      DFD.scatter(main, pts, {
+        logX: true, logY: true, xLabel: 'Budget (log scale)', yLabel: 'Revenue (log scale)',
+        xFmt: DFD.shortMoney, yFmt: DFD.shortMoney, diag: true,
+        onPick: function (i) {
+          var p = G.points[i];
+          DFD.panel(detail, p[0] + ' (' + g + ')', [
+            ['Budget', DFD.money(p[1])],
+            ['Revenue', DFD.money(p[2])],
+            ['Revenue ÷ budget', (p[2] / p[1]).toFixed(2) + '×'],
+            ['Vote average', String(p[3])]
+          ]);
+        }
+      });
+      var rows = [
+        ['Films', DFD.fmt(G.n)],
+        ['Median revenue ÷ budget', G.median_revenue_to_budget.toFixed(2) + '×'],
+        ['Points plotted', DFD.fmt(G.points.length) + (D.genres_capped_at_800.indexOf(g) >= 0 ? ' (capped at 800, largest budgets first)' : '')]
+      ];
+      DFD.panel(detail, g + ' at a glance', rows);
+    }
+    var sel = DFD.select(controls, 'Genre:', genres.map(function (g) { return { value: g, text: g + ' (' + D.genres[g].n + ')' }; }), showGenre, 'dfd-sel');
+    sel.set(def);
+    showGenre(def);
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>

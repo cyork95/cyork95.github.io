@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food.com Recipe Categories &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="What are Food.com's biggest recipe categories — and how long does a typical recipe in each actually take?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/foodcom-categories/" />
+  <meta property="og:title" content="Food.com Recipe Categories &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="What are Food.com's biggest recipe categories — and how long does a typical recipe in each actually take?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/foodcom-categories/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Food.com Recipe Categories</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>What are Food.com's biggest recipe categories — and how long does a typical recipe in each actually take?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Click a category for prep / cook / total times and mean rating.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/09-foodcom-categories.png" alt="Food &amp; Recipes data chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"Food.com — Recipes and Reviews" (Kaggle) holds 522,517 recipes scraped from Food.com, with categories, ISO-8601 prep/cook/total times, and community ratings. This project uses aggregate statistics only — no recipe text is republished.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>Recipes were counted per category (top 10 charted). Times were parsed from their ISO-8601 durations. Because most listed times are placeholder junk (see caveats), time medians use the <strong>plausible subset</strong> — recipes whose total time parses to 10 minutes–48 hours. The drilldown (<code>foodcom-categories.json</code>) gives per top-10 category: recipe count, how many recipes are in the plausible subset, median prep / cook / total minutes on that subset, and the mean community rating.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Dessert dominates</strong>: 62,072 recipes, nearly double Lunch/Snacks (32,586), with a median total time of 80 minutes on the plausible subset and a mean rating of 4.6.</li>
+<li>Slowest top-10 category: <strong>Pork</strong> at 120 minutes median; fastest is Breakfast at 75.</li>
+<li>Only 23,487 of Dessert's 62,072 recipes even qualify for the time figures — the rest list placeholder times.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Placeholder times:</strong> median times computed over recipes with parsed TotalTime between 10 and 2880 minutes; 67% of all recipes list &lt;10 minutes (mostly 0 or 5), treated as placeholder values All time medians here inherit that filter; without it, the median total time in most categories is a meaningless 5 minutes.</li>
+<li>Prep and cook medians carry the same disease: even inside the plausible-total subset, Dessert's median prep and cook both come out at 5 minutes, because the individual prep/cook fields are also dominated by 0/5-minute placeholders. Treat prep/cook medians as indicative only; the total-time medians are the reliable figures.</li>
+<li>Mean ratings cover only recipes that have a rating (Dessert: 28,869 of 62,072), and Food.com's community skews generous.</li>
+<li>The recipes were scraped from Food.com; the CC0 label is the Kaggle uploader's. Aggregates only are published here — no recipe text, ingredients or instructions.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "Food.com — Recipes and Reviews" by irkaal — Kaggle: <a href="https://www.kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews">https://www.kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/).">https://creativecommons.org/publicdomain/zero/1.0/).</a> Original source: Food.com; this chart uses aggregate statistics only. Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/board-games-top-rated/">&larr; Top-Rated Board Games</a>
+        <a href="/data-fun/books-prolific-authors/">Most-Listed Authors &rarr;</a>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var cats = Object.keys(D.categories);
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    function show(i) {
+      var c = cats[i], d = D.categories[c];
+      DFD.panel(detail, c, [
+        ['Recipes', DFD.fmt(d.n) + ' (' + DFD.fmt(d.n_with_plausible_total_time) + ' with usable times)'],
+        ['Median prep', d.median_prep_min + ' min (indicative only)'],
+        ['Median cook', d.median_cook_min + ' min (indicative only)'],
+        ['Median total', d.median_total_min + ' min'],
+        ['Mean rating', d.mean_rating.toFixed(1) + ' (' + DFD.fmt(d.n_rated) + ' rated)']
+      ]);
+      DFD.note(detail, 'Prep and cook medians are swamped by placeholder times; the total-time median is the reliable figure.');
+      draw(i);
+    }
+    function draw(sel) {
+      DFD.barV(main, cats.map(function (c) {
+        return { label: c.length > 10 ? c.slice(0, 9) + '\u2026' : c, value: D.categories[c].median_total_min, title: 'median total ' + D.categories[c].median_total_min + ' min' };
+      }), { unit: 'min median total', selected: sel, onSelect: show });
+    }
+    draw(-1);
+    var sel = DFD.select(controls, 'Category:', cats.map(function (c) { return { value: c, text: c }; }), function (v) { show(cats.indexOf(v)); }, 'dfd-sel');
+    DFD.reset(controls, 'Show all categories', function () { DFD.clear(detail); draw(-1); });
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>

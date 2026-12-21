@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top-Rated Board Games &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Which board games have the highest average ratings — and what kind of games are they (players, length, style)?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/board-games-top-rated/" />
+  <meta property="og:title" content="Top-Rated Board Games &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Which board games have the highest average ratings — and what kind of games are they (players, length, style)?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/board-games-top-rated/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Top-Rated Board Games</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Which board games have the highest average ratings — and what kind of games are they (players, length, style)?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Click a game for players, time, ratings, categories and mechanics.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/08-board-games-top-rated.png" alt="Board Games data chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"Board Games" (Kaggle) is a February 2021 BoardGameGeek snapshot: 21,831 games with ratings, plus a details file with player counts, playing times, categories and mechanics.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>The chart ranks games with at least 1,000 user ratings (2,881 games qualify) by their average rating. The drilldown (<code>board-games-top-rated.json</code>) joins each top-10 game to the details file for its player range, playing time, categories and mechanics.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li>#1 is <strong>Middara: Unintentional Malum – Act 1</strong> (8.84, 1,581 ratings) — a 1–4 player, 60-minute campaign game.</li>
+<li><strong>Gloomhaven</strong> pairs its 8.74 average with <strong>47,827 ratings</strong> — by far the most-rated game in the top 10, at 120 minutes and 1–4 players.</li>
+<li>The top 10 leans heavy and thematic: cooperative play, campaign/scenario structure and hand management recur across the categories and mechanics in the drilldown.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li>This is a <strong>February 2021 snapshot</strong>: ratings and rankings have moved since, and games released later can't appear.</li>
+<li>The 1,000-ratings floor is a deliberate choice — without it, obscure games with a handful of perfect scores would top the list; with it, newer games are disadvantaged.</li>
+<li>Averages are BoardGameGeek user averages (not the site's weighted "Geek Rating"), and the underlying data is BoardGameGeek's, republished on Kaggle under CC0 — BGG is credited as the original source.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "Board Games" by Joakim Arvidsson — Kaggle: <a href="https://www.kaggle.com/datasets/joebeachcapital/board-games">https://www.kaggle.com/datasets/joebeachcapital/board-games</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/).">https://creativecommons.org/publicdomain/zero/1.0/).</a> Original data source: BoardGameGeek. Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/exoplanet-discoveries/">&larr; Exoplanet Discoveries</a>
+        <a href="/data-fun/foodcom-categories/">Food.com Recipe Categories &rarr;</a>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var games = D.games;
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    function players(g) { return g.min_players === g.max_players ? String(g.min_players) : g.min_players + '\u2013' + g.max_players; }
+    function show(i) {
+      var g = games[i];
+      DFD.panel(detail, g.name + ' (' + g.year + ')', [
+        ['Average rating', g.average + ' from ' + DFD.fmt(g.users_rated) + ' ratings'],
+        ['Players', players(g)],
+        ['Playing time', g.playing_time_min + ' minutes'],
+        ['Categories', g.categories.join(', ')],
+        ['Mechanics', g.mechanics.join(', ')]
+      ]);
+      draw(i);
+    }
+    function draw(sel) {
+      DFD.barH(main, games.map(function (g) {
+        return { label: g.name.length > 26 ? g.name.slice(0, 25) + '\u2026' : g.name, value: g.average, title: g.average + ' average' };
+      }), { selected: sel, onSelect: show });
+    }
+    draw(-1);
+    var sel = DFD.select(controls, 'Game:', games.map(function (g, i) { return { value: String(i), text: g.name }; }), function (v) { show(Number(v)); }, 'dfd-sel');
+    DFD.reset(controls, 'Show all games', function () { DFD.clear(detail); draw(-1); });
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>

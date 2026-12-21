@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Most-Listed Authors &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Which authors have the most books in this 3.2-million-book catalogue — and how is each author's output spread across the decades?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/books-prolific-authors/" />
+  <meta property="og:title" content="Most-Listed Authors &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Which authors have the most books in this 3.2-million-book catalogue — and how is each author's output spread across the decades?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/books-prolific-authors/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Most-Listed Authors</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Which authors have the most books in this 3.2-million-book catalogue — and how is each author's output spread across the decades?</strong></p>
+      <section class="dfd-chart" aria-label="Interactive chart">
+        <h2>Explore the data</h2>
+        <p class="dfd-chart__sub">Click an author for books by decade and top-rated titles.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/10-books-prolific-authors.png" alt="Books data chart" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"1M Users Book Ratings" (Kaggle) contains a Books table of 3,203,411 catalogue rows — title, author, pages, average rating, publication year — plus a separate Ratings table of individual user ratings.</p>
+</section>
+<section aria-label="How it was computed">
+<h2>How it was computed</h2>
+<p>Author names were cleaned exactly as for the chart (extra whitespace collapsed; placeholder entries like "Anonymous" and "unknown author" excluded) and books counted per author. The drilldown (<code>books-prolific-authors.json</code>) gives, per top-10 author: books grouped by publication decade with the mean rating per decade, and their five highest-rated books. Decades use publication years 1000–2026 only; "highest-rated" requires at least 25 ratings, with the rating count taken from the Ratings table (used for counts only).</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Agatha Christie</strong> leads with 7,448 books spread across 11 decades of editions and reprints; Stephen King's output in the catalogue peaks in the 1980s (1,504 listings).</li>
+<li><strong>J.K. Rowling</strong> holds the top 10's highest author average (4.51), and her single highest-rated listing reaches 4.94 — a reminder that per-book "top" lists surface omnibus volumes and translated editions, not just the famous originals.</li>
+<li>Classic authors (Shakespeare, Dostoevsky, Austen, Dickens) rank by accumulation: centuries of reprints and editions each count as catalogue rows.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li>A "book" here is a catalogue listing — every edition, reprint, translation and omnibus counts separately, so totals measure catalogue presence, not distinct works written.</li>
+<li>Junk publication years exist in the raw data (values from −2600 to 32767); 2,305 rows belonging to the top-10 authors fell outside 1000–2026 or had no year and are excluded from the decade breakdowns (they still count in the authors' totals).</li>
+<li>The ≥25-ratings floor for top books is a judgement call: it keeps one-rating wonders off the list, but small-sample editions still appear — each top book shows its rating count so the reader can judge.</li>
+<li>Average ratings are the Books table's stored averages; the Ratings table was used only to count ratings per book.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "1M Users Book Ratings" by Sampath Gudibettumane — Kaggle: <a href="https://www.kaggle.com/datasets/paramamithra/1m-users-book-ratings">https://www.kaggle.com/datasets/paramamithra/1m-users-book-ratings</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/).">https://creativecommons.org/publicdomain/zero/1.0/).</a> Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/foodcom-categories/">&larr; Food.com Recipe Categories</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var authors = Object.keys(D.authors);
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    function show(i) {
+      var a = authors[i], A = D.authors[a];
+      var decades = Object.keys(A.books_by_decade).sort();
+      DFD.barV(detail, decades.map(function (d) {
+        return { label: d.slice(2), value: A.books_by_decade[d].count, title: DFD.fmt(A.books_by_decade[d].count) + ' listings in the ' + d + 's' };
+      }), { unit: 'listings', onSelect: function () {} });
+      var rows = [['Catalogue listings', DFD.fmt(A.books_total)]];
+      A.top_books_by_rating.slice(0, 5).forEach(function (b, n) {
+        rows.push(['Top ' + (n + 1), b.title + ' \u2014 ' + b.average_rating + ' (' + DFD.fmt(b.ratings_count) + ' ratings' + (b.year ? ', ' + b.year : '') + ')']);
+      });
+      DFD.panelAppend(detail, a + ' by decade', rows);
+      draw(i);
+    }
+    function draw(sel) {
+      DFD.barH(main, authors.map(function (a) {
+        return { label: a, value: D.authors[a].books_total, title: DFD.fmt(D.authors[a].books_total) + ' listings' };
+      }), { unit: 'listings', selected: sel, onSelect: show });
+    }
+    draw(-1);
+    var sel = DFD.select(controls, 'Author:', authors.map(function (a) { return { value: a, text: a }; }), function (v) { show(authors.indexOf(v)); }, 'dfd-sel');
+    DFD.reset(controls, 'Show all authors', function () { DFD.clear(detail); draw(-1); });
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the same chart.');
+  });
+})();
+</script>
+</body>
+</html>
