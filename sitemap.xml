@@ -80,6 +80,24 @@
   </url>
 
   <url>
+    <loc>https://yorkdevelops.com/dossier/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://yorkdevelops.com/dossier/use-cases/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://yorkdevelops.com/dossier/whats-coming/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://yorkdevelops.com/butler-routes/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

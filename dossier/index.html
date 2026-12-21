@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossier — Your character, ready for AI — York Develops</title>
+  <meta name="description" content="Dossier reads your WoW character the way the game knows them and turns it into answers. Free on CurseForge.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yorkdevelops.com/dossier/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yorkdevelops.com/dossier/">
+  <meta property="og:title" content="Dossier — Your character, ready for AI">
+  <meta property="og:description" content="Dossier reads your character the way the game knows them and turns it into answers.">
+  <meta property="og:site_name" content="York Develops">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dossier — Your character, ready for AI">
+  <meta name="twitter:description" content="Dossier reads your character the way the game knows them and turns it into answers.">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <style>
+    /* Dossier product identity — page-scoped, YorkDevelops tokens only. */
+    .dos-hero {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .dos-emblem {
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
+      box-shadow: 0 0 28px -8px var(--accent);
+    }
+    .dos-hero__title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+    .dos-hero__promise {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin: 0 0 20px;
+      max-width: 44ch;
+    }
+    .dos-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin: 0 0 12px;
+    }
+    .dos-proof {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .dos-shot {
+      margin: 32px 0 0;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background-color: var(--bg-card);
+    }
+    .dos-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .dos-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .dos-nav a {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .dos-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .dos-nav a[aria-current="page"] {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .dos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .dos-tile {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .dos-tile h3 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+    }
+    .dos-tile p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+    .dos-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .dos-tag--amber {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .dos-tag--muted {
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+    .dos-status {
+      display: block;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .dos-status--live { color: var(--accent); }
+    .dos-status--soon { color: var(--amber); }
+    .dos-example {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+    .dos-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+    .dos-proofnum {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
+    .dos-fineprint {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      max-width: 70ch;
+    }
+    .dos-footer-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .dos-companion {
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    @media (max-width: 560px) {
+      .dos-hero { grid-template-columns: 1fr; }
+      .dos-emblem { width: 96px; height: 96px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// dossier</p>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <section aria-label="Dossier">
+        <div class="dos-hero">
+          <img class="dos-emblem" src="assets/emblem.png" alt="Dossier emblem — book and quill" fetchpriority="high">
+          <div>
+            <h1 class="dos-hero__title">Dossier</h1>
+            <p class="dos-hero__promise">Your character, ready for AI. Dossier reads your character the way the game knows them and turns it into answers.</p>
+            <div class="dos-cta-row">
+              <a class="btn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download on CurseForge</a>
+              <a href="/dossier/use-cases/">See how I use it &rarr;</a>
+            </div>
+            <p class="dos-proof">Current version 4.1.0 &middot; free &middot; works on the Forever client.</p>
+          </div>
+        </div>
+        <figure class="dos-shot">
+          <img src="assets/dossier-export-window.png" alt="Dossier export window screenshot" loading="lazy">
+        </figure>
+        <ul class="dos-nav" aria-label="Dossier pages">
+          <li><a href="/dossier/" aria-current="page">Dossier home</a></li>
+          <li><a href="/dossier/use-cases/">How I use it</a></li>
+          <li><a href="/dossier/whats-coming/">What's coming</a></li>
+          <li><a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download</a></li>
+        </ul>
+      </section>
+
+      <section aria-label="Dossier 5 coming soon">
+        <p class="dos-section-label">Dossier 5 — coming soon · in development</p>
+        <h2>We&rsquo;re working on our latest feature: prompt building</h2>
+        <p class="dos-fineprint">Tell Dossier what you want to know and it builds the prompt from your live character — including exactly the data that question needs and nothing it doesn&rsquo;t. Example prompts under study:</p>
+        <ul class="dos-grid">
+          <li class="dos-tile">
+            <span class="dos-tag">Raider</span>
+            <p class="dos-example">&ldquo;Am I ready for Barrow Deeps?&rdquo;</p>
+          </li>
+          <li class="dos-tile">
+            <span class="dos-tag">Raider</span>
+            <p class="dos-example">&ldquo;What&rsquo;s my BiS gap, and what should I farm next?&rdquo;</p>
+          </li>
+          <li class="dos-tile">
+            <span class="dos-tag">Direction</span>
+            <p class="dos-example">&ldquo;What is my character turning into — where should I take this build?&rdquo;</p>
+          </li>
+          <li class="dos-tile">
+            <span class="dos-tag dos-tag--amber">Hardcore</span>
+            <p class="dos-example">&ldquo;Am I in a good state to keep going with Hardcore, or do I need to fix something?&rdquo;</p>
+          </li>
+          <li class="dos-tile">
+            <span class="dos-tag dos-tag--muted">RP</span>
+            <p class="dos-example">&ldquo;Greetings, traveler. I am Sorinis of the Emerald Dream — healer of my party, keeper of the grove, and, lately, keeper of a staff the numbers told me not to replace.&rdquo;</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-label="What you can do">
+        <p class="dos-section-label">What you can do</p>
+        <h2>One outcome per player type</h2>
+        <ul class="dos-grid">
+          <li class="dos-tile">
+            <h3>Raid-ready checks</h3>
+            <p>Gear and readiness audits that answer the raid question directly.</p>
+            <span class="dos-status dos-status--soon">Dossier 5 prompt builder — coming soon</span>
+          </li>
+          <li class="dos-tile">
+            <h3>Hardcore survival checks</h3>
+            <p>State-of-character checks before you risk it all.</p>
+            <span class="dos-status">Dossier Hardcore — Feb 4, 2027</span>
+          </li>
+          <li class="dos-tile">
+            <h3>PvP tracking</h3>
+            <p>Your PvP character, read back to you.</p>
+            <span class="dos-status">Dossier PvP — planned</span>
+          </li>
+          <li class="dos-tile">
+            <h3>RP voice</h3>
+            <p>Introductions and voice, in character.</p>
+            <span class="dos-status">Dossier RP — planned</span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-label="Family roadmap">
+        <p class="dos-section-label">Family roadmap</p>
+        <h2>Dossier is becoming a family</h2>
+        <ul class="dos-grid">
+          <li class="dos-tile">
+            <span class="dos-tag">v4.1.0 · Live</span>
+            <h3>Dossier</h3>
+            <p>The exporter everything else builds on. <a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download on CurseForge</a>.</p>
+          </li>
+          <li class="dos-tile">
+            <span class="dos-tag dos-tag--muted">In development</span>
+            <h3>Dossier 5</h3>
+            <p>The home every Dossier addon lives in — one window, tabs, prompt builder, dashboard.</p>
+          </li>
+          <li class="dos-tile">
+            <span class="dos-tag">Feb 4, 2027</span>
+            <h3>Dossier Hardcore</h3>
+            <p>Arriving with the Hardcore launch.</p>
+          </li>
+          <li class="dos-tile">
+            <span class="dos-tag dos-tag--muted">Planned</span>
+            <h3>Dossier PvP</h3>
+            <p>No date yet.</p>
+          </li>
+          <li class="dos-tile">
+            <span class="dos-tag dos-tag--muted">Planned</span>
+            <h3>Dossier RP</h3>
+            <p>No date yet.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-label="Proof">
+        <p class="dos-section-label">Proof, real numbers only</p>
+        <h2>Shipping, not promising</h2>
+        <p><span class="dos-proofnum">Version 4.1.0 &ldquo;The Beautify Update&rdquo;</span> is live on <a href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">CurseForge</a> now.</p>
+        <p class="dos-fineprint">Total download counts live behind CurseForge&rsquo;s bot protection and can&rsquo;t be recounted from a static check, so no download figure is claimed here — the files page itself is the source of truth.</p>
+        <p class="dos-fineprint">Market side: <a href="https://yorkdevelops.com/wow-forever-command-center/ah-insights/">live Auction House price charts</a>, charted from wowfah&rsquo;s published daily reports.</p>
+        <p class="dos-fineprint">Built with the community: Kincayd&rsquo;s integration work shaped 4.0; user_uiufuh50g5zpv9a6&rsquo;s reports and presets shaped 4.1.</p>
+        <div class="dos-footer-cta">
+          <a class="btn" href="https://www.curseforge.com/wow/addons/dossier-your-character-ready-for-ai">Download Dossier 4.1.0</a>
+        </div>
+        <p class="dos-companion">Companion showcase: <a href="https://yorkdevelops.com/wow-forever-command-center/">The Command Center — the developer&rsquo;s full character showcase</a>.</p>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
