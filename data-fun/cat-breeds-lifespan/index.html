@@ -142,7 +142,7 @@
       var rowsOut = [
         ['Origin', b.origin],
         ['Length', b.length],
-        ['Life expectancy', DFD.fmt(le.min) + '–' + DFD.fmt(le.max) + ' years (midpoint ' + DFD.fmt(le.midpoint) + ')'],
+        ['Life expectancy', DFD.fmt(le.min) + '–' + DFD.fmt(le.max) + ' years (midpoint ' + le.midpoint.toFixed(1) + ')'],
         ['Weight', DFD.fmt(w.min) + '–' + DFD.fmt(w.max) + ' lb']
       ];
       TRAITS.forEach(function (t) {
