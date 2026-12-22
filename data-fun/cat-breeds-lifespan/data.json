@@ -1,0 +1,1425 @@
+{
+  "chart": "13-cat-breeds-lifespan",
+  "slug": "cat-breeds-lifespan",
+  "basis": "cat_breeds.csv: 62 rows; American Shorthair duplicated identically, counted once, leaving 61 unique breeds. Chart shows all 13 breeds with a life-expectancy midpoint ((min+max)/2) of 15 years or more \u2014 no tie is cut off at the boundary. Trait scores are the dataset's own 1-5 ratings with no stated source \u2014 ratings, not measurements. Lifespan/weight are breed-typical ranges, not veterinary records.",
+  "breeds_midpoint_15_plus": [
+    "Savannah",
+    "American Shorthair",
+    "European Shorthair",
+    "Kurilian Bobtail",
+    "Brazilian Shorthair",
+    "Snowshoe",
+    "Australian Mist",
+    "Mekong Bobtail",
+    "Bombay",
+    "American Wirehair",
+    "British Longhair",
+    "Turkish Angora",
+    "Asian"
+  ],
+  "breeds": {
+    "Savannah": {
+      "origin": "USA",
+      "length": "13 to 20 inches, not including tail",
+      "life_expectancy_years": {
+        "min": 17.0,
+        "max": 20.0,
+        "midpoint": 18.5
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 20.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 3,
+        "general_health": 5,
+        "playfulness": 5,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 5,
+        "other_pets_friendly": 5
+      }
+    },
+    "American Shorthair": {
+      "origin": "United States",
+      "length": "12 to 15 inches",
+      "life_expectancy_years": {
+        "min": 15.0,
+        "max": 20.0,
+        "midpoint": 17.5
+      },
+      "weight_lb": {
+        "min": 7.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 3,
+        "shedding": 3,
+        "general_health": 4,
+        "playfulness": 2,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "European Shorthair": {
+      "origin": "Italy",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 15.0,
+        "max": 20.0,
+        "midpoint": 17.5
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 2,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 5,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Kurilian Bobtail": {
+      "origin": "Kuril Islands",
+      "length": "Medium to large",
+      "life_expectancy_years": {
+        "min": 15.0,
+        "max": 20.0,
+        "midpoint": 17.5
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 2,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 5,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Brazilian Shorthair": {
+      "origin": "Brazil",
+      "length": "Medium to large",
+      "life_expectancy_years": {
+        "min": 14.0,
+        "max": 20.0,
+        "midpoint": 17.0
+      },
+      "weight_lb": {
+        "min": 10.0,
+        "max": 22.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 1,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Snowshoe": {
+      "origin": "Philadelphia, USA",
+      "length": "Medium to long",
+      "life_expectancy_years": {
+        "min": 14.0,
+        "max": 19.0,
+        "midpoint": 16.5
+      },
+      "weight_lb": {
+        "min": 7.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 3,
+        "general_health": 5,
+        "playfulness": 5,
+        "children_friendly": 5,
+        "grooming": 5,
+        "intelligence": 5,
+        "other_pets_friendly": 4
+      }
+    },
+    "Australian Mist": {
+      "origin": "Australia",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 15.0,
+        "max": 18.0,
+        "midpoint": 16.5
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 2,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "Mekong Bobtail": {
+      "origin": "Southeast Asia",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 15.0,
+        "max": 18.0,
+        "midpoint": 16.5
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 2,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 5,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Bombay": {
+      "origin": "Kentucky, USA",
+      "length": "13 to 20 inches",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 20.0,
+        "midpoint": 16.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 2,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "American Wirehair": {
+      "origin": "United States",
+      "length": "Medium to large",
+      "life_expectancy_years": {
+        "min": 14.0,
+        "max": 18.0,
+        "midpoint": 16.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 3,
+        "general_health": 5,
+        "playfulness": 3,
+        "children_friendly": 4,
+        "grooming": 5,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "British Longhair": {
+      "origin": "Great Britain",
+      "length": "Medium to Large",
+      "life_expectancy_years": {
+        "min": 15.0,
+        "max": 17.0,
+        "midpoint": 16.0
+      },
+      "weight_lb": {
+        "min": 9.0,
+        "max": 18.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 4,
+        "general_health": 3,
+        "playfulness": 3,
+        "children_friendly": 4,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "Turkish Angora": {
+      "origin": "Ankara, Turkey",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 18.0,
+        "midpoint": 15.0
+      },
+      "weight_lb": {
+        "min": 5.0,
+        "max": 9.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 2,
+        "general_health": 3,
+        "playfulness": 5,
+        "children_friendly": 3,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "Asian": {
+      "origin": "Great Britain",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 15.0,
+        "max": 15.0,
+        "midpoint": 15.0
+      },
+      "weight_lb": {
+        "min": 10.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 1,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 3,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Nebelung": {
+      "origin": "United States",
+      "length": "Medium to long",
+      "life_expectancy_years": {
+        "min": 11.0,
+        "max": 18.0,
+        "midpoint": 14.5
+      },
+      "weight_lb": {
+        "min": 7.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 4,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 2,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "Siberian": {
+      "origin": "Russia",
+      "length": "17 to 25 inches",
+      "life_expectancy_years": {
+        "min": 11.0,
+        "max": 18.0,
+        "midpoint": 14.5
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 17.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 4,
+        "general_health": 4,
+        "playfulness": 5,
+        "children_friendly": 5,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "British Shorthair": {
+      "origin": "Great Britain",
+      "length": "22 to 25 inches, not including tail",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 17.0,
+        "midpoint": 14.5
+      },
+      "weight_lb": {
+        "min": 7.0,
+        "max": 17.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 3,
+        "shedding": 3,
+        "general_health": 4,
+        "playfulness": 2,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 3,
+        "other_pets_friendly": 5
+      }
+    },
+    "Colorpoint Shorthair": {
+      "origin": "England",
+      "length": "Small to medium",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 17.0,
+        "midpoint": 14.5
+      },
+      "weight_lb": {
+        "min": 5.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 2,
+        "general_health": 2,
+        "playfulness": 5,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Ragdoll Cats": {
+      "origin": "Riverside, California, USA",
+      "length": "17 to 21 inches, not including tail",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 17.0,
+        "midpoint": 14.5
+      },
+      "weight_lb": {
+        "min": 10.0,
+        "max": 20.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 4,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 1,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Turkish Van": {
+      "origin": "Lake Van, Turkey",
+      "length": "14 to 17 inches",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 17.0,
+        "midpoint": 14.5
+      },
+      "weight_lb": {
+        "min": 10.0,
+        "max": 18.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 3,
+        "shedding": 2,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 3,
+        "grooming": 4,
+        "intelligence": 5,
+        "other_pets_friendly": 3
+      }
+    },
+    "Birman": {
+      "origin": "Unknown",
+      "length": "15 to 18 inches",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 16.0,
+        "midpoint": 14.0
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 3,
+        "general_health": 2,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 5
+      }
+    },
+    "Pixie-Bob": {
+      "origin": "Washington, USA",
+      "length": "20 to 24 inches",
+      "life_expectancy_years": {
+        "min": 13.0,
+        "max": 15.0,
+        "midpoint": 14.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 17.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 4,
+        "general_health": 5,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "York Chocolate": {
+      "origin": "United States",
+      "length": "Large",
+      "life_expectancy_years": {
+        "min": 13.0,
+        "max": 15.0,
+        "midpoint": 14.0
+      },
+      "weight_lb": {
+        "min": 10.0,
+        "max": 18.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 4,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "Somali": {
+      "origin": "United States",
+      "length": "11 to 14 inches",
+      "life_expectancy_years": {
+        "min": 11.0,
+        "max": 16.0,
+        "midpoint": 13.5
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 4,
+        "general_health": 2,
+        "playfulness": 5,
+        "children_friendly": 5,
+        "grooming": 3,
+        "intelligence": 5,
+        "other_pets_friendly": 5
+      }
+    },
+    "Aphrodite Giant": {
+      "origin": "Cyprus",
+      "length": "Large",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 15.0,
+        "midpoint": 13.5
+      },
+      "weight_lb": {
+        "min": 11.0,
+        "max": 24.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 4,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Cyprus": {
+      "origin": "Cyprus",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 15.0,
+        "midpoint": 13.5
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 16.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 2,
+        "general_health": 4,
+        "playfulness": 5,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Donskoy": {
+      "origin": "Russia",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 15.0,
+        "midpoint": 13.5
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 1,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Foldex": {
+      "origin": "Quebec, Canada",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 15.0,
+        "midpoint": 13.5
+      },
+      "weight_lb": {
+        "min": 5.0,
+        "max": 14.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 3,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 3,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Lykoi": {
+      "origin": "United States",
+      "length": "Short to Medium",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 15.0,
+        "midpoint": 13.5
+      },
+      "weight_lb": {
+        "min": 4.0,
+        "max": 7.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 4,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 2,
+        "intelligence": 5,
+        "other_pets_friendly": 3
+      }
+    },
+    "Peterbald": {
+      "origin": "Russia",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 15.0,
+        "midpoint": 13.5
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 1,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 2,
+        "intelligence": 3,
+        "other_pets_friendly": 4
+      }
+    },
+    "Bengal Cats": {
+      "origin": "USA",
+      "length": "17 to 22 inches, not including tail",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 16.0,
+        "midpoint": 13.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 17.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 2,
+        "general_health": 3,
+        "playfulness": 5,
+        "children_friendly": 5,
+        "grooming": 4,
+        "intelligence": 5,
+        "other_pets_friendly": 5
+      }
+    },
+    "Burmese": {
+      "origin": "Burma and Thailand",
+      "length": "15 to 18 inches",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 16.0,
+        "midpoint": 13.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 2,
+        "general_health": 2,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 5,
+        "intelligence": 5,
+        "other_pets_friendly": 4
+      }
+    },
+    "Tonkinese": {
+      "origin": "United States and Thailand",
+      "length": "12 to 15 inches",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 16.0,
+        "midpoint": 13.0
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 2,
+        "general_health": 2,
+        "playfulness": 5,
+        "children_friendly": 5,
+        "grooming": 4,
+        "intelligence": 5,
+        "other_pets_friendly": 4
+      }
+    },
+    "American Bobtail": {
+      "origin": "United States and Canada",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 11.0,
+        "max": 15.0,
+        "midpoint": 13.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 13.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 4,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 3,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Cornish Rex": {
+      "origin": "United Kingdom",
+      "length": "Small",
+      "life_expectancy_years": {
+        "min": 11.0,
+        "max": 15.0,
+        "midpoint": 13.0
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 2,
+        "general_health": 3,
+        "playfulness": 5,
+        "children_friendly": 5,
+        "grooming": 5,
+        "intelligence": 4,
+        "other_pets_friendly": 5
+      }
+    },
+    "Singapura": {
+      "origin": "Singapore",
+      "length": "Small",
+      "life_expectancy_years": {
+        "min": 11.0,
+        "max": 15.0,
+        "midpoint": 13.0
+      },
+      "weight_lb": {
+        "min": 4.0,
+        "max": 7.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 2,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 5,
+        "other_pets_friendly": 4
+      }
+    },
+    "Arabian Mau": {
+      "origin": "Saudi Arabia",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 14.0,
+        "midpoint": 13.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 16.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 2,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 5,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "Chausie": {
+      "origin": "Egypt",
+      "length": "Large",
+      "life_expectancy_years": {
+        "min": 12.0,
+        "max": 14.0,
+        "midpoint": 13.0
+      },
+      "weight_lb": {
+        "min": 15.0,
+        "max": 30.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 1,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 1,
+        "grooming": 5,
+        "intelligence": 5,
+        "other_pets_friendly": 4
+      }
+    },
+    "California Spangled": {
+      "origin": "USA",
+      "length": "Medium to Large",
+      "life_expectancy_years": {
+        "min": 9.0,
+        "max": 16.0,
+        "midpoint": 12.5
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 2,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 5,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "Burmilla": {
+      "origin": "England",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 15.0,
+        "midpoint": 12.5
+      },
+      "weight_lb": {
+        "min": 6.5,
+        "max": 13.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 3,
+        "general_health": 3,
+        "playfulness": 5,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 3,
+        "other_pets_friendly": 4
+      }
+    },
+    "Highlander": {
+      "origin": "United States",
+      "length": "Medium to large",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 15.0,
+        "midpoint": 12.5
+      },
+      "weight_lb": {
+        "min": 10.0,
+        "max": 20.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 2,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 3,
+        "intelligence": 4,
+        "other_pets_friendly": 5
+      }
+    },
+    "Javanese": {
+      "origin": "United States and Canada",
+      "length": "Small to medium",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 15.0,
+        "midpoint": 12.5
+      },
+      "weight_lb": {
+        "min": 5.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 3,
+        "general_health": 2,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Persian": {
+      "origin": "Persia (known as Iran today)",
+      "length": "14 to 18 inches, not including tail",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 15.0,
+        "midpoint": 12.5
+      },
+      "weight_lb": {
+        "min": 7.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 3,
+        "shedding": 5,
+        "general_health": 2,
+        "playfulness": 2,
+        "children_friendly": 2,
+        "grooming": 2,
+        "intelligence": 3,
+        "other_pets_friendly": 2
+      }
+    },
+    "Russian Blue": {
+      "origin": "Archangel Isles, Russia",
+      "length": "15 to 18 inches, not including tail",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 15.0,
+        "midpoint": 12.5
+      },
+      "weight_lb": {
+        "min": 7.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 4,
+        "general_health": 4,
+        "playfulness": 2,
+        "children_friendly": 3,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Serengeti": {
+      "origin": "United States",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 15.0,
+        "midpoint": 12.5
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 1,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Toyger": {
+      "origin": "United States",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 15.0,
+        "midpoint": 12.5
+      },
+      "weight_lb": {
+        "min": 7.0,
+        "max": 15.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 1,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Scottish Fold": {
+      "origin": "Tayside, Scotland",
+      "length": "10 to 12 inches",
+      "life_expectancy_years": {
+        "min": 11.0,
+        "max": 14.0,
+        "midpoint": 12.5
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 13.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 3,
+        "general_health": 3,
+        "playfulness": 3,
+        "children_friendly": 5,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Abyssinian": {
+      "origin": "Southeast Asia",
+      "length": "12 to 16 inches",
+      "life_expectancy_years": {
+        "min": 9.0,
+        "max": 15.0,
+        "midpoint": 12.0
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 3,
+        "shedding": 3,
+        "general_health": 2,
+        "playfulness": 5,
+        "children_friendly": 5,
+        "grooming": 3,
+        "intelligence": 5,
+        "other_pets_friendly": 5
+      }
+    },
+    "Bambino": {
+      "origin": "United States",
+      "length": "Short",
+      "life_expectancy_years": {
+        "min": 9.0,
+        "max": 15.0,
+        "midpoint": 12.0
+      },
+      "weight_lb": {
+        "min": 4.0,
+        "max": 9.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 1,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 2,
+        "intelligence": 3,
+        "other_pets_friendly": 3
+      }
+    },
+    "Devon Rex": {
+      "origin": "Devon, England",
+      "length": "15 to 18 inches",
+      "life_expectancy_years": {
+        "min": 9.0,
+        "max": 15.0,
+        "midpoint": 12.0
+      },
+      "weight_lb": {
+        "min": 5.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 1,
+        "general_health": 1,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 5,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Japanese Bobtail": {
+      "origin": "China and Japan",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 9.0,
+        "max": 15.0,
+        "midpoint": 12.0
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 3,
+        "general_health": 4,
+        "playfulness": 5,
+        "children_friendly": 5,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 5
+      }
+    },
+    "Maine Coon": {
+      "origin": "Maine, USA",
+      "length": "30 to 40 inches",
+      "life_expectancy_years": {
+        "min": 9.0,
+        "max": 15.0,
+        "midpoint": 12.0
+      },
+      "weight_lb": {
+        "min": 9.0,
+        "max": 18.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 3,
+        "shedding": 4,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 5
+      }
+    },
+    "Sokoke": {
+      "origin": "Kenya",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 9.0,
+        "max": 15.0,
+        "midpoint": 12.0
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 1,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Ukrainian Levkoy": {
+      "origin": "Russia",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 9.0,
+        "max": 15.0,
+        "midpoint": 12.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 1,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 2,
+        "intelligence": 5,
+        "other_pets_friendly": 4
+      }
+    },
+    "Chantilly-Tiffany": {
+      "origin": "United States",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 7.0,
+        "max": 16.0,
+        "midpoint": 11.5
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 3,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "Siamese Cat": {
+      "origin": "Thailand",
+      "length": "15 to 20 inches, not including tail",
+      "life_expectancy_years": {
+        "min": 8.0,
+        "max": 15.0,
+        "midpoint": 11.5
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 14.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 2,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 4,
+        "intelligence": 5,
+        "other_pets_friendly": 4
+      }
+    },
+    "German Rex": {
+      "origin": "Germany",
+      "length": "Small to medium",
+      "life_expectancy_years": {
+        "min": 9.0,
+        "max": 14.0,
+        "midpoint": 11.5
+      },
+      "weight_lb": {
+        "min": 5.0,
+        "max": 8.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 2,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 4,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Manx": {
+      "origin": "Isle of Man, UK",
+      "length": "14 to 16 inches",
+      "life_expectancy_years": {
+        "min": 8.0,
+        "max": 14.0,
+        "midpoint": 11.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 3,
+        "general_health": 3,
+        "playfulness": 3,
+        "children_friendly": 2,
+        "grooming": 3,
+        "intelligence": 4,
+        "other_pets_friendly": 2
+      }
+    },
+    "Sphynx": {
+      "origin": "Canada",
+      "length": "13 to 15 inches",
+      "life_expectancy_years": {
+        "min": 8.0,
+        "max": 14.0,
+        "midpoint": 11.0
+      },
+      "weight_lb": {
+        "min": 6.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 1,
+        "general_health": 2,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 2,
+        "intelligence": 4,
+        "other_pets_friendly": 5
+      }
+    },
+    "Khao Manee": {
+      "origin": "Thailand",
+      "length": "10 to 12 inches",
+      "life_expectancy_years": {
+        "min": 10.0,
+        "max": 12.0,
+        "midpoint": 11.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 1,
+        "general_health": 3,
+        "playfulness": 5,
+        "children_friendly": 5,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 4
+      }
+    },
+    "Oriental Bicolor": {
+      "origin": "United States",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 8.0,
+        "max": 12.0,
+        "midpoint": 10.0
+      },
+      "weight_lb": {
+        "min": 8.0,
+        "max": 12.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 4,
+        "shedding": 1,
+        "general_health": 3,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    },
+    "Aegean": {
+      "origin": "Greece",
+      "length": "Medium",
+      "life_expectancy_years": {
+        "min": 9.0,
+        "max": 10.0,
+        "midpoint": 9.5
+      },
+      "weight_lb": {
+        "min": 7.0,
+        "max": 10.0
+      },
+      "traits_1_to_5": {
+        "family_friendly": 5,
+        "shedding": 3,
+        "general_health": 4,
+        "playfulness": 4,
+        "children_friendly": 5,
+        "grooming": 4,
+        "intelligence": 4,
+        "other_pets_friendly": 3
+      }
+    }
+  }
+}
