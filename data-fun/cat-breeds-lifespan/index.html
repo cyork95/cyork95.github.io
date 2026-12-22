@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Breeds: Lifespan &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Which cat breeds live longest? Thirteen breeds with a life-expectancy midpoint of 15+ years, American Shorthair highlighted — plus a drilldown into all 61 breeds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/cat-breeds-lifespan/" />
+  <meta property="og:title" content="Cat Breeds: Lifespan &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Thirteen longest-lived cat breeds by life-expectancy midpoint, with a full profile drilldown for all 61 breeds." />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/cat-breeds-lifespan/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Cat Breeds: Lifespan</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> Which cat breeds live longest, and does the American Shorthair (Cody's cats' breed) beat the pack?</p>
+      <section class="dfd-chart" aria-label="Life expectancy by breed">
+        <h2>Life expectancy by breed</h2>
+        <p class="dfd-chart__sub">Life-expectancy range (min to max) for the 13 breeds with a midpoint of 15 years or more. American Shorthair highlighted in amber; the dot marks Asian's single-point range. Click a bar or select a breed for its full profile.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/13-cat-breeds-lifespan.png" alt="Life-expectancy range chart for the 13 longest-lived cat breeds" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>"Cat breeds details" (Kaggle) by Chirag Chauhan lists cat breeds with their origin, length, breed-typical weight and life-expectancy ranges, and eight 1–5 trait ratings (family friendly, shedding, general health, playfulness, children friendly, grooming, intelligence, other-pets friendly). The file <code>cat_breeds.csv</code> has 62 rows — but American Shorthair appears twice with identical values, so this page counts 61 unique breeds.</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>Each breed's life-expectancy midpoint is (min + max) / 2. The chart shows every breed with a midpoint of 15 years or more — 13 breeds, so no tie is cut off at the boundary — as a horizontal bar spanning its min to max, with American Shorthair highlighted in amber. The drilldown (<code>cat-breeds-lifespan.json</code>) gives, for every one of the 61 unique breeds: origin, length, life-expectancy min/max/midpoint, weight range, and all eight trait ratings, so clicking or selecting any breed shows its full profile.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Savannah has the highest midpoint: 17–20 years (midpoint 18.5).</strong> American Shorthair is next, tied with European Shorthair and Kurilian Bobtail at 15–20 years (midpoint 17.5).</li>
+<li><strong>Only 6 of 61 breeds reach a max of 20 years</strong> in this dataset: Savannah, American Shorthair, European Shorthair, Kurilian Bobtail, Brazilian Shorthair, and Bombay.</li>
+<li>The typical breed in the dataset is much shorter-lived than the leaders: the median midpoint across all 61 breeds is 13.0 years, and the median max is 15 years.</li>
+<li><strong>Long life and playfulness don't move together here:</strong> the correlation between life-expectancy midpoint and the dataset's playfulness rating is −0.05 — essentially none. American Shorthair itself rates only 2 of 5 for playfulness despite its long lifespan.</li>
+<li>One breed, Asian, is listed with a single-point range (15–15 years); it is shown as a dot on the chart rather than a bar.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Breed-typical ranges, not veterinary data:</strong> these are the dataset's stated typical lifespans for a breed, not measured lifespans of individual cats. An individual cat can live well outside its breed's range.</li>
+<li><strong>Trait ratings are subjective:</strong> the 1–5 scores (playfulness, intelligence, shedding, and the rest) have no stated source or method on the dataset page — treat them as the dataset's ratings, not measurements.</li>
+<li><strong>One duplicate removed:</strong> American Shorthair appears twice in the raw file with identical values; it is counted once (61 unique breeds from 62 rows).</li>
+<li>Small dataset by design: 61 breeds is a curated list, not every recognised breed, and breed definitions vary between registries.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: "Cat breeds details" by Chirag Chauhan — Kaggle: <a href="https://www.kaggle.com/datasets/warcoder/cat-breeds-details">https://www.kaggle.com/datasets/warcoder/cat-breeds-details</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/slop-blindness/">&larr; Is It Slop If Nobody Can Tell?</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var TRAITS = [
+    ['family_friendly', 'Family friendly'],
+    ['shedding', 'Shedding'],
+    ['general_health', 'General health'],
+    ['playfulness', 'Playfulness'],
+    ['children_friendly', 'Children friendly'],
+    ['grooming', 'Grooming'],
+    ['intelligence', 'Intelligence'],
+    ['other_pets_friendly', 'Other-pets friendly']
+  ];
+  function el(name, attrs, text) {
+    var n = document.createElementNS(NS, name);
+    if (attrs) {
+      for (var k in attrs) {
+        if (k === 'class') n.setAttribute('class', attrs[k]);
+        else n.setAttribute(k, attrs[k]);
+      }
+    }
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function pick(mount, g, label, fn) {
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', label);
+    g.addEventListener('click', fn);
+    g.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        fn();
+      }
+    });
+  }
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var chartNames = D.breeds_midpoint_15_plus;
+    var breeds = D.breeds;
+    var rows = chartNames.map(function (name) {
+      var le = breeds[name].life_expectancy_years;
+      return { name: name, min: le.min, max: le.max, mid: le.midpoint };
+    });
+    var mins = rows.map(function (d) { return d.min; });
+    var maxs = rows.map(function (d) { return d.max; });
+    var lo = Math.floor(Math.min.apply(null, mins)) - 1;
+    var hi = Math.ceil(Math.max.apply(null, maxs)) + 1;
+    var W = 640, rowH = 30, pad = { l: 150, r: 16, t: 10, b: 34 };
+    var H = rows.length * rowH + 70;
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var xOf = function (v) { return pad.l + (W - pad.l - pad.r) * ((v - lo) / (hi - lo)); };
+    function showBreed(name) {
+      var b = breeds[name];
+      var le = b.life_expectancy_years;
+      var w = b.weight_lb;
+      var rowsOut = [
+        ['Origin', b.origin],
+        ['Length', b.length],
+        ['Life expectancy', DFD.fmt(le.min) + '–' + DFD.fmt(le.max) + ' years (midpoint ' + DFD.fmt(le.midpoint) + ')'],
+        ['Weight', DFD.fmt(w.min) + '–' + DFD.fmt(w.max) + ' lb']
+      ];
+      TRAITS.forEach(function (t) {
+        rowsOut.push([t[1], breeds[name].traits_1_to_5[t[0]] + ' / 5']);
+      });
+      DFD.panel(detail, name, rowsOut);
+    }
+    function draw(selected) {
+      while (main.firstChild) main.removeChild(main.firstChild);
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'dfd-svg', role: 'img' });
+      main.appendChild(svg);
+      var yBase = pad.t + rows.length * rowH;
+      for (var t = Math.ceil(lo); t <= hi; t++) {
+        svg.appendChild(el('line', { x1: xOf(t), x2: xOf(t), y1: pad.t - 4, y2: yBase, class: 'dfd-grid' }));
+        svg.appendChild(el('text', { x: xOf(t), y: yBase + 18, 'text-anchor': 'middle' }, String(t)));
+      }
+      svg.appendChild(el('text', { x: W - pad.r, y: yBase + 32, 'text-anchor': 'end' }, 'years'));
+      svg.appendChild(el('line', { x1: pad.l, x2: W - pad.r, y1: yBase, y2: yBase, class: 'dfd-axis' }));
+      rows.forEach(function (d, i) {
+        var y = pad.t + i * rowH;
+        var cls = 'dfd-bar' + (d.name === 'American Shorthair' ? ' dfd-bar--alt' : '') + (selected === d.name ? ' dfd-bar--sel' : '');
+        var g = el('g', { class: cls });
+        if (d.min === d.max) {
+          g.appendChild(el('circle', { cx: xOf(d.min), cy: y + (rowH - 8) / 2, r: 5 }));
+        } else {
+          g.appendChild(el('rect', { x: xOf(d.min), y: y, width: Math.max(1, xOf(d.max) - xOf(d.min)), height: rowH - 8 }));
+        }
+        svg.appendChild(g);
+        svg.appendChild(el('text', { x: pad.l - 8, y: y + 15, 'text-anchor': 'end' }, d.name));
+        svg.appendChild(el('text', { x: xOf(d.max) + 6, y: y + 15 }, DFD.fmt(d.min) + '–' + DFD.fmt(d.max)));
+        pick(main, g, d.name + ': ' + DFD.fmt(d.min) + ' to ' + DFD.fmt(d.max) + ' years, midpoint ' + DFD.fmt(d.mid), function () {
+          showBreed(d.name);
+          draw(d.name);
+          sel.set(d.name);
+        });
+      });
+    }
+    var names = Object.keys(breeds).sort();
+    var sel = DFD.select(controls, 'Breed:', [{ value: '', text: 'Choose a breed…' }].concat(names.map(function (n) {
+      return { value: n, text: n };
+    })), function (v) {
+      if (!v || !breeds[v]) { DFD.clear(detail); draw(null); return; }
+      showBreed(v);
+      draw(v);
+    }, 'dfd-sel');
+    DFD.reset(controls, 'Show all breeds', function () {
+      DFD.clear(detail);
+      draw(null);
+      sel.set('');
+    });
+    draw(null);
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>
