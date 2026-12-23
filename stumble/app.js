@@ -576,6 +576,221 @@ var T1 = {
     return Promise.resolve({ id: raw.id, ch: 'media', t: raw.t, b: raw.b, u: raw.u });
   }
 
+  /* ---------- Live Wells bundle (Dec 2026): six keyless random serves ----------
+     Each well is drawn from its own channel button (data-extra); the main
+     rotation runners are untouched. Every well rejects on failure so the
+     channel falls back to a deck card with the established note. */
+  function scryfallCard() {
+    return fetchJSON('https://api.scryfall.com/cards/random').then(function (c) {
+      if (!c || !c.name) throw new Error('no card');
+      var face = (c.card_faces && c.card_faces[0]) || c;
+      var imgs = face.image_uris || c.image_uris || {};
+      var img = imgs.normal || imgs.large;
+      if (!img || !c.scryfall_uri) throw new Error('no art');
+      var bits = [c.type_line, c.set_name].filter(Boolean).join(' \u00b7 ');
+      var price = (c.prices && c.prices.usd) ? 'Scryfall price: $' + c.prices.usd + '. ' : '';
+      return {
+        id: 't1-play-scry-' + c.id, ch: 'play', t: c.name,
+        b: bits + '. ' + price + 'Tier 1 \u2014 Scryfall randomizes the draw.',
+        img: img, u: c.scryfall_uri, blank: true, verb: 'Visit',
+        src: 'Scryfall \u00b7 Tier 1'
+      };
+    });
+  }
+
+  function edgepediaCard() {
+    return fetchJSON('https://www.edgepedia.org/api/v1/random').then(function (d) {
+      var r = d && d.result;
+      if (!r || !r.title || !r.url) throw new Error('no article');
+      return {
+        id: 't1-learn-edge-' + r.id, ch: 'learn', t: r.title,
+        b: (r.excerpt || r.snippet || 'A random entry.') + ' From Edgepedia, a young AI-built encyclopedia \u2014 a different shelf from Wikipedia. Tier 1 \u2014 Edgepedia randomizes the draw.',
+        u: r.url, blank: true,
+        credit: 'Via Edgepedia \u00b7 ' + ((d.license && d.license.name) || 'Edgepedia Community License'),
+        src: 'Edgepedia \u00b7 Tier 1'
+      };
+    });
+  }
+
+  var RADIO_URL = 'https://de1.api.radio-browser.info/json/stations/search?order=random&limit=10&hidebroken=true';
+
+  function radioServe() {
+    return fetchJSON(RADIO_URL).then(function (list) {
+      var ok = (list || []).filter(function (s) {
+        return s && s.name && s.stationuuid && s.url_resolved &&
+          s.url_resolved.indexOf('https://') === 0 && s.url_resolved.indexOf('.m3u8') === -1 &&
+          s.homepage;
+      });
+      if (!ok.length) throw new Error('no stations');
+      var s = pick(ok);
+      var tags = [s.country, s.tags].filter(Boolean).join(' \u00b7 ');
+      return {
+        id: 't1-media-radio-' + s.stationuuid, ch: 'media', t: s.name,
+        b: (tags || 'A station from somewhere.') + ' Press play on the player \u2014 the link visits the station site. Tier 1 \u2014 the directory randomizes the order.',
+        u: s.homepage, blank: true, audio: s.url_resolved, verb: 'Visit',
+        src: 'Radio Browser \u00b7 Tier 1'
+      };
+    });
+  }
+
+  function owenVideoUrl(video) {
+    if (video && typeof video === 'object') return video['720p'] || video['480p'] || null;
+    var out = {};
+    String(video || '').replace(/['"](1080p|720p|480p|360p)['"]\s*:\s*['"]([^'"]+)['"]/g, function (m, k, v) { out[k] = v; return m; });
+    return out['720p'] || out['480p'] || null;
+  }
+
+  function owenServe() {
+    return fetchJSON('https://owen-wilson-wow-api.onrender.com/wows/random', 30000).then(function (d) {
+      var w = d && d[0];
+      if (!w || !w.movie) throw new Error('no wow');
+      var src = owenVideoUrl(w.video);
+      if (!src) throw new Error('no video');
+      return {
+        id: 't1-media-owen-' + w.movie + '-' + w.current_wow_in_movie, ch: 'media',
+        t: w.movie + ' (' + w.year + ') \u2014 Wow #' + w.current_wow_in_movie + ' of ' + w.total_wows_in_movie,
+        b: '\u201c' + w.full_line + '\u201d \u2014 ' + w.character + ', at ' + w.timestamp + '. Tier 1 \u2014 the source randomizes the draw.',
+        video: src, poster: w.poster, u: src, blank: true,
+        src: 'Owen Wilson Wow \u00b7 Tier 1'
+      };
+    });
+  }
+
+  var WEATHER_PLACES = [
+    { n: 'Utqiagvik, Alaska', la: 71.29, lo: -156.79 }, { n: 'New Orleans', la: 29.95, lo: -90.07 },
+    { n: 'Mexico City', la: 19.43, lo: -99.13 }, { n: "St. John's, Newfoundland", la: 47.56, lo: -52.71 },
+    { n: 'Whitehorse, Yukon', la: 60.72, lo: -135.05 }, { n: 'Death Valley', la: 36.46, lo: -116.87 },
+    { n: 'Honolulu', la: 21.31, lo: -157.86 }, { n: 'Nuuk, Greenland', la: 64.18, lo: -51.72 },
+    { n: 'Havana', la: 23.14, lo: -82.37 }, { n: 'Winnipeg', la: 49.9, lo: -97.14 },
+    { n: 'New York', la: 40.71, lo: -74.0 }, { n: 'Paris', la: 48.85, lo: 2.35 }, { n: 'London', la: 51.5, lo: -0.13 },
+    { n: 'Quito', la: -0.18, lo: -78.47 }, { n: 'El Chalt\u00e9n, Patagonia', la: -49.33, lo: -72.88 },
+    { n: 'Manaus', la: -3.12, lo: -60.02 }, { n: 'Valpara\u00edso', la: -33.04, lo: -71.63 },
+    { n: 'La Paz', la: -16.5, lo: -68.15 }, { n: 'Puerto Ayora, Gal\u00e1pagos', la: -0.74, lo: -90.31 },
+    { n: 'Reykjav\u00edk', la: 64.15, lo: -21.94 }, { n: 'Athens', la: 37.98, lo: 23.73 },
+    { n: 'Longyearbyen, Svalbard', la: 78.22, lo: 15.63 }, { n: 'Naples', la: 40.85, lo: 14.27 },
+    { n: 'T\u00f3rshavn, Faroe Islands', la: 62.01, lo: -6.77 }, { n: 'Cluj-Napoca', la: 46.77, lo: 23.62 },
+    { n: 'Lisbon', la: 38.72, lo: -9.14 }, { n: 'Marrakech', la: 31.63, lo: -7.99 },
+    { n: 'Nairobi', la: -1.29, lo: 36.82 }, { n: 'Timbuktu', la: 16.77, lo: -3.01 },
+    { n: 'Cape Town', la: -33.92, lo: 18.42 }, { n: 'Antananarivo', la: -18.88, lo: 47.51 },
+    { n: 'Cairo', la: 30.04, lo: 31.24 }, { n: 'Tokyo', la: 35.68, lo: 139.69 },
+    { n: 'Ulaanbaatar', la: 47.92, lo: 106.92 }, { n: 'Varanasi', la: 25.32, lo: 82.99 },
+    { n: 'Singapore', la: 1.35, lo: 103.82 }, { n: 'Vladivostok', la: 43.12, lo: 131.89 },
+    { n: 'Petra', la: 30.33, lo: 35.44 }, { n: 'Kathmandu', la: 27.72, lo: 85.32 },
+    { n: 'Yakutsk', la: 62.03, lo: 129.73 }, { n: 'Sydney', la: -33.87, lo: 151.21 },
+    { n: 'Auckland', la: -36.85, lo: 174.76 }, { n: 'Suva, Fiji', la: -18.14, lo: 178.44 },
+    { n: 'Alice Springs', la: -23.7, lo: 133.87 }, { n: 'Port Moresby', la: -9.48, lo: 147.15 },
+    { n: 'Easter Island', la: -27.11, lo: -109.35 }, { n: 'McMurdo Station, Antarctica', la: -77.84, lo: 166.67 },
+    { n: 'Tristan da Cunha', la: -37.06, lo: -12.31 }, { n: 'Bora Bora', la: -16.5, lo: -151.74 },
+    { n: 'Thimphu, Bhutan', la: 27.47, lo: 89.64 }
+  ];
+
+  var WMO_WORDS = { 0: 'clear sky', 1: 'mainly clear', 2: 'partly cloudy', 3: 'overcast',
+    45: 'fog', 48: 'rime fog', 51: 'light drizzle', 53: 'drizzle', 55: 'heavy drizzle',
+    56: 'freezing drizzle', 57: 'freezing drizzle', 61: 'light rain', 63: 'rain', 65: 'heavy rain',
+    66: 'freezing rain', 67: 'freezing rain', 71: 'light snow', 73: 'snow', 75: 'heavy snow',
+    77: 'snow grains', 80: 'light showers', 81: 'showers', 82: 'violent showers',
+    85: 'snow showers', 86: 'snow showers', 95: 'a thunderstorm', 96: 'a thunderstorm with hail',
+    99: 'a thunderstorm with hail' };
+
+  function weatherServe() {
+    var p = pick(WEATHER_PLACES);
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + p.la + '&longitude=' + p.lo +
+      '&current_weather=true&temperature_unit=fahrenheit&windspeed_unit=mph';
+    return fetchJSON(url).then(function (d) {
+      var w = d && d.current_weather;
+      if (!w || typeof w.temperature !== 'number') throw new Error('no weather');
+      var words = WMO_WORDS[w.weathercode] || 'an unusual sky';
+      return {
+        id: 't2-surprise-weather-' + (Date.now() % 100000), ch: 'surprise',
+        t: 'Right now in ' + p.n,
+        b: Math.round(w.temperature) + '\u00b0F and ' + words + ', wind ' + Math.round(w.windspeed) + ' mph. Live sky from Open-Meteo; the place was my pick (Tier 2).',
+        u: 'https://open-meteo.com/', blank: true, verb: 'Visit',
+        src: 'Open-Meteo \u00b7 Tier 2'
+      };
+    });
+  }
+
+  var floridaCache = {};
+
+  function floridaFile(mmdd) {
+    if (floridaCache[mmdd]) return Promise.resolve(floridaCache[mmdd]);
+    return fetchJSON('https://juliayxhuang.github.io/florida-man-api/api/' + mmdd + '.json').then(function (list) {
+      floridaCache[mmdd] = list;
+      return list;
+    });
+  }
+
+  function floridaIndex() {
+    if (floridaCache.index) return Promise.resolve(floridaCache.index);
+    return fetchJSON('https://juliayxhuang.github.io/florida-man-api/api/index.json').then(function (idx) {
+      floridaCache.index = idx;
+      return idx;
+    });
+  }
+
+  function floridaTodayISO() {
+    var d = new Date();
+    function z(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  }
+
+  function floridaCard(list, mmdd) {
+    var items = (list || []).filter(function (h) { return h && h.title && h.url; });
+    if (!items.length) throw new Error('no headlines');
+    var h = pick(items);
+    return {
+      id: 't3-weird-florida-' + h.date + '-' + Math.floor(Math.random() * 100000), ch: 'weird',
+      t: h.title,
+      b: (h.source || 'a Florida outlet') + ' \u00b7 ' + h.date + '. Drawn by date from a stocked pool of 10,000+ headlines (Tier 3).',
+      u: h.url, blank: true, verb: 'Read', florida: true, floridaDate: floridaTodayISO(),
+      src: 'Florida Man API \u00b7 Tier 3'
+    };
+  }
+
+  function floridaServe(mmdd) {
+    if (mmdd) return floridaFile(mmdd).then(function (list) { return floridaCard(list, mmdd); });
+    return floridaIndex().then(function (idx) {
+      var dates = ((idx && idx.dates) || []).filter(function (x) { return x && x.count > 0; });
+      if (!dates.length) throw new Error('no dates');
+      var x = pick(dates);
+      var key = x.month + '/' + x.day;
+      return floridaFile(key).then(function (list) { return floridaCard(list, key); });
+    });
+  }
+
+  function wireFlorida(stage) {
+    var input = stage.querySelector('.st-date');
+    var go = stage.querySelector('[data-florida-go]');
+    var rnd = stage.querySelector('[data-florida-random]');
+    if (!input || !go || !rnd) return;
+    function note(msg) {
+      var s = document.querySelector('#st-status');
+      if (s) s.textContent = msg;
+    }
+    function draw(run) {
+      note('Digging up Florida\u2026');
+      run.then(function (card) {
+        note('');
+        renderCard(stage, card);
+        wireFlorida(stage);
+      }, function () {
+        note('');
+        try {
+          renderCard(stage, deckCard('weird'));
+          note('That live pull missed \u2014 here is one from the deck instead.');
+        } catch (e) {
+          note('That missed \u2014 try the main button instead.');
+        }
+      });
+    }
+    go.addEventListener('click', function () {
+      var parts = String(input.value || '').split('-');
+      if (parts.length !== 3) { note('Pick a date first.'); return; }
+      draw(floridaServe(parts[1] + '/' + parts[2]));
+    });
+    rnd.addEventListener('click', function () { draw(floridaServe()); });
+  }
+
   /* Weird rotation: memes, images, reddit-random, generators, deck. */
   function imgflipMeme() {
     return fetchJSON('https://api.imgflip.com/get_memes').then(function (data) {
@@ -700,6 +915,7 @@ var T1 = {
   /* One verb-led action per card. Save/share stay plain text (see .st-like-btn):
      the action link is the card's single button-styled element. */
   function actionVerb(card) {
+    if (card.verb) return card.verb;
     if (card.ch === 'blogs' || card.ch === 'learn') return 'Read';
     if (card.ch === 'play') return 'Play';
     if (card.ch === 'media') {
@@ -721,6 +937,11 @@ var T1 = {
     } else if (card.embed && opts.embed !== false) {
       media = '<iframe src="' + esc(card.embed) + '" title="' + esc(card.embedTitle || card.t) +
         '" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>';
+    } else if (card.video) {
+      media = '<video controls preload="metadata" style="max-width:100%"' +
+        (card.poster ? ' poster="' + esc(card.poster) + '"' : '') + ' src="' + esc(card.video) + '"></video>';
+    } else if (card.audio) {
+      media = '<audio controls preload="none" style="max-width:100%" src="' + esc(card.audio) + '"></audio>';
     }
     var openAttrs = card.u
       ? 'href="' + esc(card.u) + '"' + (card.blank ? ' target="_blank" rel="noopener"' : '')
@@ -730,6 +951,11 @@ var T1 = {
       : '<span class="st-card__open" aria-hidden="true">Made up on the spot &mdash; nothing to visit</span>';
     var credit = card.credit
       ? '<p class="st-card__credit">' + esc(card.credit) + '</p>'
+      : '';
+    var floridaCtl = card.florida
+      ? '<input type="date" class="st-date" value="' + esc(card.floridaDate || '') + '" aria-label="Pick a month and day" />' +
+        '<button type="button" class="st-like-btn" data-florida-go>Look up</button>' +
+        '<button type="button" class="st-like-btn" data-florida-random>Random date</button>'
       : '';
     stage.innerHTML =
       '<article class="st-card st-card--pop" data-card-id="' + esc(card.id) + '">' +
@@ -742,6 +968,7 @@ var T1 = {
       '<button type="button" class="st-like-btn" data-like="' + esc(card.id) + '" aria-pressed="' +
       (liked ? 'true' : 'false') + '">' + (liked ? 'Saved \u2665' : 'Save it \u2661') + '</button>' +
       (card.shareable ? '<button type="button" class="st-like-btn" data-share>Share \u21AA</button>' : '') +
+      floridaCtl +
       '</div></article>';
     var likeBtn = stage.querySelector('[data-like]');
     if (likeBtn) {
@@ -866,15 +1093,43 @@ var T1 = {
       x.addEventListener('click', function () {
         var kind = x.getAttribute('data-extra');
         if (!stage) return;
-        setStatus(kind === 'pool' ? 'Drawing from the pool\u2026' : 'Fetching the latest\u2026');
+        if (kind === 'pool' || kind === 'latest') {
+          setStatus(kind === 'pool' ? 'Drawing from the pool\u2026' : 'Fetching the latest\u2026');
+          stage.innerHTML = '<p class="st-status">Loading\u2026</p>';
+          var run0 = kind === 'pool' ? poolDraw() : latestCommit();
+          run0.then(function (card) {
+            setStatus('');
+            renderCard(stage, card);
+          }).catch(function () {
+            setStatus('That missed \u2014 try the main button instead.');
+            stage.innerHTML = '';
+          });
+          return;
+        }
+        setStatus('Drawing something new\u2026');
         stage.innerHTML = '<p class="st-status">Loading\u2026</p>';
-        var run = kind === 'pool' ? poolDraw() : latestCommit();
+        var run;
+        try {
+          if (kind === 'scryfall') run = scryfallCard();
+          else if (kind === 'edgepedia') run = edgepediaCard();
+          else if (kind === 'radio') run = radioServe();
+          else if (kind === 'wow') run = owenServe();
+          else if (kind === 'weather') run = weatherServe();
+          else run = floridaServe();
+        } catch (e) { run = Promise.reject(e); }
         run.then(function (card) {
           setStatus('');
           renderCard(stage, card);
+          if (card.florida) wireFlorida(stage);
         }).catch(function () {
-          setStatus('That missed \u2014 try the main button instead.');
-          stage.innerHTML = '';
+          try {
+            var fb = ch === 'surprise' ? deckCard(deckFallbackId()) : deckCard(ch);
+            setStatus('That live pull missed \u2014 here is one from the deck instead.');
+            renderCard(stage, fb, { embed: false });
+          } catch (e) {
+            setStatus('That missed \u2014 try the main button instead.');
+            stage.innerHTML = '';
+          }
         });
       });
     });
