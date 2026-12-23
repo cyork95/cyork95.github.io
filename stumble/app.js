@@ -791,6 +791,261 @@ var T1 = {
     rnd.addEventListener('click', function () { draw(floridaServe()); });
   }
 
+  /* ---------- Live Wells bundle #2 (Dec 2026): seven keyless random serves ----------
+     Same pattern as bundle #1: each well is drawn from its own channel button
+     (data-extra); main rotation runners are untouched. Every well rejects on
+     failure so the channel falls back to a deck card with the established note. */
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function friendlyDate(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return iso;
+    return MONTHS[parseInt(p[1], 10) - 1] + ' ' + parseInt(p[2], 10) + ', ' + p[0];
+  }
+
+  function decodeEntities(s) {
+    var ta = document.createElement('textarea');
+    ta.innerHTML = String(s || '');
+    return ta.value;
+  }
+
+  function companyFacts() {
+    return fetchJSON('https://companyfacts.dev/v1/new-businesses').then(function (d) {
+      var items = (d && d.results) || [];
+      if (!items.length) throw new Error('no companies');
+      var r = pick(items);
+      if (!r.legal_name) throw new Error('no name');
+      return {
+        id: 't2-surprise-company-' + (r.entity_number || Date.now() % 100000), ch: 'surprise',
+        t: r.legal_name,
+        b: (r.entity_type || 'A business') + ' \u00b7 ' + [r.principal_city, r.principal_state].filter(Boolean).join(', ') +
+          ' \u00b7 formed ' + friendlyDate(r.formation_date) + ' \u00b7 ' + (r.status || 'status unknown') +
+          '. Meanwhile, someone just started a company. Tier 2 \u2014 drawn from the week\u2019s fresh filings.',
+        u: r.state_record_url || r.verify_url || 'https://companyfacts.dev/', blank: true, verb: 'Visit',
+        src: 'Company Facts \u00b7 Tier 2'
+      };
+    });
+  }
+
+  var metDepts = null;
+  var metIdsByDept = {};
+
+  function metDeptEntry() {
+    if (metDepts) return Promise.resolve(metDepts);
+    return fetchJSON('https://collectionapi.metmuseum.org/public/collection/v1/departments').then(function (d) {
+      var list = (d && d.departments) || [];
+      if (!list.length) throw new Error('no departments');
+      metDepts = list;
+      return list;
+    });
+  }
+
+  function metIds(deptId) {
+    if (metIdsByDept[deptId]) return Promise.resolve(metIdsByDept[deptId]);
+    return fetchJSON('https://collectionapi.metmuseum.org/public/collection/v1/objects?departmentIds=' + deptId).then(function (d) {
+      var ids = (d && d.objectIDs) || [];
+      if (!ids.length) throw new Error('no objects');
+      metIdsByDept[deptId] = ids;
+      return ids;
+    });
+  }
+
+  function metArt(tries) {
+    tries = (typeof tries === 'number') ? tries : 5;
+    return metDeptEntry().then(function (list) {
+      var dept = pick(list);
+      return metIds(dept.departmentId).then(function (ids) {
+        var id = pick(ids);
+        return fetchJSON('https://collectionapi.metmuseum.org/public/collection/v1/objects/' + id).then(function (o) {
+          var img = o && (o.primaryImageSmall || o.primaryImage);
+          if (o && o.title && o.objectURL && img) {
+            return {
+              id: 't2-learn-met-' + o.objectID, ch: 'learn', t: o.title,
+              b: (o.artistDisplayName || 'artist unknown') + ' \u00b7 ' + [o.objectDate, o.medium].filter(Boolean).join(' \u00b7 ') +
+                '. Tier 2 \u2014 a random holding with a picture, drawn from a random department.',
+              img: img, u: o.objectURL, blank: true, verb: 'Visit',
+              credit: 'Via The Metropolitan Museum of Art',
+              src: 'The Met \u00b7 Tier 2'
+            };
+          }
+          if (tries <= 1) throw new Error('no image');
+          return metArt(tries - 1);
+        });
+      });
+    });
+  }
+
+  function magHint(m) {
+    if (m < 3) return 'minor';
+    if (m < 4) return 'light';
+    if (m < 5) return 'moderate';
+    if (m < 6) return 'strong';
+    if (m < 7) return 'major';
+    return 'great';
+  }
+
+  function usgsQuake() {
+    function day(n) {
+      var d = new Date(Date.now() - n * 86400000);
+      function z(x) { return (x < 10 ? '0' : '') + x; }
+      return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+    }
+    var url = 'https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=' + day(7) +
+      '&endtime=' + day(0) + '&minmagnitude=2.5&orderby=time&limit=20';
+    return fetchJSON(url).then(function (d) {
+      var feats = (d && d.features) || [];
+      if (!feats.length) throw new Error('no quakes');
+      var f = pick(feats);
+      var p = f.properties || {};
+      if (typeof p.mag !== 'number' || !p.place) throw new Error('no data');
+      var depth = (f.geometry && f.geometry.coordinates && typeof f.geometry.coordinates[2] === 'number')
+        ? Math.round(f.geometry.coordinates[2]) + ' km deep' : 'depth unknown';
+      return {
+        id: 't2-learn-usgs-' + (f.id || Date.now() % 100000), ch: 'learn',
+        t: p.place,
+        b: 'M' + p.mag.toFixed(1) + ', ' + magHint(p.mag) + ' \u00b7 ' +
+          new Date(p.time).toLocaleString() + ' \u00b7 ' + depth + '. The ground moved here. Tier 2 \u2014 drawn from the week\u2019s recent quakes.',
+        u: p.url || 'https://earthquake.usgs.gov/', blank: true, verb: 'Visit',
+        src: 'USGS \u00b7 Tier 2'
+      };
+    });
+  }
+
+  function mealIngredients(m, n) {
+    var out = [];
+    for (var i = 1; i <= n; i++) {
+      var ing = (m['strIngredient' + i] || '').trim();
+      var mea = (m['strMeasure' + i] || '').trim();
+      if (ing) out.push((mea ? mea + ' ' : '') + ing);
+    }
+    return out;
+  }
+
+  function mealCard() {
+    return fetchJSON('https://www.themealdb.com/api/json/v1/1/random.php').then(function (d) {
+      var m = d && d.meals && d.meals[0];
+      if (!m || !m.strMeal) throw new Error('no meal');
+      var ings = mealIngredients(m, 20);
+      return {
+        id: 't1-learn-meal-' + m.idMeal, ch: 'learn', t: m.strMeal,
+        b: [m.strCategory, m.strArea].filter(Boolean).join(' \u00b7 ') +
+          (ings.length ? ' \u2014 ' + ings.join(' \u00b7 ') : '') + '. Tier 1 \u2014 the source randomizes the draw.',
+        img: m.strMealThumb, u: m.strSource || ('https://www.themealdb.com/meal/' + m.idMeal),
+        blank: true, src: 'TheMealDB \u00b7 Tier 1'
+      };
+    });
+  }
+
+  function cocktailCard() {
+    return fetchJSON('https://www.thecocktaildb.com/api/json/v1/1/random.php').then(function (d) {
+      var k = d && d.drinks && d.drinks[0];
+      if (!k || !k.strDrink) throw new Error('no drink');
+      var ings = mealIngredients(k, 15);
+      return {
+        id: 't1-surprise-cocktail-' + k.idDrink, ch: 'surprise', t: k.strDrink,
+        b: [k.strCategory, k.strGlass, k.strAlcoholic].filter(Boolean).join(' \u00b7 ') +
+          (ings.length ? ' \u2014 ' + ings.join(' \u00b7 ') : '') + '. Tier 1 \u2014 the source randomizes the draw.',
+        img: k.strDrinkThumb, u: 'https://www.thecocktaildb.com/drink/' + k.idDrink,
+        blank: true, verb: 'Read', src: 'TheCocktailDB \u00b7 Tier 1'
+      };
+    });
+  }
+
+  function titleCase(s) {
+    return String(s || '').split(/[\s-]+/).map(function (w) {
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(' ');
+  }
+
+  function pokeCard() {
+    var id = 1 + Math.floor(Math.random() * 1025);
+    return fetchJSON('https://pokeapi.co/api/v2/pokemon/' + id).then(function (d) {
+      if (!d || !d.name) throw new Error('no pokemon');
+      var sp = d.sprites || {};
+      var art = ((sp.other && sp.other['official-artwork'] && sp.other['official-artwork'].front_default) || sp.front_default);
+      if (!art) throw new Error('no art');
+      var types = (d.types || []).sort(function (a, b) { return a.slot - b.slot; }).map(function (t) { return t.type.name; }).join(' / ');
+      var totalIn = Math.round((d.height / 10) * 39.3701);
+      var ft = Math.floor(totalIn / 12);
+      var inch = totalIn % 12;
+      var lbs = ((d.weight / 10) * 2.20462).toFixed(1);
+      var stats = (d.stats || []).slice().sort(function (a, b) { return b.base_stat - a.base_stat; });
+      var top = stats.length ? titleCase(stats[0].stat.name) + ' ' + stats[0].base_stat : null;
+      var abs = (d.abilities || []).slice().sort(function (a, b) { return a.slot - b.slot; });
+      var abil = abs.length ? titleCase(abs[0].ability.name) : null;
+      return {
+        id: 't2-play-poke-' + d.id, ch: 'play', t: titleCase(d.name),
+        b: [types, ft + "'" + (inch < 10 ? '0' : '') + inch + '"', lbs + ' lbs'].filter(Boolean).join(' \u00b7 ') +
+          ((top || abil) ? ' \u2014 ' + [top && ('Top stat: ' + top), abil && ('Ability: ' + abil)].filter(Boolean).join(' \u00b7 ') : '') +
+          '. Tier 2 \u2014 a random index into the national dex.',
+        img: art, u: 'https://www.pokemon.com/us/pokedex/' + String(d.name).toLowerCase(), blank: true, verb: 'Visit',
+        src: 'Pok\u00e9API \u00b7 Tier 2'
+      };
+    });
+  }
+
+  function triviaServe() {
+    return fetchJSON('https://opentdb.com/api.php?amount=1&type=multiple').then(function (d) {
+      if (!d || d.response_code !== 0 || !d.results || !d.results[0]) throw new Error('no question');
+      var q = d.results[0];
+      if (!q.question || !q.correct_answer || !q.incorrect_answers || q.incorrect_answers.length !== 3) throw new Error('bad shape');
+      var options = shuffle([q.correct_answer].concat(q.incorrect_answers)).map(decodeEntities);
+      return {
+        id: 't1-play-trivia-' + Date.now() % 100000, ch: 'play', t: decodeEntities(q.question),
+        b: '', trivia: { options: options, ok: options.indexOf(decodeEntities(q.correct_answer)) },
+        src: decodeEntities(q.category) + ' \u00b7 ' + (q.difficulty || 'unknown') + ' \u00b7 Tier 1'
+      };
+    });
+  }
+
+  function wireTrivia(stage, card) {
+    var note = stage.querySelector('[data-trivia-note]');
+    var next = stage.querySelector('[data-trivia-next]');
+    var opts = [];
+    for (var i = 0; i < 4; i++) {
+      var b = stage.querySelector('[data-pick="' + i + '"]');
+      if (b) opts.push(b);
+    }
+    if (!opts.length || !next) return;
+    var done = false;
+    function status(msg) {
+      var s = document.querySelector('#st-status');
+      if (s) s.textContent = msg;
+    }
+    opts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (done) return;
+        done = true;
+        var right = card.trivia.ok;
+        opts.forEach(function (o, j) {
+          o.disabled = true;
+          if (j === right) o.className = 'st-btn';
+        });
+        if (opts.indexOf(btn) === right) {
+          if (note) note.textContent = 'Correct \u2014 nice one.';
+        } else {
+          btn.textContent = '\u2717 ' + btn.textContent;
+          if (note) note.textContent = 'Not quite \u2014 the answer was ' + card.trivia.options[right] + '.';
+        }
+      });
+    });
+    next.addEventListener('click', function () {
+      status('Dealing a question\u2026');
+      triviaServe().then(function (c) {
+        status('');
+        renderCard(stage, c);
+      }, function () {
+        status('');
+        try {
+          renderCard(stage, deckCard('play'));
+          status('That live pull missed \u2014 here is one from the deck instead.');
+        } catch (e) {
+          status('That missed \u2014 try the main button instead.');
+        }
+      });
+    });
+  }
+
   /* Weird rotation: memes, images, reddit-random, generators, deck. */
   function imgflipMeme() {
     return fetchJSON('https://api.imgflip.com/get_memes').then(function (data) {
@@ -957,19 +1212,36 @@ var T1 = {
         '<button type="button" class="st-like-btn" data-florida-go>Look up</button>' +
         '<button type="button" class="st-like-btn" data-florida-random>Random date</button>'
       : '';
-    stage.innerHTML =
-      '<article class="st-card st-card--pop" data-card-id="' + esc(card.id) + '">' +
-      '<p class="st-card__eyebrow">' + esc(card.src || channelName(card.ch)) + '</p>' +
-      '<h3>' + (card.u
-        ? '<a ' + openAttrs + '>' + esc(card.t) + '</a>'
-        : esc(card.t)) + '</h3>' +
-      '<p>' + esc(card.b) + '</p>' + media + credit +
-      '<div class="st-card__row">' + openLink +
-      '<button type="button" class="st-like-btn" data-like="' + esc(card.id) + '" aria-pressed="' +
-      (liked ? 'true' : 'false') + '">' + (liked ? 'Saved \u2665' : 'Save it \u2661') + '</button>' +
-      (card.shareable ? '<button type="button" class="st-like-btn" data-share>Share \u21AA</button>' : '') +
-      floridaCtl +
-      '</div></article>';
+    if (card.trivia) {
+      stage.innerHTML =
+        '<article class="st-card st-card--pop" data-card-id="' + esc(card.id) + '">' +
+        '<p class="st-card__eyebrow">' + esc(card.src || channelName(card.ch)) + '</p>' +
+        '<h3>' + esc(card.t) + '</h3>' +
+        '<div>' + card.trivia.options.map(function (a, i) {
+          return '<button type="button" class="st-btn st-btn--ghost" data-pick="' + i + '">' + esc(a) + '</button>';
+        }).join(' ') + '</div>' +
+        '<p data-trivia-note role="status"></p>' +
+        '<div class="st-card__row">' +
+        '<button type="button" class="st-like-btn" data-trivia-next>Next question \u21BB</button>' +
+        '<button type="button" class="st-like-btn" data-like="' + esc(card.id) + '" aria-pressed="' +
+        (liked ? 'true' : 'false') + '">' + (liked ? 'Saved \u2665' : 'Save it \u2661') + '</button>' +
+        '</div></article>';
+      wireTrivia(stage, card);
+    } else {
+      stage.innerHTML =
+        '<article class="st-card st-card--pop" data-card-id="' + esc(card.id) + '">' +
+        '<p class="st-card__eyebrow">' + esc(card.src || channelName(card.ch)) + '</p>' +
+        '<h3>' + (card.u
+          ? '<a ' + openAttrs + '>' + esc(card.t) + '</a>'
+          : esc(card.t)) + '</h3>' +
+        '<p>' + esc(card.b) + '</p>' + media + credit +
+        '<div class="st-card__row">' + openLink +
+        '<button type="button" class="st-like-btn" data-like="' + esc(card.id) + '" aria-pressed="' +
+        (liked ? 'true' : 'false') + '">' + (liked ? 'Saved \u2665' : 'Save it \u2661') + '</button>' +
+        (card.shareable ? '<button type="button" class="st-like-btn" data-share>Share \u21AA</button>' : '') +
+        floridaCtl +
+        '</div></article>';
+    }
     var likeBtn = stage.querySelector('[data-like]');
     if (likeBtn) {
       likeBtn.addEventListener('click', function () {
@@ -1115,6 +1387,13 @@ var T1 = {
           else if (kind === 'radio') run = radioServe();
           else if (kind === 'wow') run = owenServe();
           else if (kind === 'weather') run = weatherServe();
+          else if (kind === 'company') run = companyFacts();
+          else if (kind === 'met') run = metArt();
+          else if (kind === 'usgs') run = usgsQuake();
+          else if (kind === 'mealdb') run = mealCard();
+          else if (kind === 'cocktail') run = cocktailCard();
+          else if (kind === 'poke') run = pokeCard();
+          else if (kind === 'trivia') run = triviaServe();
           else run = floridaServe();
         } catch (e) { run = Promise.reject(e); }
         run.then(function (card) {
