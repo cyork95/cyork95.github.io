@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indiana Tornado Risk &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Which Indiana counties carry the highest tornado risk? Lake County tops Indiana at 99.1, with Monroe County highlighted at 82.2 &mdash; plus a drilldown into all 92 counties." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/indiana-tornado-risk/" />
+  <meta property="og:title" content="Indiana Tornado Risk &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Tornado risk for Indiana counties by FEMA tornado score, with a full-county drilldown: NOAA events, deaths, injuries, damage, and other hazard scores." />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/indiana-tornado-risk/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Indiana Tornado Risk</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> Which Indiana counties carry the highest tornado risk?</p>
+      <section class="dfd-chart" aria-label="Tornado risk by Indiana county">
+        <h2>Tornado risk by Indiana county</h2>
+        <p class="dfd-chart__sub">FEMA tornado_score for the top 10 Indiana counties, plus Monroe County &mdash; the home county, highlighted in amber &mdash; at its true value of 82.2 (rank 24, shown as a reference bar). Click a bar or select any of the 92 counties for its full profile.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/14-indiana-tornado-risk.png" alt="Tornado risk chart for Indiana counties" loading="lazy" />
+        </div>
+        <div id="dfd-main"></div>
+        <div id="dfd-detail"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;US County &amp; City Natural Hazard Risk Data&quot; (Kaggle) by skyground compiles county-level natural-hazard data for 3,232 US counties from federal primary sources, joined on county FIPS. The file <code>counties.csv</code> carries FEMA National Risk Index scores and ratings for 18 hazards, NOAA Storm Events counts, deaths, injuries, and property damage (2016–2026), FEMA disaster declarations, CDC Social Vulnerability Index, and USDA Forest Service wildfire ranks. This page uses only the 92 Indiana counties and, for the headline chart, the <code>tornado_score</code> column.</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>Indiana counties were filtered with <code>state_abbr = &quot;IN&quot;</code> (92 counties) and ranked by <code>tornado_score</code> descending. The chart shows the top 10, plus Monroe County (the home county, highlighted in amber) at its true value of 82.2 — it ranks 24th, so it is shown as an extra reference bar, not as a top-10 entry. The drilldown (<code>indiana-tornado-risk.json</code>) gives, for every one of the 92 Indiana counties: its rank, population, overall risk score and rating, tornado score and rating, its NOAA tornado totals for 2016–2026 (events, deaths, injuries, property damage), and its scores for 11 other hazards, so selecting any county shows its full hazard profile.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Lake County tops Indiana at 99.1, with Marion County a hair behind at 99.0</strong> — both rated &quot;Very High.&quot; They are the only two Indiana counties at that rating for tornadoes; 13 of 92 counties score 90 or above, and 6 score 95 or above.</li>
+<li><strong>Indiana runs hot nationally:</strong> the median Indiana county scores 67.7, against a median of 50.0 across all 3,232 US counties in the dataset. The lowest Indiana county, Warren, still scores 23.8.</li>
+<li><strong>Monroe County ranks 24th at 82.2 (&quot;Relatively Moderate&quot;)</strong> — well above the national median, but outside Indiana&#x27;s top tier.</li>
+<li><strong>The risk score is not a recent-events league table:</strong> Lake also recorded the most NOAA tornado events in Indiana in 2016–2026 (16), but Marion recorded only 3 despite its 99.0 score, and Gibson County recorded 11 events with a score of just 38.7. The FEMA score blends expected losses, exposure, and vulnerability — it is not a count of recent tornadoes.</li>
+<li><strong>Recent damage tells a different story again:</strong> statewide, NOAA records 391 tornado events, 10 deaths, 125 injuries, and $143,629,000 in property damage for Indiana in 2016–2026 in this dataset. Monroe County alone accounts for $22,841,000 of that damage from 6 events — the second-highest county damage total, behind Randolph County&#x27;s $25,015,000 — despite ranking only 24th on the risk score.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Scores are percentile ranks, not probabilities:</strong> a <code>tornado_score</code> of 99.1 means that county ranks higher than about 99% of US counties on the FEMA National Risk Index tornado measure — it does <strong>not</strong> mean a 99% chance of a tornado. Do not read it as a forecast.</li>
+<li><strong>FEMA risk is a modelled, long-run measure:</strong> the National Risk Index (v1.20.0, the upstream version named on the dataset page) combines historic occurrence, expected annual loss, social vulnerability, and community resilience. A county can score high with few recent events, and vice versa — as Marion and Gibson show above.</li>
+<li><strong>NOAA event columns cover 2016–2026 as labelled in the dataset</strong>, a window that includes a partial/current year in the source compilation; counts and damage are as recorded in NOAA Storm Events via this dataset, not independently re-verified.</li>
+<li><strong>Credit and changes (CC BY 4.0):</strong> SkyGround (skyground.app) is credited as the dataset page requests. This page filters the dataset to Indiana, ranks one column, and aggregates the NOAA columns — that filtering, ranking, and aggregation is the change made to the original data.</li>
+</ul>
+</section>
+      <section class="dfd-credit" aria-label="Dataset credit">
+        <h2>Credit</h2>
+<p>Credit: &quot;US County &amp; City Natural Hazard Risk Data&quot; by skyground — Kaggle: <a href="https://www.kaggle.com/datasets/skyground/us-county-and-city-natural-hazard-risk-data">https://www.kaggle.com/datasets/skyground/us-county-and-city-natural-hazard-risk-data</a> — License: CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). Please credit SkyGround (skyground.app), as the dataset page requests. Upstream sources: FEMA National Risk Index v1.20.0 and NOAA Storm Events (also USGS, OpenFEMA, CDC/ATSDR SVI, USDA Forest Service, and US Census Bureau in the full dataset). Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+      </section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/cat-breeds-lifespan/">&larr; Cat Breeds: Lifespan</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+  function money(n) { return DFD.money(n); }
+  function showCounty(D, detail, name) {
+    var c = null;
+    for (var i = 0; i < D.counties.length; i++) {
+      if (D.counties[i].county === name) { c = D.counties[i]; break; }
+    }
+    if (!c) return;
+    var noaa = c.noaa_tornado_2016_2026;
+    var rows = [
+      ['Rank in Indiana', '#' + c.rank_in_indiana + ' of 92'],
+      ['Population', DFD.fmt(c.population)],
+      ['Overall risk', DFD.fmt(c.overall_score) + ' (' + c.overall_rating + ')'],
+      ['Tornado risk', DFD.fmt(c.tornado_score, 1) + ' (' + c.tornado_rating + ')'],
+      ['NOAA tornadoes, 2016-2026',
+        noaa.events + ' events \u00b7 ' + noaa.deaths + ' deaths \u00b7 ' +
+        noaa.injuries + ' injuries \u00b7 ' + money(noaa.property_damage_usd) + ' damage']
+    ];
+    var others = [];
+    var keys = Object.keys(c.other_hazard_scores).sort();
+    for (var k = 0; k < keys.length; k++) {
+      others.push(keys[k].replace(/_/g, ' ') + ' ' + DFD.fmt(c.other_hazard_scores[keys[k]], 1));
+    }
+    rows.push(['Other hazard scores', others.join(' \u00b7 ')]);
+    DFD.panel(detail, c.county + ' County', rows);
+  }
+  fetch('data.json').then(function (r) { return r.json(); }).then(function (D) {
+    document.getElementById('dfd-poster').style.display = 'none';
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var byName = {};
+    D.counties.forEach(function (c) { byName[c.county] = c; });
+    var chartNames = D.top10_counties.concat([D.home_county.county]);
+    var items = chartNames.map(function (name) {
+      return {
+        label: name,
+        value: byName[name].tornado_score,
+        cls: name === D.home_county.county ? 'alt' : ''
+      };
+    });
+    function draw(selected) {
+      while (main.firstChild) main.removeChild(main.firstChild);
+      DFD.barH(main, items, {
+        selected: selected,
+        onSelect: function (i) {
+          showCounty(D, detail, chartNames[i]);
+          sel.set(chartNames[i]);
+          draw(i);
+        }
+      });
+    }
+    var names = D.counties.map(function (c) { return c.county; }).sort();
+    var sel = DFD.select(controls, 'County:', [{
+      value: '', text: 'Choose a county\u2026'
+    }].concat(names.map(function (n) {
+      return { value: n, text: n + ' County' };
+    })), function (v) {
+      if (!v || !byName[v]) { DFD.clear(detail); draw(-1); return; }
+      showCounty(D, detail, v);
+      draw(chartNames.indexOf(v));
+    }, 'dfd-sel');
+    DFD.reset(controls, 'Show all counties', function () {
+      DFD.clear(detail);
+      draw(-1);
+      sel.set('');
+    });
+    draw(-1);
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>
