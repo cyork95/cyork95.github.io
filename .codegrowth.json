@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nolawi/codegrowth/main/schema/codegrowth.schema.json",
+  "ignore": [
+    "generated_images/**",
+    "images/**",
+    "wiki/**",
+    "blog/feed.xml"
+  ],
+  "categories": {
+    "config": ["data-fun/**/data.json", "prompt-kitchen/data/**"]
+  }
+}
