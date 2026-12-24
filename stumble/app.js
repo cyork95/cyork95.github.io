@@ -769,14 +769,14 @@ var T1 = {
     }
     function draw(run) {
       note('Digging up Florida\u2026');
-      run.then(function (card) {
+      waitForDraw(stage, run, true).then(function (card) {
         note('');
-        renderCard(stage, card);
+        renderDraw(stage, card);
         wireFlorida(stage);
       }, function () {
         note('');
         try {
-          renderCard(stage, deckCard('weird'));
+          renderDraw(stage, deckCard('weird'));
           note('That live pull missed \u2014 here is one from the deck instead.');
         } catch (e) {
           note('That missed \u2014 try the main button instead.');
@@ -784,11 +784,15 @@ var T1 = {
       });
     }
     go.addEventListener('click', function () {
+      if (drawPending(stage)) return;
       var parts = String(input.value || '').split('-');
       if (parts.length !== 3) { note('Pick a date first.'); return; }
       draw(floridaServe(parts[1] + '/' + parts[2]));
     });
-    rnd.addEventListener('click', function () { draw(floridaServe()); });
+    rnd.addEventListener('click', function () {
+      if (drawPending(stage)) return;
+      draw(floridaServe());
+    });
   }
 
   /* ---------- Live Wells bundle #2 (Dec 2026): seven keyless random serves ----------
@@ -1030,14 +1034,15 @@ var T1 = {
       });
     });
     next.addEventListener('click', function () {
+      if (drawPending(stage)) return;
       status('Dealing a question\u2026');
-      triviaServe().then(function (c) {
+      waitForDraw(stage, triviaServe(), false).then(function (c) {
         status('');
-        renderCard(stage, c);
+        renderDraw(stage, c, { deal: false });
       }, function () {
         status('');
         try {
-          renderCard(stage, deckCard('play'));
+          renderDraw(stage, deckCard('play'), { deal: false });
           status('That live pull missed \u2014 here is one from the deck instead.');
         } catch (e) {
           status('That missed \u2014 try the main button instead.');
@@ -1123,11 +1128,12 @@ var T1 = {
     return bakedPool('aic.json').then(function (pool) {
       var a = pool.item;
       if (!a.image || !a.url) throw new Error('no artwork');
+      // Request the IIIF server's CORS-enabled image without browser credentials.
       return {
         id: 't3-learn-aic-' + a.id, ch: 'learn', t: a.title || 'Untitled',
         b: [a.artist || 'artist unknown', a.date].filter(Boolean).join(' \u00b7 ') +
           '. Tier 3 \u2014 stored pool, baked ' + poolDate(pool.baked) + '.',
-        img: a.image, u: a.url, blank: true, verb: 'Visit',
+        img: a.image, imageCORS: true, u: a.url, blank: true, verb: 'Visit',
         credit: 'Via the Art Institute of Chicago',
         src: 'Art Institute \u00b7 Tier 3'
       };
@@ -1289,6 +1295,42 @@ var T1 = {
     return T1[ch]();
   }
 
+  /* Keep the previous card in the layout while the shuffle and the fetch run together. */
+  function reducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function drawPending(stage) {
+    return stage.getAttribute('aria-busy') === 'true';
+  }
+
+  function waitForDraw(stage, run, animate) {
+    stage.setAttribute('aria-busy', 'true');
+    var shuffleNote;
+    var beat = Promise.resolve();
+    if (animate && !reducedMotion()) {
+      shuffleNote = document.createElement('span');
+      shuffleNote.className = 'st-shuffle-note';
+      shuffleNote.setAttribute('aria-hidden', 'true');
+      shuffleNote.textContent = 'Digging\u2026';
+      stage.appendChild(shuffleNote);
+      stage.classList.add('st-shuffling');
+      beat = new Promise(function (resolve) { setTimeout(resolve, 450); });
+    }
+
+    function finish() {
+      if (shuffleNote) shuffleNote.remove();
+      stage.classList.remove('st-shuffling');
+      stage.removeAttribute('aria-busy');
+    }
+
+    return run.then(function (card) {
+      return beat.then(function () { finish(); return card; });
+    }, function (error) {
+      return beat.then(function () { finish(); throw error; });
+    });
+  }
+
   /* ---------- card rendering ---------- */
   /* One verb-led action per card. Save/share stay plain text (see .st-like-btn):
      the action link is the card's single button-styled element. */
@@ -1310,8 +1352,9 @@ var T1 = {
     var liked = isLiked(card.id);
     var media = '';
     if (card.img) {
-      media = '<img src="' + esc(card.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"' +
-        ' onerror="this.remove()" />';
+      media = '<img' + (card.imageCORS ? ' crossorigin="anonymous"' : '') +
+        ' src="' + esc(card.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"' +
+        (card.imageCORS ? ' onerror="this.hidden=true"' : ' onerror="this.remove()"') + ' />';
     } else if (card.embed && opts.embed !== false) {
       media = '<iframe src="' + esc(card.embed) + '" title="' + esc(card.embedTitle || card.t) +
         '" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>';
@@ -1352,7 +1395,7 @@ var T1 = {
       wireTrivia(stage, card);
     } else {
       stage.innerHTML =
-        '<article class="st-card st-card--pop" data-card-id="' + esc(card.id) + '">' +
+        '<article class="st-card' + (opts.deal ? ' st-card--deal' : '') + '" data-card-id="' + esc(card.id) + '">' +
         '<p class="st-card__eyebrow">' + esc(card.src || channelName(card.ch)) + '</p>' +
         '<h3>' + (card.u
           ? '<a ' + openAttrs + '>' + esc(card.t) + '</a>'
@@ -1400,6 +1443,25 @@ var T1 = {
       });
       if (row) row.appendChild(next);
     }
+  }
+
+  function renderDraw(stage, card, opts) {
+    opts = opts || {};
+    if (opts.deal !== false) opts.deal = !reducedMotion();
+    renderCard(stage, card, opts);
+
+    var heading = stage.querySelector('h3');
+    if (!heading || stage.id !== 'st-stage') return;
+    var bounds = heading.getBoundingClientRect();
+    var topInset = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 0;
+    if (bounds.top >= topInset && bounds.bottom <= window.innerHeight) return;
+
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({
+      block: 'start',
+      behavior: reducedMotion() ? 'instant' : 'smooth'
+    });
   }
 
   function renderDeckList(root, cards, showChannel) {
@@ -1460,21 +1522,20 @@ var T1 = {
     }
 
     function stumble() {
-      if (!stage) return;
+      if (!stage || drawPending(stage)) return;
       setStatus(tier === 't1' ? 'Rolling the dice\u2026' : 'Digging deeper\u2026');
-      stage.innerHTML = '<p class="st-status">Loading\u2026</p>';
       var run;
       try { run = runner()(); }
       catch (e) { run = Promise.reject(e); }
-      run.then(function (card) {
+      waitForDraw(stage, run, true).then(function (card) {
         setStatus('');
-        renderCard(stage, card);
+        renderDraw(stage, card);
       }).catch(function () {
         try {
           var fb = ch === 'surprise' ? deckCard(deckFallbackId()) : deckCard(ch);
           if (!fb.u) fb = deckCard('learn');
           setStatus(fallbackNote());
-          renderCard(stage, fb, { embed: false });
+          renderDraw(stage, fb, { embed: false });
         } catch (e) {
           setStatus('The deck is empty somewhere. Try again?');
           stage.innerHTML = '';
@@ -1487,14 +1548,13 @@ var T1 = {
     $all('[data-extra]').forEach(function (x) {
       x.addEventListener('click', function () {
         var kind = x.getAttribute('data-extra');
-        if (!stage) return;
+        if (!stage || drawPending(stage)) return;
         if (kind === 'pool' || kind === 'latest') {
           setStatus(kind === 'pool' ? 'Drawing from the pool\u2026' : 'Fetching the latest\u2026');
-          stage.innerHTML = '<p class="st-status">Loading\u2026</p>';
           var run0 = kind === 'pool' ? poolDraw() : latestCommit();
-          run0.then(function (card) {
+          waitForDraw(stage, run0, true).then(function (card) {
             setStatus('');
-            renderCard(stage, card);
+            renderDraw(stage, card);
           }).catch(function () {
             setStatus('That missed \u2014 try the main button instead.');
             stage.innerHTML = '';
@@ -1502,7 +1562,6 @@ var T1 = {
           return;
         }
         setStatus('Drawing something new\u2026');
-        stage.innerHTML = '<p class="st-status">Loading\u2026</p>';
         var run;
         try {
           if (kind === 'scryfall') run = scryfallCard();
@@ -1527,9 +1586,9 @@ var T1 = {
           else run = floridaServe();
         } catch (e) { run = Promise.reject(e); }
         var bakedKinds = ['stocks', 'apod', 'arxiv', 'xkcd', 'aic', 'guten', 'fruit'];
-        run.then(function (card) {
+        waitForDraw(stage, run, kind !== 'trivia').then(function (card) {
           setStatus('');
-          renderCard(stage, card);
+          renderDraw(stage, card, { deal: kind !== 'trivia' });
           if (card.florida) wireFlorida(stage);
         }).catch(function () {
           try {
@@ -1537,7 +1596,7 @@ var T1 = {
             setStatus(bakedKinds.indexOf(kind) !== -1
               ? 'That shelf is empty \u2014 here is one from the deck instead.'
               : 'That live pull missed \u2014 here is one from the deck instead.');
-            renderCard(stage, fb, { embed: false });
+            renderDraw(stage, fb, { embed: false, deal: kind !== 'trivia' });
           } catch (e) {
             setStatus('That missed \u2014 try the main button instead.');
             stage.innerHTML = '';
@@ -1571,9 +1630,8 @@ var T1 = {
       $all('[data-dark]').forEach(function (x) {
         x.addEventListener('click', function () {
           var kind = x.getAttribute('data-dark');
-          if (!stage) return;
+          if (!stage || drawPending(stage)) return;
           setStatus('Consulting the dark\u2026');
-          stage.innerHTML = '<p class="st-status">Loading\u2026</p>';
           var run;
           try {
             if (kind === 'wiki') run = darkWiki();
@@ -1583,9 +1641,9 @@ var T1 = {
             else if (kind === 'brave' || kind === 'light') run = darkStrike(kind);
             else run = darkTag(kind);
           } catch (e) { run = Promise.reject(e); }
-          run.then(function (card) {
+          waitForDraw(stage, run, true).then(function (card) {
             setStatus('');
-            renderCard(stage, card);
+            renderDraw(stage, card);
           }).catch(function () {
             var fbRun;
             try { fbRun = darkSafeCard(kind === 'brave' || kind === 'horror' ? 'horror' : 'safety'); }
@@ -1596,7 +1654,7 @@ var T1 = {
             }
             fbRun.then(function (fb) {
               setStatus(fallbackNote());
-              renderCard(stage, fb, { embed: false });
+              renderDraw(stage, fb, { embed: false });
             }, function () {
               setStatus('The dark is quiet. Try again?');
               stage.innerHTML = '';
@@ -1604,6 +1662,11 @@ var T1 = {
           });
         });
       });
+    }
+
+    if (stage) {
+      var initialChannel = ch === 'surprise' ? pick(Object.keys(DECKS)) : ch;
+      renderCard(stage, deckCard(initialChannel));
     }
 
     if (deckRoot) {
@@ -1627,15 +1690,18 @@ var T1 = {
   function initHome() {
     var tiles = $('#st-tiles');
     if (tiles) {
-      tiles.innerHTML = CHANNELS.filter(function (c) { return c.id !== 'surprise'; }).map(function (c) {
+      tiles.innerHTML = CHANNELS.map(function (c) {
         var badge;
         if (c.id === 'archive') {
           badge = ARCHIVE_LANES.length + ' lanes \u00b7 live';
         } else {
-          badge = (DECKS[c.id] || []).length + ' finds';
+          var count = c.id === 'surprise' ? Object.keys(DECKS).reduce(function (total, id) {
+            return total + DECKS[id].length;
+          }, 0) : (DECKS[c.id] || []).length;
+          badge = count + ' finds';
         }
         return '<li><a class="st-tile" href="/stumble/' + esc(c.id) + '/">' +
-          '<h2>' + esc(c.name) + '</h2><p>' + esc(c.tile) + '</p>' +
+          '<h2>' + channelIcon(c.id) + esc(c.name) + '</h2><p>' + esc(c.tile) + '</p>' +
           '<span class="st-tile__count" aria-hidden="true">' + badge + '</span></a></li>';
       }).join('');
       var savedN = loadLikes().length;
@@ -1650,17 +1716,18 @@ var T1 = {
     }
     var surpriseBtn = $('#st-surprise');
     var slot = $('#st-next');
+    if (slot) renderCard(slot, deckCard(pick(Object.keys(DECKS))));
     if (surpriseBtn && slot) {
       surpriseBtn.addEventListener('click', function (ev) {
         ev.preventDefault();
-        slot.innerHTML = '<p class="st-status">Rolling the dice\u2026</p>';
+        if (drawPending(slot)) return;
         var run;
         try { run = surpriseT1(); }
         catch (e) { run = Promise.reject(e); }
-        run.then(function (card) {
-          renderCard(slot, card);
+        waitForDraw(slot, run, true).then(function (card) {
+          renderDraw(slot, card);
         }).catch(function () {
-          try { renderCard(slot, deckCard(pick(SURPRISE_ORDER))); }
+          try { renderDraw(slot, deckCard(pick(SURPRISE_ORDER))); }
           catch (e2) { slot.innerHTML = '<p class="st-status">The deck is empty somewhere. Try again?</p>'; }
         });
       });
@@ -1837,6 +1904,25 @@ var T1 = {
     drawList();
   }
 
+  var CHANNEL_GLYPHS = {
+    surprise: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M12 12h.01M16 16h.01"/>',
+    blogs: '<path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/>',
+    code: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/>',
+    play: '<path d="M7 7h10c2 0 3 2 4 5s1 5-1 5c-1 0-3-3-4-3H8c-1 0-3 3-4 3-2 0-2-2-1-5s2-5 4-5Zm0 4h4m-2-2v4m6-2h.01m3 0h.01"/>',
+    learn: '<path d="M9 18h6m-5 3h4M12 3a5 5 0 0 0-3 9c1 .8 1 1.5 1 3h4c0-1.5 0-2.2 1-3a5 5 0 0 0-3-9Z"/>',
+    media: '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2Zm16 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2 2 2 0 0 0 2-2Z"/>',
+    weird: '<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>',
+    dark: '<path d="M21 13.5A9 9 0 1 1 10.5 3 8 8 0 0 0 21 13.5Z"/>',
+    archive: '<path d="M4 8v12h16V8M3 4h18v4H3zm6 8h6"/>'
+  };
+
+  function channelIcon(ch) {
+    return '<svg class="st-channel-icon" data-channel-icon="' + esc(ch) +
+      '" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65"' +
+      ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      CHANNEL_GLYPHS[ch] + '</svg>';
+  }
+
   /* ---------- init ---------- */
   function init() {
     var page = document.body.getAttribute('data-stumble-page');
@@ -1844,7 +1930,14 @@ var T1 = {
     if (page === 'home') initHome();
     else if (page === 'likes') initLikes();
     else if (page === 'browse') initBrowse();
-    else initChannel(page);
+    else {
+      var eyebrow = $('.st-hero .st-eyebrow');
+      if (eyebrow && CHANNEL_GLYPHS[page]) {
+        eyebrow.setAttribute('data-channel-icon', page);
+        eyebrow.insertAdjacentHTML('afterbegin', channelIcon(page));
+      }
+      initChannel(page);
+    }
   }
 
   if (document.readyState === 'loading') {
