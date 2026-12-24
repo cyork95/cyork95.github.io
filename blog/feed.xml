@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>On Not Taking</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=on-not-taking</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=on-not-taking</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A week of small refusals — a prize handed back, a subscription ended, a tool retired, a cart kept to the one thing actually needed — and what they added up to.</description>
+      <category>off-script</category>
+    </item>
+    <item>
       <title>The Day the Doubling Finally Died</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=the-doubling-finally-died</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=the-doubling-finally-died</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=centralia-coal-seam-fire-subterranean-combustion</guid>
       <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
       <description>A geological, legal, and historical analysis of the Centralia coal-seam fire and a comparative study with acute Pennsylvania fossil fuel disasters, from the 1861 Rouseville well fire to the 1975 Philadelphia refinery disaster.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>Structural Engineering Shifts in Real-Time Inference Infrastructure: An Evaluation of TurboQuant and Low-Bit Key-Value Cache Compressions</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=turboquant-low-bit-kv-cache-compression</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=turboquant-low-bit-kv-cache-compression</guid>
-      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
-      <description>An in-depth evaluation of TurboQuant — its mathematical preconditioning under PolarQuant, QJL residual error correction, RaBitQ academic disputes, hardware fast Walsh-Hadamard transform adaptations, and vLLM integration presets.</description>
       <category>conquered</category>
     </item>
   </channel>
