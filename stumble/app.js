@@ -126,8 +126,8 @@
     'weird esoteric interpreter', 'useless machine arduino', 'terminal dashboard'];
   var GH_DEEP = ['brainfuck quine', 'obscure cipher solver', 'single div css art',
     'ascii roguelike engine', 'esolang playground', 'tiny demoscene intro'];
-  /* Weird rotation serves: memes, images, reddit-random, generators, deck. */
-  var WEIRD_ORDER = ['memes', 'images', 'reddit', 'generators', 'deck'];
+  /* Weird rotation serves: memes, images, generators, deck. */
+  var WEIRD_ORDER = ['memes', 'images', 'generators', 'deck'];
   var weirdIdx = Math.floor(Math.random() * WEIRD_ORDER.length);
   var genIdx = Math.floor(Math.random() * 7);
 
@@ -150,7 +150,7 @@
     return card;
   }
 
-  /* ---------- Dark rotation: wiki, podcasts, garnish, reddit, deck ---------- */
+  /* ---------- Dark rotation: wiki, podcasts, garnish, random story, deck ---------- */
   var DARK_WIKI_CATS = ['Category:Internet culture', 'Category:Internet memes', 'Category:Computer security',
     'Category:Cybercrime', 'Category:Paranormal', 'Category:Unexplained disappearances',
     'Category:Ghosts', 'Category:Urban legends', 'Category:Conspiracy theories', 'Category:Horror fiction'];
@@ -165,15 +165,31 @@
     'paranormal', 'serial killers', 'cold cases', 'ghost stories',
     'dark history', 'conspiracy theories', 'haunted places'];
 
-  function darkWiki() {
-    var cat = pick(DARK_WIKI_CATS);
+  function darkWikiMember(category) {
     var url = 'https://en.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=' +
-      encodeURIComponent(cat) + '&cmtype=page&cmlimit=500&format=json&origin=*';
+      encodeURIComponent(category) + '&cmtype=page&cmlimit=500&format=json&origin=*';
     return fetchJSON(url).then(function (d) {
       var ms = (d.query && d.query.categorymembers) || [];
       if (!ms.length) throw new Error('empty category');
-      var m = pick(ms);
-      return fetchJSON('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(m.title));
+      return pick(ms);
+    });
+  }
+
+  function coldCaseCard() {
+    var category = pick(['Unsolved deaths', 'Unidentified decedents']);
+    return darkWikiMember('Category:' + category).then(function (member) {
+      return {
+        id: 't2-dark-coldcase-' + member.pageid, ch: 'dark', t: member.title,
+        b: 'An article chosen at random from Wikipedia’s ' + category.toLowerCase() + ' category.',
+        u: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(member.title.replace(/ /g, '_')),
+        verb: 'Read', src: 'Wikipedia · Tier 2'
+      };
+    });
+  }
+
+  function darkWiki() {
+    return darkWikiMember(pick(DARK_WIKI_CATS)).then(function (member) {
+      return fetchJSON('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(member.title));
     }).then(function (s) {
       if (!s || !s.title) throw new Error('no page');
       var extract = (s.extract || '').split('. ').slice(0, 2).join('. ');
@@ -215,7 +231,7 @@
 
   /* Garnish slot: horror-wiki random pages (link-outs, no fetch). */
   function darkGarnish() {
-    var options = (DARK_LINKS || []).filter(function (c) { return c.id !== 'k-nosleep' && c.id !== 'k-unresolved'; });
+    var options = (DARK_LINKS || []).filter(function (c) { return c.id !== 'k-randomstory'; });
     if (!options.length) throw new Error('no garnish cards');
     var raw = pick(options);
     return Promise.resolve(garnish({ id: raw.id, ch: 'dark', t: raw.t, b: raw.b, u: raw.u, blank: true, g: raw.g || [] }));
@@ -225,13 +241,6 @@
     var raw = DARK_LINKS.find(function (card) { return card.id === id; });
     if (!raw) throw new Error('no dark link');
     return Object.assign({}, raw, { ch: 'dark', blank: true });
-  }
-
-  function darkReddit() {
-    var options = (DARK_LINKS || []).filter(function (c) { return c.id === 'k-nosleep' || c.id === 'k-unresolved'; });
-    if (!options.length) throw new Error('no reddit card');
-    var raw = pick(options);
-    return garnish({ id: raw.id, ch: 'dark', t: raw.t, b: raw.b, u: raw.u, blank: true, g: raw.g || [] });
   }
 
   function darkDeckServe() {
@@ -251,13 +260,15 @@
     if (kind === 'wiki') return darkWiki();
     if (kind === 'podcasts') return darkPodcast();
     if (kind === 'garnish') return Promise.resolve(darkGarnish());
-    if (kind === 'reddit') return Promise.resolve(darkReddit());
+    // Keep the fourth rotation slot while replacing its retired destination.
+    if (kind === 'reddit') return Promise.resolve(darkLink('k-randomstory'));
     return darkDeckServe();
   }
 
   function darkSafeCard(tag) {
-    var id = tag === 'horror' ? 'k-nosleep' : 'd-reportfraud';
-    var pool = tag === 'horror' ? (DARK_LINKS || []) : (DECKS.dark || []);
+    if (tag === 'horror') return Promise.resolve(darkLink('k-randomstory'));
+    var id = 'd-reportfraud';
+    var pool = DECKS.dark || [];
     var found = null;
     pool.forEach(function (c) { if (c.id === id) found = c; });
     if (!found) throw new Error('no safe card');
@@ -543,10 +554,7 @@ var T1 = {
       });
     },
     dark: function () {
-      var found = null;
-      (DARK_LINKS || []).forEach(function (c) { if (c.id === 'k-nosleep') found = c; });
-      if (!found) throw new Error('no nosleep card');
-      return Promise.resolve({ id: found.id, ch: 'dark', t: found.t, b: found.b, u: found.u, blank: true });
+      return Promise.resolve(darkLink('k-randomstory'));
     },
     surprise2: function () {
       var seconds = ['blogs', 'code', 'play', 'learn', 'media', 'weird', 'dark'];
@@ -1180,7 +1188,7 @@ var T1 = {
     });
   }
 
-  /* Weird rotation: memes, images, reddit-random, generators, deck. */
+  /* Weird rotation: memes, images, generators, deck. */
   function imgflipMeme() {
     return fetchJSON('https://api.imgflip.com/get_memes').then(function (data) {
       var memes = (data.data && data.data.memes) || [];
@@ -1222,12 +1230,19 @@ var T1 = {
     });
   }
 
-  function redditCard() {
-    return {
-      id: 't1-weird-reddit', ch: 'weird', t: 'A random subreddit',
-      b: 'Reddit\u2019s own random button, as a link-out. No fetch, no JSON \u2014 the visit is the surprise.',
-      u: 'https://www.reddit.com/r/random', blank: true
-    };
+  function stackExchangeCard() {
+    return fetchJSON('https://api.stackexchange.com/2.3/sites?pagesize=200').then(function (data) {
+      var sites = (data.items || []).filter(function (site) {
+        return site.site_type === 'main_site' && site.name && site.site_url;
+      });
+      if (!sites.length) throw new Error('no Q&A sites');
+      var site = pick(sites);
+      return {
+        id: 't2-weird-stackex-' + site.api_site_parameter, ch: 'weird', t: site.name,
+        b: site.audience || 'A whole Q&A community, chosen at random.',
+        u: site.site_url, blank: true, verb: 'Visit', src: 'Stack Exchange · Tier 2'
+      };
+    });
   }
 
   var GEN = {
@@ -1289,7 +1304,6 @@ var T1 = {
     weirdIdx++;
     if (kind === 'memes') return imgflipMeme();
     if (kind === 'images') return commonsImage();
-    if (kind === 'reddit') return Promise.resolve(redditCard());
     if (kind === 'generators') return Promise.resolve(genCard());
     return Promise.resolve(deckCard('weird'));
   }
@@ -1587,7 +1601,7 @@ var T1 = {
           else if (kind === 'aic') run = aicCard();
           else if (kind === 'guten') run = gutenCard();
           else if (kind === 'fruit') run = fruitCard();
-          else if (kind === 'reddit') run = Promise.resolve(redditCard());
+          else if (kind === 'stackex') run = stackExchangeCard();
           else run = floridaServe();
         } catch (e) { run = Promise.reject(e); }
         var bakedKinds = ['stocks', 'apod', 'arxiv', 'xkcd', 'aic', 'guten', 'fruit'];
@@ -1642,8 +1656,8 @@ var T1 = {
             if (kind === 'wiki') run = darkWiki();
             else if (kind === 'podcasts') run = darkPodcast();
             else if (kind === 'garnish') run = Promise.resolve(darkGarnish());
-            else if (kind === 'reddit') run = Promise.resolve(darkReddit());
-            else if (kind === 'creepypasta' || kind === 'nosleep') run = Promise.resolve(darkLink('k-' + kind));
+            else if (kind === 'coldcases') run = coldCaseCard();
+            else if (kind === 'creepypasta' || kind === 'randomstory') run = Promise.resolve(darkLink('k-' + kind));
             else if (kind === 'brave' || kind === 'light') run = darkStrike(kind);
             else run = darkTag(kind);
           } catch (e) { run = Promise.reject(e); }
@@ -1652,14 +1666,17 @@ var T1 = {
             renderDraw(stage, card);
           }).catch(function () {
             var fbRun;
-            try { fbRun = darkSafeCard(kind === 'brave' || kind === 'horror' ? 'horror' : 'safety'); }
+            try {
+              fbRun = kind === 'coldcases' ? Promise.resolve(deckCard('dark')) :
+                darkSafeCard(kind === 'brave' || kind === 'horror' ? 'horror' : 'safety');
+            }
             catch (e2) {
               setStatus('The dark is quiet. Try again?');
               stage.innerHTML = '';
               return;
             }
             fbRun.then(function (fb) {
-              setStatus(fallbackNote());
+              setStatus(kind === 'coldcases' ? 'That live pull missed — here is one from the deck instead.' : fallbackNote());
               renderDraw(stage, fb, { embed: false });
             }, function () {
               setStatus('The dark is quiet. Try again?');

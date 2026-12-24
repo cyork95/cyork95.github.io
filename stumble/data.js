@@ -436,11 +436,10 @@
     { id: 'g-encrypt', b: 'Encrypt the planet. (Metaphorically. Mostly.)', g: ['music'] }
   ];
 
-  /* Dark link-outs: Reddit vaults + horror-wiki random pages. Kept OUT of
+  /* Dark link-outs: horror wikis and random stories. Kept OUT of
      DECKS so the channel deck stays 13 cards and browse stays deck-only. */
   var DARK_LINKS = [
-    { id: 'k-nosleep', t: 'A random horror story', b: 'Reddit\u2019s own random button, pointed at the horror vault. No fetch, no JSON \u2014 the visit is the surprise.', u: 'https://www.reddit.com/r/nosleep/random/', g: ['horror'] },
-    { id: 'k-unresolved', t: 'A random cold case', b: 'Reddit\u2019s own random button, pointed at the mysteries vault. Same deal: the visit is the draw.', u: 'https://www.reddit.com/r/UnresolvedMysteries/random/', g: ['horror'] },
+    { id: 'k-randomstory', t: 'A random scary story', b: 'Creepypasta.com deals a random tale from its own archive — first-person horror, no Reddit required.', u: 'https://www.creepypasta.com/random/', g: ['horror'] },
     { id: 'k-creepypasta', t: 'A random creepypasta', b: 'The horror-story wiki deals a random page. Lights on.', u: 'https://creepypasta.fandom.com/wiki/Special:Random', g: ['horror'] },
     { id: 'k-residentevil', t: 'A random Resident Evil file', b: 'The Raccoon City archives, dealt at random.', u: 'https://residentevil.fandom.com/wiki/Special:Random', g: ['horror'] },
     { id: 'k-silenthill', t: 'A random Silent Hill record', b: 'The fog deals you a random page.', u: 'https://silenthill.fandom.com/wiki/Special:Random', g: ['horror'] },
