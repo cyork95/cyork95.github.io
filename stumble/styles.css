@@ -54,6 +54,33 @@ body[data-stumble-page] {
   margin: 0 0 0.5rem;
 }
 
+
+[data-channel-icon="surprise"] { --st-channel-tint: #B4A1CA; }
+[data-channel-icon="blogs"] { --st-channel-tint: #C6A18A; }
+[data-channel-icon="code"] { --st-channel-tint: #8CABCF; }
+[data-channel-icon="play"] { --st-channel-tint: #A3B78C; }
+[data-channel-icon="learn"] { --st-channel-tint: #83B7AD; }
+[data-channel-icon="media"] { --st-channel-tint: #C394AE; }
+[data-channel-icon="weird"] { --st-channel-tint: #A49BCB; }
+[data-channel-icon="dark"] { --st-channel-tint: #BB8F9B; }
+[data-channel-icon="archive"] { --st-channel-tint: #A7A9C4; }
+
+.st-eyebrow[data-channel-icon],
+.st-channel-icon {
+  color: var(--st-channel-tint);
+}
+
+[data-theme="light"] .st-eyebrow[data-channel-icon],
+[data-theme="light"] .st-channel-icon {
+  color: color-mix(in srgb, var(--st-channel-tint) 52%, var(--text-primary));
+}
+
+.st-channel-icon {
+  display: inline-block;
+  vertical-align: -0.19em;
+  margin-inline-end: 0.35em;
+}
+
 .st-hero h1 {
   font-family: var(--font-heading);
   font-size: clamp(1.6rem, 4vw, 2.3rem);
@@ -345,6 +372,52 @@ a.st-btn:hover {
   margin: 0.5rem 0 2rem;
 }
 
+
+.st-stage,
+.st-next {
+  position: relative;
+}
+
+.st-shuffle-note {
+  position: absolute;
+  inset-block-start: 1.5rem;
+  inset-inline-start: 1.5rem;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  padding: 0.3rem 0.6rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.st-next .st-shuffle-note {
+  inset-block-start: 2.75rem;
+  inset-inline-start: 2.9rem;
+}
+
+.st-stage > .st-card,
+.st-next > .st-card {
+  transition: opacity 160ms ease, transform 220ms ease-out;
+}
+
+.st-shuffling > .st-card {
+  opacity: 0.25;
+  transform: translateY(3px);
+  pointer-events: none;
+}
+
+@starting-style {
+  .st-card--deal {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.st-stage h3,
+.st-next h3 {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
 .st-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -399,6 +472,10 @@ a.st-btn:hover {
   border-radius: var(--radius-md);
   display: block;
   margin: 0 0 1rem;
+}
+
+.st-card img[hidden] {
+  display: none;
 }
 
 .st-card iframe {
@@ -661,5 +738,10 @@ a.st-btn:hover {
 
   .st-card--pop {
     animation: none;
+  }
+
+  .st-stage > .st-card,
+  .st-next > .st-card {
+    transition: none;
   }
 }
