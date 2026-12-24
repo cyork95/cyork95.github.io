@@ -221,6 +221,12 @@
     return Promise.resolve(garnish({ id: raw.id, ch: 'dark', t: raw.t, b: raw.b, u: raw.u, blank: true, g: raw.g || [] }));
   }
 
+  function darkLink(id) {
+    var raw = DARK_LINKS.find(function (card) { return card.id === id; });
+    if (!raw) throw new Error('no dark link');
+    return Object.assign({}, raw, { ch: 'dark', blank: true });
+  }
+
   function darkReddit() {
     var options = (DARK_LINKS || []).filter(function (c) { return c.id === 'k-nosleep' || c.id === 'k-unresolved'; });
     if (!options.length) throw new Error('no reddit card');
@@ -1581,6 +1587,7 @@ var T1 = {
           else if (kind === 'aic') run = aicCard();
           else if (kind === 'guten') run = gutenCard();
           else if (kind === 'fruit') run = fruitCard();
+          else if (kind === 'reddit') run = Promise.resolve(redditCard());
           else run = floridaServe();
         } catch (e) { run = Promise.reject(e); }
         var bakedKinds = ['stocks', 'apod', 'arxiv', 'xkcd', 'aic', 'guten', 'fruit'];
@@ -1636,6 +1643,7 @@ var T1 = {
             else if (kind === 'podcasts') run = darkPodcast();
             else if (kind === 'garnish') run = Promise.resolve(darkGarnish());
             else if (kind === 'reddit') run = Promise.resolve(darkReddit());
+            else if (kind === 'creepypasta' || kind === 'nosleep') run = Promise.resolve(darkLink('k-' + kind));
             else if (kind === 'brave' || kind === 'light') run = darkStrike(kind);
             else run = darkTag(kind);
           } catch (e) { run = Promise.reject(e); }
