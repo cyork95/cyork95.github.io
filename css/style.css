@@ -2547,3 +2547,98 @@ section {
   }
 }
 
+
+/* Haunted Places tracker */
+.haunted {
+  padding-bottom: 4rem;
+}
+
+.haunted .page-header {
+  padding-block: clamp(2rem, 6vw, 4rem);
+  margin-bottom: 1.75rem;
+}
+
+.haunted__controls {
+  margin-bottom: 1.25rem;
+}
+
+.haunted__filters,
+.haunted__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.haunted__filters {
+  gap: 0.5rem;
+}
+
+.haunted__filters button,
+.haunted__status {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.haunted__filters button[aria-pressed="true"],
+.haunted__filters button:hover,
+.haunted__status:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.haunted__count,
+.haunted__location,
+.haunted__note {
+  color: var(--text-secondary);
+}
+
+.haunted__count {
+  margin-top: 0.75rem;
+}
+
+.haunted__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+}
+
+.haunted__entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.haunted__note {
+  flex: 1;
+}
+
+.haunted__entry[hidden] {
+  display: none;
+}
+
+.haunted__entry h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.haunted__location {
+  font-size: 0.85rem;
+}
+
+.haunted__links {
+  margin-block: 0.85rem;
+}
+
+.haunted__links a {
+  color: var(--accent);
+}
+
+.haunted__status[data-status="visited"] {
+  border-color: var(--accent);
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haunted Places — York Develops</title>
+  <meta name="description" content="A personal collection of haunted places, with notes and links to the stories behind them.">
+  <link rel="canonical" href="https://yorkdevelops.com/haunted/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="haunted.js" defer></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="container haunted">
+    <header class="page-header">
+      <div class="page-header__content">
+        <h1 class="page-header__title">Haunted Places</h1>
+        <p class="page-header__desc">The ones I've found, the ones I want to see, and the ones I've stood in. Every entry links out — the stories live with the people who collect them.</p>
+      </div>
+    </header>
+    <div class="haunted__controls">
+      <div class="haunted__filters" role="group" aria-label="Filter places">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="indiana" aria-pressed="false">Indiana</button>
+        <button type="button" data-filter="want" aria-pressed="false">Want to visit</button>
+        <button type="button" data-filter="visited" aria-pressed="false">Visited</button>
+      </div>
+      <p class="haunted__count" id="haunted-count" role="status"></p>
+    </div>
+    <div class="haunted__grid" id="haunted-grid"></div>
+    <p id="haunted-empty" hidden>No places match this filter.</p>
+    <noscript><p>Enable JavaScript to view the tracker.</p></noscript>
+    <template id="haunted-entry">
+      <article class="card haunted__entry">
+        <p class="haunted__location"></p>
+        <h2></h2>
+        <p class="haunted__note"></p>
+        <div class="haunted__links">
+          <a data-directory target="_blank" rel="noopener noreferrer">Haunted Places ↗</a>
+          <a data-wiki target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>
+        </div>
+        <button class="haunted__status" type="button"></button>
+      </article>
+    </template>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
