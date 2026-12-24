@@ -307,7 +307,6 @@
       { id: 'd-hibp', t: 'Have you been pwned?', b: 'Check whether your email appears in known breaches. Then change things.', u: 'https://haveibeenpwned.com/', g: ['safety'] },
       { id: 'd-deceptive', t: 'The hall of shame', b: 'A gallery of manipulative interfaces, named and screenshotted.', u: 'https://www.deceptive.design/hall-of-shame', g: ['safety'] },
       { id: 'd-reportfraud', t: 'Report the fraud', b: 'Scammed or nearly? The official place to file it and warn others.', u: 'https://reportfraud.ftc.gov/', g: ['safety'] },
-      { id: 'd-pokedex-25', t: 'The original 25: trainers only', b: 'The 25 earliest cards, graded and priced. Pikachu leads; the market decides the rest.', u: 'https://www.pokedex.com/national/025', g: ['safety'] },
       { id: 'd-dyatlov', t: 'Death on Dead Mountain', b: 'Nine hikers, one tent cut from inside, no good explanation.', u: 'https://en.wikipedia.org/wiki/Dyatlov_Pass_incident', g: ['mystery'] },
       { id: 'd-taman', t: 'The Somerton Man', b: 'A body, a coded scrap, no name. Australia\u2019s strangest cold case.', u: 'https://en.wikipedia.org/wiki/Taman_Shud_case', g: ['mystery'] },
       { id: 'd-hinterkaifeck', t: 'Murder at Hinterkaifeck', b: 'A German farmstead, footprints in snow, no killer found.', u: 'https://en.wikipedia.org/wiki/Hinterkaifeck_murders', g: ['mystery'] },
