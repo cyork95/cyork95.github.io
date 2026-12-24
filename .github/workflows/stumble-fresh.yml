@@ -1,0 +1,39 @@
+# Stumble bake (Fresh) — pulls changing content into stumble/baked/.
+# Runs every 6 hours. Per-source gates live in stumble/bake/fresh.mjs so
+# quota-tight sources only spend when their stored data is actually stale.
+# Marketstack is skipped silently when MARKETSTACK_KEY is absent (Cody adds it later).
+name: Stumble bake (fresh)
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Bake fresh pools
+        env:
+          MARKETSTACK_KEY: ${{ secrets.MARKETSTACK_KEY }}
+          NASA_KEY: ${{ secrets.NASA_KEY }}
+        run: node stumble/bake/fresh.mjs
+      - name: Commit baked data if changed
+        run: |
+          if [ -n "$(git status --porcelain stumble/baked/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add stumble/baked/
+            names=$(git status --porcelain stumble/baked/ | awk '{print $2}' | xargs -n1 basename | sort -u | tr '\n' ' ')
+            git commit -m "Stumble bake (fresh): update ${names}"
+            git push
+          else
+            echo "no baked changes"
+          fi

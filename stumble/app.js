@@ -1046,6 +1046,129 @@ var T1 = {
     });
   }
 
+  /* ---------- Bake bundle (Dec 2026): eight stored serves (Tier 3) ----------
+     Each well draws at random from its same-origin stored pool
+     (/stumble/baked/<source>.json, baked by GitHub Actions). Same pattern as
+     the live wells: its own channel button (data-extra); any failure falls
+     back to the channel deck card with a shelf-empty note. */
+  function bakedPool(file) {
+    return fetchJSON('/stumble/baked/' + file).then(function (d) {
+      var items = (d && d.items) || [];
+      if (!items.length) throw new Error('empty pool');
+      return { item: pick(items), baked: (d && d.baked_at) || '' };
+    });
+  }
+
+  function poolDate(iso) {
+    return iso ? friendlyDate(String(iso).slice(0, 10)) : 'unknown date';
+  }
+
+  function stockCard() {
+    return bakedPool('stocks.json').then(function (pool) {
+      var s = pool.item;
+      if (!s.symbol || s.close == null) throw new Error('no stock');
+      return {
+        id: 't3-surprise-stock-' + s.symbol, ch: 'surprise', t: s.symbol,
+        b: (s.name ? s.name + ' ' : '') + 'closed at $' + s.close + ' on ' + friendlyDate(s.date) +
+          ' (end-of-day). Tier 3 \u2014 stored pool, baked ' + poolDate(pool.baked) + '.',
+        u: 'https://marketstack.com/', blank: true, verb: 'Visit',
+        src: 'Marketstack \u00b7 Tier 3'
+      };
+    });
+  }
+
+  function apodCard() {
+    return bakedPool('apod.json').then(function (pool) {
+      var a = pool.item;
+      if (!a.date || !a.image) throw new Error('no apod');
+      return {
+        id: 't3-learn-apod-' + a.date, ch: 'learn', t: a.title || 'Untitled',
+        b: (a.explanation || 'A picture from space.') + ' \u2014 ' + friendlyDate(a.date) +
+          '. Tier 3 \u2014 stored pool, baked ' + poolDate(pool.baked) + '.',
+        img: a.image, u: 'https://science.nasa.gov/apod/archive/',
+        blank: true, verb: 'Visit', src: 'NASA APOD \u00b7 Tier 3'
+      };
+    });
+  }
+
+  function arxivCard() {
+    return bakedPool('arxiv.json').then(function (pool) {
+      var p = pool.item;
+      if (!p.title || !p.url) throw new Error('no paper');
+      return {
+        id: 't3-learn-arxiv-' + p.id, ch: 'learn', t: p.title,
+        b: (p.summary || 'Fresh from the preprint pile.') + ' \u2014 ' + [p.category, p.published].filter(Boolean).join(' \u00b7 ') +
+          '. Tier 3 \u2014 stored pool, baked ' + poolDate(pool.baked) + '.',
+        u: p.url, blank: true, verb: 'Read', src: 'arXiv \u00b7 Tier 3'
+      };
+    });
+  }
+
+  function xkcdCard() {
+    return bakedPool('xkcd.json').then(function (pool) {
+      var c = pool.item;
+      if (!c.img || !c.url) throw new Error('no comic');
+      return {
+        id: 't3-weird-xkcd-' + c.num, ch: 'weird', t: c.title || ('xkcd #' + c.num),
+        b: (c.alt || 'Hover text unavailable in the archive.') +
+          '. Tier 3 \u2014 stored pool, baked ' + poolDate(pool.baked) + '.',
+        img: c.img, u: c.url, blank: true, verb: 'Visit',
+        credit: 'xkcd by Randall Munroe (CC BY-NC 2.5)',
+        src: 'xkcd \u00b7 Tier 3'
+      };
+    });
+  }
+
+  function aicCard() {
+    return bakedPool('aic.json').then(function (pool) {
+      var a = pool.item;
+      if (!a.image || !a.url) throw new Error('no artwork');
+      return {
+        id: 't3-learn-aic-' + a.id, ch: 'learn', t: a.title || 'Untitled',
+        b: [a.artist || 'artist unknown', a.date].filter(Boolean).join(' \u00b7 ') +
+          '. Tier 3 \u2014 stored pool, baked ' + poolDate(pool.baked) + '.',
+        img: a.image, u: a.url, blank: true, verb: 'Visit',
+        credit: 'Via the Art Institute of Chicago',
+        src: 'Art Institute \u00b7 Tier 3'
+      };
+    });
+  }
+
+  function gutenCard() {
+    return bakedPool('gutendex.json').then(function (pool) {
+      var g = pool.item;
+      if (!g.title || !g.url) throw new Error('no book');
+      return {
+        id: 't3-learn-guten-' + g.id, ch: 'learn', t: g.title,
+        b: ((g.authors && g.authors.length ? g.authors.join(', ') : 'author unknown')) +
+          '. Tier 3 \u2014 stored pool, baked ' + poolDate(pool.baked) + '.',
+        img: g.cover, u: g.url, blank: true, verb: 'Read',
+        src: 'Project Gutenberg \u00b7 Tier 3'
+      };
+    });
+  }
+
+  /* PunkAPI well REMOVED Dec 23, 2026 (verify-or-drop): api.punkapi.com/v2 is
+     decommissioned with no working keyless endpoint. See catalogues.mjs note. */
+
+  function fruitCard() {
+    return bakedPool('fruityvice.json').then(function (pool) {
+      var f = pool.item;
+      if (!f.name || !f.nutrition) throw new Error('no fruit');
+      var n = f.nutrition;
+      function g(v, unit) { return (v == null ? '?' : v) + unit; }
+      return {
+        id: 't3-learn-fruit-' + f.name.toLowerCase(), ch: 'learn', t: f.name,
+        b: [(f.family || 'a fruit'),
+          g(n.calories, ' cal') + ', ' + g(n.sugar, 'g sugar') + ', ' + g(n.protein, 'g protein') +
+          ', ' + g(n.carbohydrates, 'g carbs') + ', ' + g(n.fat, 'g fat') + ' per 100g'].join(' \u00b7 ') +
+          '. Tier 3 \u2014 stored pool, baked ' + poolDate(pool.baked) + '.',
+        u: 'https://www.fruityvice.com/', blank: true, verb: 'Visit',
+        src: 'Fruityvice \u00b7 Tier 3'
+      };
+    });
+  }
+
   /* Weird rotation: memes, images, reddit-random, generators, deck. */
   function imgflipMeme() {
     return fetchJSON('https://api.imgflip.com/get_memes').then(function (data) {
@@ -1394,8 +1517,16 @@ var T1 = {
           else if (kind === 'cocktail') run = cocktailCard();
           else if (kind === 'poke') run = pokeCard();
           else if (kind === 'trivia') run = triviaServe();
+          else if (kind === 'stocks') run = stockCard();
+          else if (kind === 'apod') run = apodCard();
+          else if (kind === 'arxiv') run = arxivCard();
+          else if (kind === 'xkcd') run = xkcdCard();
+          else if (kind === 'aic') run = aicCard();
+          else if (kind === 'guten') run = gutenCard();
+          else if (kind === 'fruit') run = fruitCard();
           else run = floridaServe();
         } catch (e) { run = Promise.reject(e); }
+        var bakedKinds = ['stocks', 'apod', 'arxiv', 'xkcd', 'aic', 'guten', 'fruit'];
         run.then(function (card) {
           setStatus('');
           renderCard(stage, card);
@@ -1403,13 +1534,27 @@ var T1 = {
         }).catch(function () {
           try {
             var fb = ch === 'surprise' ? deckCard(deckFallbackId()) : deckCard(ch);
-            setStatus('That live pull missed \u2014 here is one from the deck instead.');
+            setStatus(bakedKinds.indexOf(kind) !== -1
+              ? 'That shelf is empty \u2014 here is one from the deck instead.'
+              : 'That live pull missed \u2014 here is one from the deck instead.');
             renderCard(stage, fb, { embed: false });
           } catch (e) {
             setStatus('That missed \u2014 try the main button instead.');
             stage.innerHTML = '';
           }
         });
+      });
+    });
+
+    // The stocks well has no pool until Cody adds MARKETSTACK_KEY, so its
+    // button hides itself when stocks.json is absent (fallback still covers races).
+    $all('[data-extra]').forEach(function (x) {
+      if (x.getAttribute('data-extra') !== 'stocks') return;
+      var btn = x;
+      fetch('/stumble/baked/stocks.json', { method: 'HEAD' }).then(function (res) {
+        if (!res.ok && btn.parentNode) btn.parentNode.removeChild(btn);
+      }, function () {
+        if (btn.parentNode) btn.parentNode.removeChild(btn);
       });
     });
 
