@@ -1,0 +1,368 @@
+{
+  "chart": "15-horror-movies-by-decade",
+  "slug": "horror-movies-by-decade",
+  "question": "Did horror get better or just more numerous?",
+  "basis": "movies.csv as downloaded: 7,668 films, years 1980-2020 (the Kaggle page text says 6,820 films, 1986-2016 \u2014 the file differs, and the file is what was used). Horror = genre exactly 'Horror' (main genre only), 322 films total. Decade comparison uses 1980s-2010s only (320 films); 2020 is a partial stub (25 films total in the file, 2 of them horror) and is excluded from the decade bars, stated here and in the copy. Scores are the dataset's IMDb user scores; no score or vote filtering was applied. Click/select a decade to see its year-by-year counts and median scores plus its five highest-scored horror films.",
+  "decades": {
+    "1980s": {
+      "films": 95,
+      "median_score": 5.8,
+      "mean_score": 5.808,
+      "median_runtime_min": 92.0,
+      "median_votes": 13000.0,
+      "share_of_all_films_pct": 5.8,
+      "all_genres_median_score": 6.3,
+      "pg13_share_pct": 2.1,
+      "r_share_pct": 86.3,
+      "years": {
+        "1980": {
+          "films": 6,
+          "median_score": 5.9
+        },
+        "1981": {
+          "films": 17,
+          "median_score": 6.1
+        },
+        "1982": {
+          "films": 11,
+          "median_score": 5.7
+        },
+        "1983": {
+          "films": 10,
+          "median_score": 6.1
+        },
+        "1984": {
+          "films": 7,
+          "median_score": 5.9
+        },
+        "1985": {
+          "films": 6,
+          "median_score": 5.4
+        },
+        "1986": {
+          "films": 8,
+          "median_score": 5.8
+        },
+        "1987": {
+          "films": 14,
+          "median_score": 5.95
+        },
+        "1988": {
+          "films": 9,
+          "median_score": 5.6
+        },
+        "1989": {
+          "films": 7,
+          "median_score": 5.2
+        }
+      },
+      "top_films_by_score": [
+        {
+          "name": "The Thing",
+          "year": 1982,
+          "score": 8.1,
+          "votes": 382000,
+          "runtime_min": 109.0
+        },
+        {
+          "name": "A Nightmare on Elm Street",
+          "year": 1984,
+          "score": 7.5,
+          "votes": 212000,
+          "runtime_min": 91.0
+        },
+        {
+          "name": "The Evil Dead",
+          "year": 1981,
+          "score": 7.5,
+          "votes": 192000,
+          "runtime_min": 85.0
+        },
+        {
+          "name": "Poltergeist",
+          "year": 1982,
+          "score": 7.3,
+          "votes": 148000,
+          "runtime_min": 114.0
+        },
+        {
+          "name": "Angel Heart",
+          "year": 1987,
+          "score": 7.3,
+          "votes": 83000,
+          "runtime_min": 113.0
+        }
+      ]
+    },
+    "1990s": {
+      "films": 53,
+      "median_score": 5.7,
+      "mean_score": 5.583,
+      "median_runtime_min": 97.0,
+      "median_votes": 21000.0,
+      "share_of_all_films_pct": 2.6,
+      "all_genres_median_score": 6.5,
+      "pg13_share_pct": 3.8,
+      "r_share_pct": 94.3,
+      "years": {
+        "1990": {
+          "films": 8,
+          "median_score": 5.5
+        },
+        "1991": {
+          "films": 4,
+          "median_score": 5.4
+        },
+        "1992": {
+          "films": 5,
+          "median_score": 5.5
+        },
+        "1993": {
+          "films": 5,
+          "median_score": 5.9
+        },
+        "1994": {
+          "films": 2,
+          "median_score": 5.3
+        },
+        "1995": {
+          "films": 6,
+          "median_score": 5.5
+        },
+        "1996": {
+          "films": 4,
+          "median_score": 5.45
+        },
+        "1997": {
+          "films": 5,
+          "median_score": 6.0
+        },
+        "1998": {
+          "films": 8,
+          "median_score": 5.5
+        },
+        "1999": {
+          "films": 6,
+          "median_score": 6.35
+        }
+      },
+      "top_films_by_score": [
+        {
+          "name": "Dracula",
+          "year": 1992,
+          "score": 7.4,
+          "votes": 199000,
+          "runtime_min": 128.0
+        },
+        {
+          "name": "Scream",
+          "year": 1996,
+          "score": 7.3,
+          "votes": 295000,
+          "runtime_min": 111.0
+        },
+        {
+          "name": "Stir of Echoes",
+          "year": 1999,
+          "score": 7.0,
+          "votes": 77000,
+          "runtime_min": 99.0
+        },
+        {
+          "name": "Night of the Living Dead",
+          "year": 1990,
+          "score": 6.9,
+          "votes": 40000,
+          "runtime_min": 92.0
+        },
+        {
+          "name": "eXistenZ",
+          "year": 1999,
+          "score": 6.8,
+          "votes": 96000,
+          "runtime_min": 97.0
+        }
+      ]
+    },
+    "2000s": {
+      "films": 81,
+      "median_score": 6.0,
+      "mean_score": 5.816,
+      "median_runtime_min": 95.0,
+      "median_votes": 75000.0,
+      "share_of_all_films_pct": 4.0,
+      "all_genres_median_score": 6.5,
+      "pg13_share_pct": 21.0,
+      "r_share_pct": 79.0,
+      "years": {
+        "2000": {
+          "films": 4,
+          "median_score": 5.25
+        },
+        "2001": {
+          "films": 7,
+          "median_score": 6.4
+        },
+        "2002": {
+          "films": 6,
+          "median_score": 5.55
+        },
+        "2003": {
+          "films": 7,
+          "median_score": 6.1
+        },
+        "2004": {
+          "films": 4,
+          "median_score": 6.45
+        },
+        "2005": {
+          "films": 10,
+          "median_score": 5.95
+        },
+        "2006": {
+          "films": 10,
+          "median_score": 5.25
+        },
+        "2007": {
+          "films": 10,
+          "median_score": 6.2
+        },
+        "2008": {
+          "films": 9,
+          "median_score": 6.0
+        },
+        "2009": {
+          "films": 14,
+          "median_score": 6.1
+        }
+      },
+      "top_films_by_score": [
+        {
+          "name": "Saw",
+          "year": 2004,
+          "score": 7.6,
+          "votes": 391000,
+          "runtime_min": 103.0
+        },
+        {
+          "name": "The Others",
+          "year": 2001,
+          "score": 7.6,
+          "votes": 346000,
+          "runtime_min": 104.0
+        },
+        {
+          "name": "Timecrimes",
+          "year": 2007,
+          "score": 7.2,
+          "votes": 60000,
+          "runtime_min": 92.0
+        },
+        {
+          "name": "The Ring",
+          "year": 2002,
+          "score": 7.1,
+          "votes": 328000,
+          "runtime_min": 115.0
+        },
+        {
+          "name": "The Mist",
+          "year": 2007,
+          "score": 7.1,
+          "votes": 287000,
+          "runtime_min": 126.0
+        }
+      ]
+    },
+    "2010s": {
+      "films": 91,
+      "median_score": 5.9,
+      "mean_score": 5.756,
+      "median_runtime_min": 95.0,
+      "median_votes": 50000.0,
+      "share_of_all_films_pct": 4.5,
+      "all_genres_median_score": 6.5,
+      "pg13_share_pct": 25.3,
+      "r_share_pct": 65.9,
+      "years": {
+        "2010": {
+          "films": 9,
+          "median_score": 6.0
+        },
+        "2011": {
+          "films": 7,
+          "median_score": 6.1
+        },
+        "2012": {
+          "films": 12,
+          "median_score": 5.75
+        },
+        "2013": {
+          "films": 9,
+          "median_score": 6.3
+        },
+        "2014": {
+          "films": 9,
+          "median_score": 5.7
+        },
+        "2015": {
+          "films": 9,
+          "median_score": 5.9
+        },
+        "2016": {
+          "films": 11,
+          "median_score": 5.9
+        },
+        "2017": {
+          "films": 8,
+          "median_score": 6.45
+        },
+        "2018": {
+          "films": 10,
+          "median_score": 5.4
+        },
+        "2019": {
+          "films": 7,
+          "median_score": 5.7
+        }
+      },
+      "top_films_by_score": [
+        {
+          "name": "Get Out",
+          "year": 2017,
+          "score": 7.7,
+          "votes": 517000,
+          "runtime_min": 104.0
+        },
+        {
+          "name": "The Conjuring",
+          "year": 2013,
+          "score": 7.5,
+          "votes": 464000,
+          "runtime_min": 112.0
+        },
+        {
+          "name": "It",
+          "year": 2017,
+          "score": 7.3,
+          "votes": 478000,
+          "runtime_min": 135.0
+        },
+        {
+          "name": "Split",
+          "year": 2016,
+          "score": 7.3,
+          "votes": 446000,
+          "runtime_min": 117.0
+        },
+        {
+          "name": "The Conjuring 2",
+          "year": 2016,
+          "score": 7.3,
+          "votes": 242000,
+          "runtime_min": 134.0
+        }
+      ]
+    }
+  }
+}

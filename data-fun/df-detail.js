@@ -75,10 +75,10 @@
     });
   }
 
-  /* Vertical bars. items: [{label, value, title, cls}]. opts: {unit, onSelect, selected} */
+  /* Vertical bars. items: [{label, value, title, cls}]. opts: {unit, onSelect, selected, secondary} */
   function barV(mount, items, opts) {
     opts = opts || {};
-    var W = 640, H = 360, pad = { l: 52, r: 12, t: 12, b: 56 };
+    var W = 640, H = 360, pad = { l: 52, r: opts.secondary ? 44 : 12, t: 12, b: 56 };
     var f = frame(mount, W, H, pad);
     var vals = items.map(function (d) { return d.value; }).concat([0]);
     var lo = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
@@ -105,6 +105,34 @@
       var info = d.label + ': ' + fmt(d.value) + (opts.unit ? ' ' + opts.unit : '') + (d.title ? '. ' + d.title : '');
       activate(g, info, function () { opts.onSelect(i); });
     });
+    if (opts.secondary) {
+      var secondary = opts.secondary;
+      var overlay = el('g', { 'pointer-events': 'none' });
+      var points = secondary.values.map(function (value, i) {
+        return [pad.l + step * (i + 0.5), pad.t + f.ih * (1 - value / secondary.max)];
+      });
+      var line = points.map(function (p) { return p.join(','); }).join(' ');
+      items.forEach(function (item, i) {
+        overlay.appendChild(el('text', {
+          x: points[i][0], y: yOf(item.value) + 16, 'text-anchor': 'middle',
+          style: 'fill: #0D1117; font-weight: 700'
+        }, fmt(item.value)));
+      });
+      overlay.appendChild(el('polyline', { points: line, fill: 'none', stroke: '#E6EDF3', 'stroke-width': 2.5 }));
+      points.forEach(function (p, i) {
+        overlay.appendChild(el('circle', { cx: p[0], cy: p[1], r: 4, fill: '#E6EDF3' }));
+        overlay.appendChild(el('text', {
+          x: p[0], y: p[1] - 10, 'text-anchor': 'middle',
+          stroke: '#1C2128', 'stroke-width': 3, 'paint-order': 'stroke'
+        }, secondary.values[i].toFixed(1)));
+      });
+      var right = W - pad.r;
+      overlay.appendChild(el('line', { x1: right, x2: right, y1: pad.t, y2: y0, class: 'dfd-axis' }));
+      [0, secondary.max / 2, secondary.max].forEach(function (value) {
+        overlay.appendChild(el('text', { x: right + 6, y: pad.t + f.ih * (1 - value / secondary.max) + 4 }, value));
+      });
+      f.svg.appendChild(overlay);
+    }
     return f.svg;
   }
 

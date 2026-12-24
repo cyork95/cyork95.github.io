@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horror Movies by Decade &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Did horror get better or just more numerous?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/horror-movies-by-decade/" />
+  <meta property="og:title" content="Horror Movies by Decade &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Did horror get better or just more numerous?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/horror-movies-by-decade/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Horror Movies by Decade</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> Did horror get better or just more numerous?</p>
+      <section class="dfd-chart" aria-label="Horror film counts and median IMDb scores by decade">
+        <h2>Horror film counts and median IMDb scores by decade</h2>
+        <p class="dfd-chart__sub">Bars show film counts (left axis), with the 2000s in amber. The line shows median IMDb scores out of 10 (right axis). Click a bar or select a decade to see its breakdown.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/15-horror-movies-by-decade.png" alt="Horror film counts and median IMDb scores for the 1980s through the 2010s" width="2400" height="1350" />
+        </div>
+        <div id="dfd-main"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+        <div id="dfd-detail" aria-live="polite"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;Movie Industry&quot; (Kaggle) by Daniel Grijalva is a scrape of IMDb covering films across genres, with genre, year, IMDb user score, votes, runtime, rating, budget, and gross for each film. The Kaggle page text describes 6,820 movies from 1986–2016, but the file as downloaded on 2026-12-24 actually contains 7,668 films spanning 1980–2020 — every figure on this page comes from the file as downloaded, not the page description. Of those 7,668 films, 322 carry the main genre &quot;Horror.&quot;</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>Films were filtered to <code>genre = &quot;Horror&quot;</code> and grouped by decade of <code>year</code>. The chart compares the four complete decades, 1980s–2010s (320 horror films): bars show the film count per decade and the line shows the median IMDb <code>score</code>. The drilldown (<code>horror-movies-by-decade.json</code>) gives, for each of those four decades: film count, median and mean score, median runtime, median votes, horror&#x27;s share of all films that decade, the all-genres median score, the PG-13 and R rating shares, a year-by-year breakdown of counts and median scores, and the decade&#x27;s five highest-scored horror films. 2020 is excluded from the decade comparison: the file holds only 25 films for 2020 in total, 2 of them horror, so it is a partial stub year, not a decade.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Horror&#x27;s median score barely moved in 40 years:</strong> 5.8 in the 1980s, 5.7 in the 1990s, 6.0 in the 2000s, and 5.9 in the 2010s. The 2000s are the peak, but by only two-tenths of a point over the 1980s.</li>
+<li><strong>The count story is a dip and a rebound, not a boom:</strong> 95 horror films in the 1980s, down to just 53 in the 1990s, then back up to 81 in the 2000s and 91 in the 2010s. Horror&#x27;s share of all films in the dataset follows the same arc: 5.8% → 2.6% → 4.0% → 4.5%.</li>
+<li><strong>Horror scores below movies generally in every decade:</strong> the all-genres median sits at 6.3–6.5 in each decade, while horror&#x27;s median never breaks 6.0.</li>
+<li><strong>The audience grew even when the scores didn&#x27;t:</strong> median votes per horror film rose from 13,000 in the 1980s to 75,000 in the 2000s (50,000 in the 2010s) — far more people rating the typical horror film, without the typical score rising with them.</li>
+<li><strong>Horror got tamer on paper:</strong> PG-13 horror was almost nonexistent in the 1980s (2.1% of horror films) and the 1990s (3.8%), then jumped to 21.0% in the 2000s and 25.3% in the 2010s, while the R share fell from 86.3% to 65.9%.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>The dataset&#x27;s own description does not match its file:</strong> the Kaggle page says 6,820 movies, 1986–2016; the downloaded file has 7,668 rows spanning 1980–2020. This page labels the real range and uses the file throughout.</li>
+<li><strong>2020 is a stub, not a finding:</strong> only 25 films (2 horror) appear for 2020, so it is excluded from the decade comparison rather than charted as a collapse.</li>
+<li><strong><code>genre</code> is main genre only:</strong> horror hybrids filed under Thriller, Drama, or another main genre are not counted as horror here, so counts understate horror-adjacent filmmaking.</li>
+<li><strong>Counts are &quot;in this dataset,&quot; not industry totals:</strong> the per-year selection method is not documented on the dataset page, so the 1990s dip describes this sample, not a verified industry-wide slump.</li>
+<li><strong>Scores are IMDb user scores as scraped</strong>, a popularity-weighted audience measure, not critical consensus; older films have had decades longer to accumulate votes, which is part of why vote medians are not directly comparable across decades.</li>
+<li><strong><code>budget</code> uses 0 for missing in this dataset</strong> — no budget figures are used on this page for that reason.</li>
+</ul>
+</section>
+<section class="dfd-credit" aria-label="Dataset credit">
+<h2>Credit</h2>
+<p>Credit: &quot;Movie Industry&quot; by Daniel Grijalva — Kaggle: <a href="https://www.kaggle.com/datasets/danielgrijalvas/movies">https://www.kaggle.com/datasets/danielgrijalvas/movies</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Upstream source: IMDb (data scraped from IMDb, as the dataset page acknowledges); this page uses aggregate statistics only. Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+</section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/indiana-tornado-risk/">&larr; Indiana Tornado Risk</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+
+  function showDecade(detail, name, decade) {
+    DFD.panel(detail, name, [
+      ['Horror films', DFD.fmt(decade.films)],
+      ['Median IMDb score', decade.median_score.toFixed(1)],
+      ['Mean IMDb score', decade.mean_score.toFixed(3)],
+      ['Median runtime', DFD.fmt(decade.median_runtime_min) + ' min'],
+      ['Median votes', DFD.fmt(decade.median_votes)],
+      ['Share of all films', decade.share_of_all_films_pct.toFixed(1) + '%'],
+      ['All-genres median IMDb score', decade.all_genres_median_score.toFixed(1)],
+      ['PG-13 share', decade.pg13_share_pct.toFixed(1) + '%'],
+      ['R share', decade.r_share_pct.toFixed(1) + '%']
+    ]);
+    DFD.panelAppend(detail, 'Year by year', Object.entries(decade.years).map(function (entry) {
+      var year = entry[1];
+      return [entry[0], year.films + ' films · median IMDb ' + DFD.fmt(year.median_score, 2)];
+    }));
+    DFD.panelAppend(detail, 'Five highest-scored horror films', decade.top_films_by_score.map(function (film) {
+      return [film.name + ' (' + film.year + ')', 'IMDb ' + film.score.toFixed(1) +
+        ' · ' + DFD.fmt(film.votes) + ' votes · ' + DFD.fmt(film.runtime_min) + ' min'];
+    }));
+  }
+
+  fetch('data.json').then(function (response) {
+    if (!response.ok) throw new Error('Data unavailable');
+    return response.json();
+  }).then(function (data) {
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var names = Object.keys(data.decades);
+    var items = names.map(function (name) {
+      var decade = data.decades[name];
+      return {
+        label: name, value: decade.films, cls: name === '2000s' ? 'alt' : '',
+        title: 'Median IMDb score ' + decade.median_score.toFixed(1)
+      };
+    });
+    var scores = names.map(function (name) { return data.decades[name].median_score; });
+
+    function selectDecade(name) {
+      DFD.clear(detail);
+      if (name) showDecade(detail, name, data.decades[name]);
+      select.set(name);
+      main.querySelectorAll('.dfd-bar').forEach(function (bar, index) {
+        var selected = names[index] === name;
+        bar.classList.toggle('dfd-bar--sel', selected);
+        bar.setAttribute('aria-pressed', selected);
+      });
+    }
+
+    var select = DFD.select(controls, 'Decade:', [{ value: '', text: 'Choose a decade…' }].concat(
+      names.map(function (name) { return { value: name, text: name }; })
+    ), selectDecade, 'dfd-sel');
+    DFD.reset(controls, 'Show all decades', function () { selectDecade(''); });
+    var chart = DFD.barV(main, items, {
+      unit: 'films', secondary: { values: scores, max: 10 },
+      onSelect: function (index) { selectDecade(names[index]); }
+    });
+    chart.setAttribute('role', 'group');
+    chart.setAttribute('aria-label', 'Select a decade by film count and median IMDb score');
+    selectDecade('');
+    document.getElementById('dfd-poster').hidden = true;
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>
