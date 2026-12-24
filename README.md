@@ -10,7 +10,7 @@ Live at **[yorkdevelops.com](https://yorkdevelops.com)**
 
 Pure HTML/CSS/JS. No frameworks, no build tools, no npm. Zero dependencies — open any file in a browser or deploy directly to GitHub Pages.
 
-- **Fonts**: Google Fonts (Space Grotesk, Inter, JetBrains Mono) — loaded via CDN
+- **Fonts**: Space Grotesk, Inter, and JetBrains Mono — self-hosted Latin WOFF2 files and licenses in `fonts/`
 - **Icons**: Inline SVG and Unicode — no icon libraries
 - **Analytics**: None. No tracking, no cookies.
 
