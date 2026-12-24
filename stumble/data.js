@@ -312,6 +312,7 @@
       { id: 'd-hinterkaifeck', t: 'Murder at Hinterkaifeck', b: 'A German farmstead, footprints in snow, no killer found.', u: 'https://en.wikipedia.org/wiki/Hinterkaifeck_murders', g: ['mystery'] },
       { id: 'd-villisca', t: 'The Villisca axe murders', b: 'Eight victims, one Iowa house, a century without answers.', u: 'https://en.wikipedia.org/wiki/Villisca_axe_murders', g: ['mystery'] },
       { id: 'd-enfield', t: 'The Enfield poltergeist', b: 'Knocks, voices, flying furniture in 1970s London.', u: 'https://en.wikipedia.org/wiki/Enfield_poltergeist', g: ['mystery'] },
+      { id: 'd-hauntedplaces', t: 'Haunted Places', b: 'A map of haunted houses, asylums, and cemeteries across America, rated by the people who have been. Pick a state and go digging.', u: 'https://www.hauntedplaces.org/', g: ['horror'] },
       { id: 'd-borley', t: 'The most haunted house', b: 'Borley Rectory: writing on walls and a nun\u2019s ghost.', u: 'https://en.wikipedia.org/wiki/Borley_Rectory', g: ['mystery'] },
       { id: 'd-sodder', t: 'Five children, gone in smoke', b: 'A Christmas fire, no remains, decades of sightings.', u: 'https://en.wikipedia.org/wiki/Sodder_children_disappearance', g: ['mystery'] },
       { id: 'd-dbcooper', t: 'The man who jumped', b: 'He ransomed a plane, parachuted out, and vanished forever.', u: 'https://en.wikipedia.org/wiki/D._B._Cooper', g: ['mystery'] },
