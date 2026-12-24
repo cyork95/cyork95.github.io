@@ -1128,12 +1128,11 @@ var T1 = {
     return bakedPool('aic.json').then(function (pool) {
       var a = pool.item;
       if (!a.image || !a.url) throw new Error('no artwork');
-      // Request the IIIF server's CORS-enabled image without browser credentials.
       return {
         id: 't3-learn-aic-' + a.id, ch: 'learn', t: a.title || 'Untitled',
         b: [a.artist || 'artist unknown', a.date].filter(Boolean).join(' \u00b7 ') +
           '. Tier 3 \u2014 stored pool, baked ' + poolDate(pool.baked) + '.',
-        img: a.image, imageCORS: true, u: a.url, blank: true, verb: 'Visit',
+        img: a.image, hideImageOnError: true, u: a.url, blank: true, verb: 'Visit',
         credit: 'Via the Art Institute of Chicago',
         src: 'Art Institute \u00b7 Tier 3'
       };
@@ -1352,9 +1351,8 @@ var T1 = {
     var liked = isLiked(card.id);
     var media = '';
     if (card.img) {
-      media = '<img' + (card.imageCORS ? ' crossorigin="anonymous"' : '') +
-        ' src="' + esc(card.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"' +
-        (card.imageCORS ? ' onerror="this.hidden=true"' : ' onerror="this.remove()"') + ' />';
+      media = '<img src="' + esc(card.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"' +
+        (card.hideImageOnError ? ' onerror="this.hidden=true"' : ' onerror="this.remove()"') + ' />';
     } else if (card.embed && opts.embed !== false) {
       media = '<iframe src="' + esc(card.embed) + '" title="' + esc(card.embedTitle || card.t) +
         '" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>';
