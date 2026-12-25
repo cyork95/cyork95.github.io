@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Low-Carb Foods by Category &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Which food categories are naturally low-carb?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/low-carb-foods-by-category/" />
+  <meta property="og:title" content="Low-Carb Foods by Category &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Which food categories are naturally low-carb?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/low-carb-foods-by-category/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Low-Carb Foods by Category</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> Which food categories are naturally low-carb?</p>
+      <section class="dfd-chart" aria-label="Median net carbs per 100 g by food category">
+        <h2>Median net carbs per 100 g, by food category</h2>
+        <p class="dfd-chart__sub">Bars show median net carbs per 100 g for the 20 categories with at least 8 foods reporting both carbohydrate and fiber. Click a bar or select a category to see its medians and five lowest-net-carb example foods.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/16-low-carb-foods-by-category.png" alt="Median net carbs by food category chart" width="2400" height="1350" />
+        </div>
+        <div id="dfd-main"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+        <div id="dfd-detail" aria-live="polite"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;USDA Foods and Nutrients Sample&quot; (Kaggle) by JakeMakesGames is a free 2,000-food sample of a cleaned snapshot of USDA FoodData Central: 350 Foundation foods, 350 SR Legacy foods, 350 Survey (FNDDS) foods, and 950 Branded foods, each with up to 39 key nutrients per 100 g (per 100 ml for some branded liquids). The upstream source is USDA FoodData Central (U.S. Department of Agriculture, Agricultural Research Service), source release dated 2026-10-29. The dataset page is explicit that this sample is deliberately oversampled toward reference and survey foods, so it is not a representative slice of the food supply — and that it is not for medical, clinical, or dietetic advice. Nothing on this page is dietetic advice either; it is a description of this sample.</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>The sample&#x27;s four data types use three different category systems, and the dataset page itself notes the category systems are not harmonized. So the category comparison uses only the 700 Foundation and SR Legacy foods, which share the single &quot;USDA SR food group&quot; system (25 categories). Net carbs are computed as carbohydrate − fiber, per 100 g, and only for foods that report BOTH values — 485 of the 700. A missing value is never treated as zero. Every median for a category is computed on that same both-values subset, so the carbohydrate and net-carb medians are directly comparable. The chart shows the 20 categories with at least 8 foods reporting both values, ranked by median net carbs. The drilldown (<code>low-carb-foods-by-category.json</code>) carries all 25 categories: foods in the sample, foods with both values, median carbohydrate, net carbs, protein, fiber, and sugars, the share of foods at or below 5 g net carbs, and each category&#x27;s five lowest-net-carb example foods.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Meat sits at zero, and fish nearly does:</strong> beef, lamb/veal/game, pork, and poultry all have a median of 0.0 g net carbs per 100 g, and finfish and shellfish sit at 0.02 g. Every food in those five categories that reports both values is at or below 5 g net carbs.</li>
+<li><strong>Vegetables are the only other naturally low-carb category:</strong> a median of 3.88 g net carbs across 76 foods — the largest category in the comparison — with 60.5% of its foods at or below 5 g. The next categories up are sausages and luncheon meats (5.21 g), beverages (5.42 g), soups/sauces/gravies (5.94 g), and dairy and egg products (7.48 g).</li>
+<li><strong>Fiber does real work in the middle of the table:</strong> nut and seed products drop from a 22.64 g median total carbohydrate to 14.02 g net, and legumes from 21.2 g to 16.71 g — the two biggest fiber discounts among the charted categories.</li>
+<li><strong>Fruit is not low-carb, fiber notwithstanding:</strong> fruits and fruit juices sit at 12.2 g net, and only 3.8% of their foods come in at or below 5 g.</li>
+<li><strong>The top of the table is in a different world:</strong> cereal grains and pasta (69.71 g), sweets (67.36 g), breakfast cereals (62.8 g), and snacks (61.65 g) — and there is a wide empty gap between fast foods (20.91 g) and baked products (49.79 g), with no charted category in between.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>This is a 2,000-food sample, deliberately unrepresentative:</strong> it oversamples Foundation, SR Legacy, and Survey foods (350 each) against 950 Branded foods, and the category chart narrows further to the 700 Foundation/SR Legacy foods, of which 485 report both carbohydrate and fiber. Medians describe this sample, not the US food supply.</li>
+<li><strong>Missing is not zero:</strong> nutrient coverage is incomplete in the sample, especially fiber — only 16 of 58 Dairy and Egg Products foods and 8 of 24 Finfish and Shellfish Products foods report both carbohydrate and fiber, so those medians rest on the reporting subset, not the whole category.</li>
+<li><strong>Five categories are excluded from the chart for small counts</strong> — Spices and Herbs (1 food with both values), Meals/Entrees/Side Dishes (3), American Indian/Alaska Native Foods (5), Restaurant Foods (5), and Fats and Oils (7). They appear in the drilldown with their counts stated; their medians should be read as resting on very few foods. (Fats and Oils, at 0.75 g on 7 foods, would otherwise sit near the top of the low-carb end.)</li>
+<li><strong>Branded and Survey foods are excluded from the category comparison entirely,</strong> because their category systems (Branded GDSN/Label Insight and WWEIA) are not harmonized with the SR food groups — mixing them would compare labels, not foods.</li>
+<li><strong>Per-100 g values are not servings:</strong> a category can look low per 100 g and still contribute meaningful carbs at real portion sizes, and vice versa. This page makes no dietetic recommendation.</li>
+</ul>
+</section>
+<section class="dfd-credit" aria-label="Dataset credit">
+<h2>Credit</h2>
+<p>Credit: &quot;USDA Foods and Nutrients Sample&quot; by JakeMakesGames — Kaggle: <a href="https://www.kaggle.com/datasets/jakemakesgames/usda-foods-and-nutrients-sample">https://www.kaggle.com/datasets/jakemakesgames/usda-foods-and-nutrients-sample</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Upstream source: USDA FoodData Central (U.S. Department of Agriculture, Agricultural Research Service; source release dated 2026-10-29), as the dataset page requests be cited. The sample is a modified, reformatted excerpt and is not an official USDA product. Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+</section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/horror-movies-by-decade/">&larr; Horror Movies by Decade</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+
+  var SHORT = {
+    'Beef Products': 'Beef',
+    'Lamb, Veal, and Game Products': 'Lamb/veal/game',
+    'Pork Products': 'Pork',
+    'Poultry Products': 'Poultry',
+    'Finfish and Shellfish Products': 'Finfish/shellfish',
+    'Vegetables and Vegetable Products': 'Vegetables',
+    'Sausages and Luncheon Meats': 'Sausages',
+    'Beverages': 'Beverages',
+    'Soups, Sauces, and Gravies': 'Soups/sauces',
+    'Dairy and Egg Products': 'Dairy & eggs',
+    'Fruits and Fruit Juices': 'Fruit',
+    'Baby Foods': 'Baby foods',
+    'Nut and Seed Products': 'Nuts & seeds',
+    'Legumes and Legume Products': 'Legumes',
+    'Fast Foods': 'Fast foods',
+    'Baked Products': 'Baked goods',
+    'Snacks': 'Snacks',
+    'Breakfast Cereals': 'Breakfast cereals',
+    'Sweets': 'Sweets',
+    'Cereal Grains and Pasta': 'Grains & pasta'
+  };
+
+  function showCategory(detail, name, c) {
+    DFD.panel(detail, name, [
+      ['Foods in sample', DFD.fmt(c.foods_in_sample) + ' (' + DFD.fmt(c.foods_with_carb_and_fiber) + ' report both carbohydrate and fiber)'],
+      ['Median carbohydrate', c.median_carbohydrate_g_per_100g.toFixed(2) + ' g per 100 g'],
+      ['Median net carbs', c.median_net_carbs_g_per_100g.toFixed(2) + ' g per 100 g'],
+      ['Median protein', c.median_protein_g_per_100g.toFixed(2) + ' g per 100 g'],
+      ['Median fiber', c.median_fiber_g_per_100g.toFixed(2) + ' g per 100 g'],
+      ['Median sugars', c.median_sugars_g_per_100g.toFixed(2) + ' g per 100 g'],
+      ['Share of foods at or below 5 g net carbs', c.share_foods_net_carbs_at_or_below_5g_pct.toFixed(1) + '%']
+    ]);
+    DFD.panelAppend(detail, (c.lowest_net_carb_foods.length === 5 ? 'Five' : String(c.lowest_net_carb_foods.length)) + ' lowest-net-carb example foods', c.lowest_net_carb_foods.map(function (f) {
+      return [f.description, 'Net carbs ' + f.net_carbs_g_per_100g.toFixed(2) + ' g per 100 g · carbohydrate ' +
+        f.carbohydrate_g_per_100g.toFixed(2) + ' g · fiber ' + f.fiber_g_per_100g.toFixed(2) + ' g · protein ' +
+        f.protein_g_per_100g.toFixed(2) + ' g'];
+    }));
+    if (c.foods_with_carb_and_fiber < 8) {
+      DFD.note(detail, 'Fewer than 8 foods report both values — treat this median as resting on very few foods.');
+    }
+  }
+
+  fetch('data.json').then(function (response) {
+    if (!response.ok) throw new Error('Data unavailable');
+    return response.json();
+  }).then(function (data) {
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var names = Object.keys(data.categories);
+    var charted = names.filter(function (name) {
+      return data.categories[name].foods_with_carb_and_fiber >= 8;
+    }).sort(function (a, b) {
+      var diff = data.categories[a].median_net_carbs_g_per_100g - data.categories[b].median_net_carbs_g_per_100g;
+      return diff !== 0 ? diff : (a < b ? -1 : (a > b ? 1 : 0));
+    });
+
+    function draw(selected) {
+      var chart = DFD.barH(main, charted.map(function (name, i) {
+        return {
+          label: SHORT[name] || name,
+          value: data.categories[name].median_net_carbs_g_per_100g,
+          cls: i === 0 ? 'alt' : '',
+          title: name + ': median net carbs ' + data.categories[name].median_net_carbs_g_per_100g.toFixed(2) + ' g per 100 g'
+        };
+      }), { unit: 'g net carbs/100 g', selected: selected, onSelect: function (index) { selectCharted(charted[index]); } });
+      chart.setAttribute('role', 'group');
+      chart.setAttribute('aria-label', 'Select a category by median net carbs');
+    }
+
+    function selectCharted(name) {
+      var index = charted.indexOf(name);
+      DFD.clear(detail);
+      showCategory(detail, name, data.categories[name]);
+      select.set(name);
+      main.querySelectorAll('.dfd-bar').forEach(function (bar, i) {
+        var selected = i === index;
+        bar.classList.toggle('dfd-bar--sel', selected);
+        bar.setAttribute('aria-pressed', selected);
+      });
+    }
+
+    function selectAny(name) {
+      DFD.clear(detail);
+      showCategory(detail, name, data.categories[name]);
+      select.set(name);
+      draw(charted.indexOf(name));
+    }
+
+    var select = DFD.select(controls, 'Category:', [{ value: '', text: 'Choose a category…' }].concat(
+      names.map(function (name) { return { value: name, text: name }; })
+    ), function (value) { if (value) selectAny(value); }, 'dfd-sel');
+    DFD.reset(controls, 'Show all categories', function () { DFD.clear(detail); select.set(''); draw(-1); });
+    draw(-1);
+    document.getElementById('dfd-poster').hidden = true;
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>

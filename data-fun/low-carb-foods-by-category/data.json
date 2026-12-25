@@ -1,0 +1,1141 @@
+{
+  "chart": "16-low-carb-foods-by-category",
+  "slug": "low-carb-foods-by-category",
+  "question": "Which food categories are naturally low-carb?",
+  "basis": "Foundation + SR Legacy only (700 of the 2,000 sample foods) because those two data types share the single 'USDA SR food group' category system; Branded and Survey (FNDDS) foods use different, non-harmonized category systems and are excluded from the category comparison. Net carbs = carbohydrate_g - fiber_g per 100 g, computed only for foods reporting BOTH values (485 of 700); a missing value is not treated as zero. All medians for a category are computed on that same both-values subset so carbohydrate and net-carb medians are directly comparable. The chart shows the 20 categories with at least 8 foods reporting both carbohydrate and fiber; the drilldown below includes all 25 SR-system categories, including the 5 smaller ones (Spices and Herbs n=1, Meals/Entrees/Side Dishes n=3, American Indian/Alaska Native Foods n=5, Restaurant Foods n=5, Fats and Oils n=7, by both-values count) whose medians rest on very few foods and should be read that way. Values are per 100 g (per 100 ml for some branded liquids in the full sample; the SR subset is per 100 g). Click/select a category to see its medians, its share of foods at or below 5 g net carbs, and its five lowest-net-carb example foods.",
+  "categories": {
+    "American Indian/Alaska Native Foods": {
+      "foods_in_sample": 11,
+      "foods_with_carb_and_fiber": 5,
+      "median_carbohydrate_g_per_100g": 49.94,
+      "median_net_carbs_g_per_100g": 9.71,
+      "median_protein_g_per_100g": 7.28,
+      "median_fiber_g_per_100g": 2.6,
+      "median_sugars_g_per_100g": 4.61,
+      "share_foods_net_carbs_at_or_below_5g_pct": 20.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Fish, sheefish, raw (Alaska Native)",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 22.25
+        },
+        {
+          "description": "Pinon Nuts, roasted (Navajo)",
+          "net_carbs_g_per_100g": 7.66,
+          "carbohydrate_g_per_100g": 51.06,
+          "fiber_g_per_100g": 43.4,
+          "protein_g_per_100g": 7.41
+        },
+        {
+          "description": "Blueberries, wild, raw (Alaska Native)",
+          "net_carbs_g_per_100g": 9.71,
+          "carbohydrate_g_per_100g": 12.31,
+          "fiber_g_per_100g": 2.6,
+          "protein_g_per_100g": 1.22
+        },
+        {
+          "description": "Tortilla, includes plain and from mutton sandwich (Navajo)",
+          "net_carbs_g_per_100g": 47.54,
+          "carbohydrate_g_per_100g": 49.94,
+          "fiber_g_per_100g": 2.4,
+          "protein_g_per_100g": 7.28
+        },
+        {
+          "description": "Agave, dried (Southwest)",
+          "net_carbs_g_per_100g": 66.38,
+          "carbohydrate_g_per_100g": 81.98,
+          "fiber_g_per_100g": 15.6,
+          "protein_g_per_100g": 1.71
+        }
+      ]
+    },
+    "Baby Foods": {
+      "foods_in_sample": 18,
+      "foods_with_carb_and_fiber": 16,
+      "median_carbohydrate_g_per_100g": 14.22,
+      "median_net_carbs_g_per_100g": 13.37,
+      "median_protein_g_per_100g": 2.88,
+      "median_fiber_g_per_100g": 1.25,
+      "median_sugars_g_per_100g": 3.64,
+      "share_foods_net_carbs_at_or_below_5g_pct": 25.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Babyfood, meat, turkey, strained",
+          "net_carbs_g_per_100g": 1.4,
+          "carbohydrate_g_per_100g": 1.4,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 11.5
+        },
+        {
+          "description": "Babyfood, carrots, toddler",
+          "net_carbs_g_per_100g": 2.93,
+          "carbohydrate_g_per_100g": 5.23,
+          "fiber_g_per_100g": 2.3,
+          "protein_g_per_100g": 0.6
+        },
+        {
+          "description": "Babyfood, vegetables, green beans, strained",
+          "net_carbs_g_per_100g": 4.09,
+          "carbohydrate_g_per_100g": 6.29,
+          "fiber_g_per_100g": 2.2,
+          "protein_g_per_100g": 1.2
+        },
+        {
+          "description": "Babyfood, vegetables, carrots, strained",
+          "net_carbs_g_per_100g": 4.3,
+          "carbohydrate_g_per_100g": 6.0,
+          "fiber_g_per_100g": 1.7,
+          "protein_g_per_100g": 0.8
+        },
+        {
+          "description": "Babyfood, dinner, vegetables and turkey, strained",
+          "net_carbs_g_per_100g": 6.12,
+          "carbohydrate_g_per_100g": 7.62,
+          "fiber_g_per_100g": 1.5,
+          "protein_g_per_100g": 2.32
+        }
+      ]
+    },
+    "Baked Products": {
+      "foods_in_sample": 24,
+      "foods_with_carb_and_fiber": 23,
+      "median_carbohydrate_g_per_100g": 55.77,
+      "median_net_carbs_g_per_100g": 49.79,
+      "median_protein_g_per_100g": 7.88,
+      "median_fiber_g_per_100g": 2.3,
+      "median_sugars_g_per_100g": 7.77,
+      "share_foods_net_carbs_at_or_below_5g_pct": 0.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Pie, vanilla cream, prepared from recipe",
+          "net_carbs_g_per_100g": 32.0,
+          "carbohydrate_g_per_100g": 32.6,
+          "fiber_g_per_100g": 0.6,
+          "protein_g_per_100g": 4.8
+        },
+        {
+          "description": "Bread, whole-wheat, commercially prepared",
+          "net_carbs_g_per_100g": 37.1,
+          "carbohydrate_g_per_100g": 43.1,
+          "fiber_g_per_100g": 6.0,
+          "protein_g_per_100g": 12.3
+        },
+        {
+          "description": "Bread, 100% whole wheat, commercial",
+          "net_carbs_g_per_100g": 38.56,
+          "carbohydrate_g_per_100g": 44.46,
+          "fiber_g_per_100g": 5.9,
+          "protein_g_per_100g": 12.94
+        },
+        {
+          "description": "Van's, Gluten Free, Totally Original Pancakes",
+          "net_carbs_g_per_100g": 38.82,
+          "carbohydrate_g_per_100g": 40.32,
+          "fiber_g_per_100g": 1.5,
+          "protein_g_per_100g": 3.31
+        },
+        {
+          "description": "Pie, Dutch Apple, Commercially Prepared",
+          "net_carbs_g_per_100g": 42.94,
+          "carbohydrate_g_per_100g": 44.54,
+          "fiber_g_per_100g": 1.6,
+          "protein_g_per_100g": 2.17
+        }
+      ]
+    },
+    "Beef Products": {
+      "foods_in_sample": 53,
+      "foods_with_carb_and_fiber": 38,
+      "median_carbohydrate_g_per_100g": 0.0,
+      "median_net_carbs_g_per_100g": 0.0,
+      "median_protein_g_per_100g": 25.18,
+      "median_fiber_g_per_100g": 0.0,
+      "median_sugars_g_per_100g": 0.0,
+      "share_foods_net_carbs_at_or_below_5g_pct": 100.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Beef, Australian, imported, grass-fed, loin, top loin steak/roast, boneless, separable lea",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 21.79
+        },
+        {
+          "description": "Beef, round, top round steak, boneless, separable lean and fat, trimmed to 0\" fat, choice,",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 30.12
+        },
+        {
+          "description": "Beef, chuck eye roast, boneless, America's Beef Roast, separable lean and fat, trimmed to ",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 24.63
+        },
+        {
+          "description": "Beef, ground, 95% lean meat / 5% fat, loaf, cooked, baked",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 27.31
+        },
+        {
+          "description": "Beef, loin, top loin steak, boneless, lip off, separable lean and fat, trimmed to 0\" fat, ",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 29.16
+        }
+      ]
+    },
+    "Beverages": {
+      "foods_in_sample": 17,
+      "foods_with_carb_and_fiber": 17,
+      "median_carbohydrate_g_per_100g": 5.49,
+      "median_net_carbs_g_per_100g": 5.42,
+      "median_protein_g_per_100g": 0.24,
+      "median_fiber_g_per_100g": 0.0,
+      "median_sugars_g_per_100g": 4.59,
+      "share_foods_net_carbs_at_or_below_5g_pct": 35.3,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Beverages, carbonated, low calorie, cola or pepper-type, with aspartame, without caffeine",
+          "net_carbs_g_per_100g": 0.12,
+          "carbohydrate_g_per_100g": 0.12,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.12
+        },
+        {
+          "description": "Almond milk, unsweetened, plain, shelf stable",
+          "net_carbs_g_per_100g": 0.34,
+          "carbohydrate_g_per_100g": 0.34,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.55
+        },
+        {
+          "description": "Beverages, Energy Drink, sugar free",
+          "net_carbs_g_per_100g": 0.42,
+          "carbohydrate_g_per_100g": 0.42,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.42
+        },
+        {
+          "description": "Almond milk, unsweetened, plain, refrigerated",
+          "net_carbs_g_per_100g": 0.67,
+          "carbohydrate_g_per_100g": 0.67,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.66
+        },
+        {
+          "description": "Alcoholic beverage, beer, light",
+          "net_carbs_g_per_100g": 1.64,
+          "carbohydrate_g_per_100g": 1.64,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.24
+        }
+      ]
+    },
+    "Breakfast Cereals": {
+      "foods_in_sample": 9,
+      "foods_with_carb_and_fiber": 9,
+      "median_carbohydrate_g_per_100g": 75.6,
+      "median_net_carbs_g_per_100g": 62.8,
+      "median_protein_g_per_100g": 4.69,
+      "median_fiber_g_per_100g": 2.2,
+      "median_sugars_g_per_100g": 2.98,
+      "share_foods_net_carbs_at_or_below_5g_pct": 0.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Cereals, CREAM OF WHEAT, 1 minute cook time, cooked with water, microwaved, without salt",
+          "net_carbs_g_per_100g": 9.17,
+          "carbohydrate_g_per_100g": 10.67,
+          "fiber_g_per_100g": 1.5,
+          "protein_g_per_100g": 1.95
+        },
+        {
+          "description": "Cereals, WHEATENA, cooked with water, with salt",
+          "net_carbs_g_per_100g": 9.74,
+          "carbohydrate_g_per_100g": 11.74,
+          "fiber_g_per_100g": 2.0,
+          "protein_g_per_100g": 2.03
+        },
+        {
+          "description": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and micr",
+          "net_carbs_g_per_100g": 10.3,
+          "carbohydrate_g_per_100g": 12.0,
+          "fiber_g_per_100g": 1.7,
+          "protein_g_per_100g": 2.54
+        },
+        {
+          "description": "Cereals ready-to-eat, wheat germ, toasted, plain",
+          "net_carbs_g_per_100g": 34.5,
+          "carbohydrate_g_per_100g": 49.6,
+          "fiber_g_per_100g": 15.1,
+          "protein_g_per_100g": 29.1
+        },
+        {
+          "description": "Cereals, WHEATENA, dry",
+          "net_carbs_g_per_100g": 62.8,
+          "carbohydrate_g_per_100g": 75.6,
+          "fiber_g_per_100g": 12.8,
+          "protein_g_per_100g": 13.1
+        }
+      ]
+    },
+    "Cereal Grains and Pasta": {
+      "foods_in_sample": 61,
+      "foods_with_carb_and_fiber": 51,
+      "median_carbohydrate_g_per_100g": 74.87,
+      "median_net_carbs_g_per_100g": 69.71,
+      "median_protein_g_per_100g": 10.25,
+      "median_fiber_g_per_100g": 4.3,
+      "median_sugars_g_per_100g": 1.7,
+      "share_foods_net_carbs_at_or_below_5g_pct": 0.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Wheat, khorasan, cooked",
+          "net_carbs_g_per_100g": 23.3,
+          "carbohydrate_g_per_100g": 27.6,
+          "fiber_g_per_100g": 4.3,
+          "protein_g_per_100g": 5.71
+        },
+        {
+          "description": "Chickpea flour, pre-gelatinized",
+          "net_carbs_g_per_100g": 51.09,
+          "carbohydrate_g_per_100g": 59.82,
+          "fiber_g_per_100g": 8.73,
+          "protein_g_per_100g": 22.06
+        },
+        {
+          "description": "Kernza flour, pre-gelatinized",
+          "net_carbs_g_per_100g": 52.44,
+          "carbohydrate_g_per_100g": 68.44,
+          "fiber_g_per_100g": 16.0,
+          "protein_g_per_100g": 19.62
+        },
+        {
+          "description": "Chickpeas, puffed",
+          "net_carbs_g_per_100g": 52.61,
+          "carbohydrate_g_per_100g": 61.62,
+          "fiber_g_per_100g": 9.01,
+          "protein_g_per_100g": 23.38
+        },
+        {
+          "description": "Einkorn, grain, dry, raw",
+          "net_carbs_g_per_100g": 59.74,
+          "carbohydrate_g_per_100g": 68.65,
+          "fiber_g_per_100g": 8.91,
+          "protein_g_per_100g": 15.12
+        }
+      ]
+    },
+    "Dairy and Egg Products": {
+      "foods_in_sample": 58,
+      "foods_with_carb_and_fiber": 16,
+      "median_carbohydrate_g_per_100g": 7.53,
+      "median_net_carbs_g_per_100g": 7.48,
+      "median_protein_g_per_100g": 7.89,
+      "median_fiber_g_per_100g": 0.0,
+      "median_sugars_g_per_100g": 6.0,
+      "share_foods_net_carbs_at_or_below_5g_pct": 31.2,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Egg, whole, cooked, fried",
+          "net_carbs_g_per_100g": 0.83,
+          "carbohydrate_g_per_100g": 0.83,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 13.61
+        },
+        {
+          "description": "Eggs, Grade A, Large, egg whole",
+          "net_carbs_g_per_100g": 0.96,
+          "carbohydrate_g_per_100g": 0.96,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 12.4
+        },
+        {
+          "description": "Cheese, romano",
+          "net_carbs_g_per_100g": 3.63,
+          "carbohydrate_g_per_100g": 3.63,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 31.8
+        },
+        {
+          "description": "Milk, producer, fluid, 3.7% milkfat",
+          "net_carbs_g_per_100g": 4.65,
+          "carbohydrate_g_per_100g": 4.65,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 3.28
+        },
+        {
+          "description": "Milk, fluid, nonfat, calcium fortified (fat free or skim)",
+          "net_carbs_g_per_100g": 4.85,
+          "carbohydrate_g_per_100g": 4.85,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 3.4
+        }
+      ]
+    },
+    "Fast Foods": {
+      "foods_in_sample": 9,
+      "foods_with_carb_and_fiber": 9,
+      "median_carbohydrate_g_per_100g": 22.21,
+      "median_net_carbs_g_per_100g": 20.91,
+      "median_protein_g_per_100g": 10.28,
+      "median_fiber_g_per_100g": 1.3,
+      "median_sugars_g_per_100g": 1.97,
+      "share_foods_net_carbs_at_or_below_5g_pct": 11.1,
+      "lowest_net_carb_foods": [
+        {
+          "description": "McDONALD'S, Bacon Ranch Salad with Grilled Chicken",
+          "net_carbs_g_per_100g": 2.64,
+          "carbohydrate_g_per_100g": 3.64,
+          "fiber_g_per_100g": 1.0,
+          "protein_g_per_100g": 10.28
+        },
+        {
+          "description": "Fast foods, submarine sandwich, turkey, roast beef and ham on white bread with lettuce and",
+          "net_carbs_g_per_100g": 18.96,
+          "carbohydrate_g_per_100g": 20.36,
+          "fiber_g_per_100g": 1.4,
+          "protein_g_per_100g": 10.66
+        },
+        {
+          "description": "Fast foods, chicken fillet sandwich, plain with pickles",
+          "net_carbs_g_per_100g": 19.49,
+          "carbohydrate_g_per_100g": 20.89,
+          "fiber_g_per_100g": 1.4,
+          "protein_g_per_100g": 16.28
+        },
+        {
+          "description": "KFC, Popcorn Chicken",
+          "net_carbs_g_per_100g": 20.18,
+          "carbohydrate_g_per_100g": 21.18,
+          "fiber_g_per_100g": 1.0,
+          "protein_g_per_100g": 17.67
+        },
+        {
+          "description": "ARBY'S, roast beef sandwich, classic",
+          "net_carbs_g_per_100g": 20.91,
+          "carbohydrate_g_per_100g": 22.21,
+          "fiber_g_per_100g": 1.3,
+          "protein_g_per_100g": 15.17
+        }
+      ]
+    },
+    "Fats and Oils": {
+      "foods_in_sample": 18,
+      "foods_with_carb_and_fiber": 7,
+      "median_carbohydrate_g_per_100g": 0.75,
+      "median_net_carbs_g_per_100g": 0.75,
+      "median_protein_g_per_100g": 0.1,
+      "median_fiber_g_per_100g": 0.0,
+      "median_sugars_g_per_100g": 0.0,
+      "share_foods_net_carbs_at_or_below_5g_pct": 71.4,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Oil, industrial, soy, low linolenic",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.0
+        },
+        {
+          "description": "Lard",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.0
+        },
+        {
+          "description": "Oil, ucuhuba butter",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.0
+        },
+        {
+          "description": "Margarine, regular, 80% fat, composite, tub, with salt",
+          "net_carbs_g_per_100g": 0.75,
+          "carbohydrate_g_per_100g": 0.75,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.22
+        },
+        {
+          "description": "Salad dressing, french, cottonseed, oil, home recipe",
+          "net_carbs_g_per_100g": 3.4,
+          "carbohydrate_g_per_100g": 3.4,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.1
+        }
+      ]
+    },
+    "Finfish and Shellfish Products": {
+      "foods_in_sample": 24,
+      "foods_with_carb_and_fiber": 8,
+      "median_carbohydrate_g_per_100g": 0.02,
+      "median_net_carbs_g_per_100g": 0.02,
+      "median_protein_g_per_100g": 21.5,
+      "median_fiber_g_per_100g": 0.0,
+      "median_sugars_g_per_100g": 0.0,
+      "share_foods_net_carbs_at_or_below_5g_pct": 100.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Fish, whiting, mixed species, raw",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 18.31
+        },
+        {
+          "description": "Fish, tuna, white, canned in oil, without salt, drained solids",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 26.53
+        },
+        {
+          "description": "Fish, cod, Atlantic, dried and salted",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 62.82
+        },
+        {
+          "description": "Fish, whitefish, mixed species, cooked, dry heat",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 24.47
+        },
+        {
+          "description": "Crustaceans, crab, blue, raw",
+          "net_carbs_g_per_100g": 0.04,
+          "carbohydrate_g_per_100g": 0.04,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 18.06
+        }
+      ]
+    },
+    "Fruits and Fruit Juices": {
+      "foods_in_sample": 77,
+      "foods_with_carb_and_fiber": 52,
+      "median_carbohydrate_g_per_100g": 14.38,
+      "median_net_carbs_g_per_100g": 12.2,
+      "median_protein_g_per_100g": 0.64,
+      "median_fiber_g_per_100g": 1.77,
+      "median_sugars_g_per_100g": 10.11,
+      "share_foods_net_carbs_at_or_below_5g_pct": 3.8,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Olives, green, Manzanilla, stuffed with pimiento",
+          "net_carbs_g_per_100g": 0.96,
+          "carbohydrate_g_per_100g": 4.96,
+          "fiber_g_per_100g": 4.0,
+          "protein_g_per_100g": 1.15
+        },
+        {
+          "description": "Watermelon, seedless, rind only, raw",
+          "net_carbs_g_per_100g": 2.63,
+          "carbohydrate_g_per_100g": 4.17,
+          "fiber_g_per_100g": 1.53,
+          "protein_g_per_100g": 0.53
+        },
+        {
+          "description": "Raspberries, raw",
+          "net_carbs_g_per_100g": 5.44,
+          "carbohydrate_g_per_100g": 11.94,
+          "fiber_g_per_100g": 6.5,
+          "protein_g_per_100g": 1.2
+        },
+        {
+          "description": "Strawberries, raw",
+          "net_carbs_g_per_100g": 5.83,
+          "carbohydrate_g_per_100g": 7.63,
+          "fiber_g_per_100g": 1.8,
+          "protein_g_per_100g": 0.64
+        },
+        {
+          "description": "Strawberries, raw",
+          "net_carbs_g_per_100g": 5.83,
+          "carbohydrate_g_per_100g": 7.63,
+          "fiber_g_per_100g": 1.8,
+          "protein_g_per_100g": 0.64
+        }
+      ]
+    },
+    "Lamb, Veal, and Game Products": {
+      "foods_in_sample": 28,
+      "foods_with_carb_and_fiber": 24,
+      "median_carbohydrate_g_per_100g": 0.0,
+      "median_net_carbs_g_per_100g": 0.0,
+      "median_protein_g_per_100g": 21.61,
+      "median_fiber_g_per_100g": 0.0,
+      "median_sugars_g_per_100g": 0.0,
+      "share_foods_net_carbs_at_or_below_5g_pct": 100.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Game meat, moose, raw",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 22.24
+        },
+        {
+          "description": "Game meat, goat, raw",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 20.6
+        },
+        {
+          "description": "Veal, composite of trimmed retail cuts, separable lean and fat, cooked",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 30.1
+        },
+        {
+          "description": "Veal, variety meats and by-products, thymus, raw",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 17.21
+        },
+        {
+          "description": "Game meat, rabbit, wild, cooked, stewed",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 33.02
+        }
+      ]
+    },
+    "Legumes and Legume Products": {
+      "foods_in_sample": 51,
+      "foods_with_carb_and_fiber": 22,
+      "median_carbohydrate_g_per_100g": 21.2,
+      "median_net_carbs_g_per_100g": 16.71,
+      "median_protein_g_per_100g": 4.9,
+      "median_fiber_g_per_100g": 4.15,
+      "median_sugars_g_per_100g": 5.47,
+      "share_foods_net_carbs_at_or_below_5g_pct": 18.2,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Soy milk, unsweetened, plain, shelf stable",
+          "net_carbs_g_per_100g": 1.29,
+          "carbohydrate_g_per_100g": 1.29,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 3.55
+        },
+        {
+          "description": "SILK Plain, soymilk",
+          "net_carbs_g_per_100g": 2.89,
+          "carbohydrate_g_per_100g": 3.29,
+          "fiber_g_per_100g": 0.4,
+          "protein_g_per_100g": 2.88
+        },
+        {
+          "description": "Soy milk, sweetened, plain, refrigerated",
+          "net_carbs_g_per_100g": 3.0,
+          "carbohydrate_g_per_100g": 3.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 2.78
+        },
+        {
+          "description": "Soymilk, original and vanilla, light, unsweetened, with added calcium, vitamins A and D",
+          "net_carbs_g_per_100g": 3.25,
+          "carbohydrate_g_per_100g": 3.85,
+          "fiber_g_per_100g": 0.6,
+          "protein_g_per_100g": 2.62
+        },
+        {
+          "description": "Refried beans, canned (pinto)",
+          "net_carbs_g_per_100g": 9.54,
+          "carbohydrate_g_per_100g": 13.44,
+          "fiber_g_per_100g": 3.9,
+          "protein_g_per_100g": 4.12
+        }
+      ]
+    },
+    "Meals, Entrees, and Side Dishes": {
+      "foods_in_sample": 3,
+      "foods_with_carb_and_fiber": 3,
+      "median_carbohydrate_g_per_100g": 23.54,
+      "median_net_carbs_g_per_100g": 22.84,
+      "median_protein_g_per_100g": 5.11,
+      "median_fiber_g_per_100g": 1.1,
+      "median_sugars_g_per_100g": 2.26,
+      "share_foods_net_carbs_at_or_below_5g_pct": 0.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Chicken pot pie, frozen entree, prepared",
+          "net_carbs_g_per_100g": 18.11,
+          "carbohydrate_g_per_100g": 19.21,
+          "fiber_g_per_100g": 1.1,
+          "protein_g_per_100g": 5.11
+        },
+        {
+          "description": "Rice and vermicelli mix, chicken flavor, prepared with 80% margarine",
+          "net_carbs_g_per_100g": 22.84,
+          "carbohydrate_g_per_100g": 23.54,
+          "fiber_g_per_100g": 0.7,
+          "protein_g_per_100g": 2.65
+        },
+        {
+          "description": "Macaroni and cheese dinner with dry sauce mix, boxed, uncooked",
+          "net_carbs_g_per_100g": 66.92,
+          "carbohydrate_g_per_100g": 70.12,
+          "fiber_g_per_100g": 3.2,
+          "protein_g_per_100g": 13.86
+        }
+      ]
+    },
+    "Nut and Seed Products": {
+      "foods_in_sample": 14,
+      "foods_with_carb_and_fiber": 14,
+      "median_carbohydrate_g_per_100g": 22.64,
+      "median_net_carbs_g_per_100g": 14.02,
+      "median_protein_g_per_100g": 18.48,
+      "median_fiber_g_per_100g": 7.97,
+      "median_sugars_g_per_100g": 4.55,
+      "share_foods_net_carbs_at_or_below_5g_pct": 0.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Nuts, almonds, dry roasted, with salt added",
+          "net_carbs_g_per_100g": 5.2,
+          "carbohydrate_g_per_100g": 16.2,
+          "fiber_g_per_100g": 11.0,
+          "protein_g_per_100g": 20.4
+        },
+        {
+          "description": "Nuts, walnuts, English, halves, raw",
+          "net_carbs_g_per_100g": 5.7,
+          "carbohydrate_g_per_100g": 10.91,
+          "fiber_g_per_100g": 5.21,
+          "protein_g_per_100g": 14.56
+        },
+        {
+          "description": "Sesame butter, creamy",
+          "net_carbs_g_per_100g": 5.81,
+          "carbohydrate_g_per_100g": 14.18,
+          "fiber_g_per_100g": 8.37,
+          "protein_g_per_100g": 19.71
+        },
+        {
+          "description": "Flour, almond",
+          "net_carbs_g_per_100g": 6.98,
+          "carbohydrate_g_per_100g": 16.25,
+          "fiber_g_per_100g": 9.27,
+          "protein_g_per_100g": 26.24
+        },
+        {
+          "description": "Nuts, almonds, oil roasted, lightly salted",
+          "net_carbs_g_per_100g": 7.18,
+          "carbohydrate_g_per_100g": 17.68,
+          "fiber_g_per_100g": 10.5,
+          "protein_g_per_100g": 21.23
+        }
+      ]
+    },
+    "Pork Products": {
+      "foods_in_sample": 33,
+      "foods_with_carb_and_fiber": 27,
+      "median_carbohydrate_g_per_100g": 0.0,
+      "median_net_carbs_g_per_100g": 0.0,
+      "median_protein_g_per_100g": 23.95,
+      "median_fiber_g_per_100g": 0.0,
+      "median_sugars_g_per_100g": 0.0,
+      "share_foods_net_carbs_at_or_below_5g_pct": 100.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Pork, fresh, loin, center rib (roasts), boneless, separable lean and fat, cooked, roasted",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 26.99
+        },
+        {
+          "description": "Pork, fresh, loin, sirloin (chops), bone-in, separable lean and fat, cooked, broiled",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 26.96
+        },
+        {
+          "description": "Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean only, cooked, braised",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 26.57
+        },
+        {
+          "description": "Pork, fresh, carcass, separable lean and fat, raw",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 13.91
+        },
+        {
+          "description": "Pork, fresh, loin, country-style ribs, separable lean and fat, raw",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 19.34
+        }
+      ]
+    },
+    "Poultry Products": {
+      "foods_in_sample": 24,
+      "foods_with_carb_and_fiber": 18,
+      "median_carbohydrate_g_per_100g": 0.0,
+      "median_net_carbs_g_per_100g": 0.0,
+      "median_protein_g_per_100g": 24.69,
+      "median_fiber_g_per_100g": 0.0,
+      "median_sugars_g_per_100g": 0.0,
+      "share_foods_net_carbs_at_or_below_5g_pct": 100.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Emu, ground, raw",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 22.77
+        },
+        {
+          "description": "Chicken, broilers or fryers, skin only, raw",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 13.33
+        },
+        {
+          "description": "Chicken, broilers or fryers, meat and skin, cooked, roasted",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 27.3
+        },
+        {
+          "description": "Chicken, broilers or fryers, rotisserie, original seasoning, wing, meat only, cooked",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 27.69
+        },
+        {
+          "description": "Chicken, broilers or fryers, leg, meat and skin, cooked, roasted",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 24.03
+        }
+      ]
+    },
+    "Restaurant Foods": {
+      "foods_in_sample": 6,
+      "foods_with_carb_and_fiber": 5,
+      "median_carbohydrate_g_per_100g": 20.24,
+      "median_net_carbs_g_per_100g": 19.24,
+      "median_protein_g_per_100g": 8.18,
+      "median_fiber_g_per_100g": 1.5,
+      "median_sugars_g_per_100g": 2.83,
+      "share_foods_net_carbs_at_or_below_5g_pct": 20.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Restaurant, Chinese, chicken and vegetables",
+          "net_carbs_g_per_100g": 4.48,
+          "carbohydrate_g_per_100g": 5.38,
+          "fiber_g_per_100g": 0.9,
+          "protein_g_per_100g": 8.18
+        },
+        {
+          "description": "Restaurant, Chinese, beef and vegetables",
+          "net_carbs_g_per_100g": 5.79,
+          "carbohydrate_g_per_100g": 7.29,
+          "fiber_g_per_100g": 1.5,
+          "protein_g_per_100g": 7.08
+        },
+        {
+          "description": "CRACKER BARREL, chicken tenderloin platter, fried, from kid's menu",
+          "net_carbs_g_per_100g": 19.24,
+          "carbohydrate_g_per_100g": 20.24,
+          "fiber_g_per_100g": 1.0,
+          "protein_g_per_100g": 18.67
+        },
+        {
+          "description": "DENNY'S, mozzarella cheese sticks",
+          "net_carbs_g_per_100g": 25.62,
+          "carbohydrate_g_per_100g": 27.22,
+          "fiber_g_per_100g": 1.6,
+          "protein_g_per_100g": 13.56
+        },
+        {
+          "description": "Restaurant, Latino, bunuelos (fried yeast bread)",
+          "net_carbs_g_per_100g": 47.07,
+          "carbohydrate_g_per_100g": 48.57,
+          "fiber_g_per_100g": 1.5,
+          "protein_g_per_100g": 8.02
+        }
+      ]
+    },
+    "Sausages and Luncheon Meats": {
+      "foods_in_sample": 23,
+      "foods_with_carb_and_fiber": 10,
+      "median_carbohydrate_g_per_100g": 5.21,
+      "median_net_carbs_g_per_100g": 5.21,
+      "median_protein_g_per_100g": 11.57,
+      "median_fiber_g_per_100g": 0.0,
+      "median_sugars_g_per_100g": 0.0,
+      "share_foods_net_carbs_at_or_below_5g_pct": 50.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Salami, dry or hard, pork",
+          "net_carbs_g_per_100g": 1.6,
+          "carbohydrate_g_per_100g": 1.6,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 22.58
+        },
+        {
+          "description": "Bologna, beef and pork, low fat",
+          "net_carbs_g_per_100g": 2.6,
+          "carbohydrate_g_per_100g": 2.6,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 11.5
+        },
+        {
+          "description": "Sausage, Italian, turkey, smoked",
+          "net_carbs_g_per_100g": 3.75,
+          "carbohydrate_g_per_100g": 4.65,
+          "fiber_g_per_100g": 0.9,
+          "protein_g_per_100g": 15.05
+        },
+        {
+          "description": "Pate, goose liver, smoked, canned",
+          "net_carbs_g_per_100g": 4.67,
+          "carbohydrate_g_per_100g": 4.67,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 11.4
+        },
+        {
+          "description": "Bacon, turkey, low sodium",
+          "net_carbs_g_per_100g": 4.8,
+          "carbohydrate_g_per_100g": 4.8,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 13.33
+        }
+      ]
+    },
+    "Snacks": {
+      "foods_in_sample": 11,
+      "foods_with_carb_and_fiber": 10,
+      "median_carbohydrate_g_per_100g": 68.95,
+      "median_net_carbs_g_per_100g": 61.65,
+      "median_protein_g_per_100g": 8.05,
+      "median_fiber_g_per_100g": 4.7,
+      "median_sugars_g_per_100g": 8.82,
+      "share_foods_net_carbs_at_or_below_5g_pct": 0.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Snacks, sweet potato chips, unsalted",
+          "net_carbs_g_per_100g": 48.02,
+          "carbohydrate_g_per_100g": 56.82,
+          "fiber_g_per_100g": 8.8,
+          "protein_g_per_100g": 2.94
+        },
+        {
+          "description": "Snacks, potato chips, cheese-flavor",
+          "net_carbs_g_per_100g": 52.5,
+          "carbohydrate_g_per_100g": 57.7,
+          "fiber_g_per_100g": 5.2,
+          "protein_g_per_100g": 8.5
+        },
+        {
+          "description": "Snacks, granola bars, soft, uncoated, nut and raisin",
+          "net_carbs_g_per_100g": 58.0,
+          "carbohydrate_g_per_100g": 63.6,
+          "fiber_g_per_100g": 5.6,
+          "protein_g_per_100g": 8.0
+        },
+        {
+          "description": "Popcorn, microwave, low fat and sodium",
+          "net_carbs_g_per_100g": 59.19,
+          "carbohydrate_g_per_100g": 73.39,
+          "fiber_g_per_100g": 14.2,
+          "protein_g_per_100g": 12.6
+        },
+        {
+          "description": "Snacks, granola bars, soft, coated, milk chocolate coating, chocolate chip",
+          "net_carbs_g_per_100g": 60.4,
+          "carbohydrate_g_per_100g": 63.8,
+          "fiber_g_per_100g": 3.4,
+          "protein_g_per_100g": 5.8
+        }
+      ]
+    },
+    "Soups, Sauces, and Gravies": {
+      "foods_in_sample": 9,
+      "foods_with_carb_and_fiber": 8,
+      "median_carbohydrate_g_per_100g": 7.74,
+      "median_net_carbs_g_per_100g": 5.94,
+      "median_protein_g_per_100g": 2.14,
+      "median_fiber_g_per_100g": 1.75,
+      "median_sugars_g_per_100g": 4.91,
+      "share_foods_net_carbs_at_or_below_5g_pct": 25.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Soup, stock, fish, home-prepared",
+          "net_carbs_g_per_100g": 0.0,
+          "carbohydrate_g_per_100g": 0.0,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 2.26
+        },
+        {
+          "description": "Soup, onion, dry, mix, prepared with water",
+          "net_carbs_g_per_100g": 2.47,
+          "carbohydrate_g_per_100g": 2.77,
+          "fiber_g_per_100g": 0.3,
+          "protein_g_per_100g": 0.32
+        },
+        {
+          "description": "Soup, cream of mushroom, canned, prepared with equal volume low fat (2%) milk",
+          "net_carbs_g_per_100g": 5.46,
+          "carbohydrate_g_per_100g": 5.76,
+          "fiber_g_per_100g": 0.3,
+          "protein_g_per_100g": 2.36
+        },
+        {
+          "description": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+          "net_carbs_g_per_100g": 5.63,
+          "carbohydrate_g_per_100g": 7.43,
+          "fiber_g_per_100g": 1.8,
+          "protein_g_per_100g": 1.39
+        },
+        {
+          "description": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+          "net_carbs_g_per_100g": 6.25,
+          "carbohydrate_g_per_100g": 8.05,
+          "fiber_g_per_100g": 1.8,
+          "protein_g_per_100g": 1.41
+        }
+      ]
+    },
+    "Spices and Herbs": {
+      "foods_in_sample": 3,
+      "foods_with_carb_and_fiber": 1,
+      "median_carbohydrate_g_per_100g": 0.27,
+      "median_net_carbs_g_per_100g": 0.27,
+      "median_protein_g_per_100g": 0.04,
+      "median_fiber_g_per_100g": 0.0,
+      "median_sugars_g_per_100g": 0.0,
+      "share_foods_net_carbs_at_or_below_5g_pct": 100.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Vinegar, red wine",
+          "net_carbs_g_per_100g": 0.27,
+          "carbohydrate_g_per_100g": 0.27,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.04
+        }
+      ]
+    },
+    "Sweets": {
+      "foods_in_sample": 16,
+      "foods_with_carb_and_fiber": 16,
+      "median_carbohydrate_g_per_100g": 68.66,
+      "median_net_carbs_g_per_100g": 67.36,
+      "median_protein_g_per_100g": 2.5,
+      "median_fiber_g_per_100g": 0.5,
+      "median_sugars_g_per_100g": 52.36,
+      "share_foods_net_carbs_at_or_below_5g_pct": 0.0,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Frozen novelties, ice type, italian, restaurant-prepared",
+          "net_carbs_g_per_100g": 13.5,
+          "carbohydrate_g_per_100g": 13.5,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 0.03
+        },
+        {
+          "description": "Puddings, banana, dry mix, instant, prepared with 2% milk",
+          "net_carbs_g_per_100g": 19.74,
+          "carbohydrate_g_per_100g": 19.74,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 2.76
+        },
+        {
+          "description": "Puddings, lemon, dry mix, instant, prepared with whole milk",
+          "net_carbs_g_per_100g": 20.1,
+          "carbohydrate_g_per_100g": 20.1,
+          "fiber_g_per_100g": 0.0,
+          "protein_g_per_100g": 2.7
+        },
+        {
+          "description": "Cocoa, dry powder, unsweetened",
+          "net_carbs_g_per_100g": 20.9,
+          "carbohydrate_g_per_100g": 57.9,
+          "fiber_g_per_100g": 37.0,
+          "protein_g_per_100g": 19.6
+        },
+        {
+          "description": "Candies, milk chocolate, with almonds",
+          "net_carbs_g_per_100g": 47.2,
+          "carbohydrate_g_per_100g": 53.4,
+          "fiber_g_per_100g": 6.2,
+          "protein_g_per_100g": 9.0
+        }
+      ]
+    },
+    "Vegetables and Vegetable Products": {
+      "foods_in_sample": 100,
+      "foods_with_carb_and_fiber": 76,
+      "median_carbohydrate_g_per_100g": 6.59,
+      "median_net_carbs_g_per_100g": 3.88,
+      "median_protein_g_per_100g": 1.46,
+      "median_fiber_g_per_100g": 1.92,
+      "median_sugars_g_per_100g": 2.79,
+      "share_foods_net_carbs_at_or_below_5g_pct": 60.5,
+      "lowest_net_carb_foods": [
+        {
+          "description": "Endive, raw",
+          "net_carbs_g_per_100g": 0.25,
+          "carbohydrate_g_per_100g": 3.35,
+          "fiber_g_per_100g": 3.1,
+          "protein_g_per_100g": 1.25
+        },
+        {
+          "description": "Kale, raw",
+          "net_carbs_g_per_100g": 0.32,
+          "carbohydrate_g_per_100g": 4.42,
+          "fiber_g_per_100g": 4.1,
+          "protein_g_per_100g": 2.92
+        },
+        {
+          "description": "Cabbage, chinese (pe-tsai), cooked, boiled, drained, without salt",
+          "net_carbs_g_per_100g": 0.71,
+          "carbohydrate_g_per_100g": 2.41,
+          "fiber_g_per_100g": 1.7,
+          "protein_g_per_100g": 1.5
+        },
+        {
+          "description": "Pickles, cucumber, dill or kosher dill",
+          "net_carbs_g_per_100g": 0.99,
+          "carbohydrate_g_per_100g": 1.99,
+          "fiber_g_per_100g": 1.0,
+          "protein_g_per_100g": 0.48
+        },
+        {
+          "description": "Spinach, mature",
+          "net_carbs_g_per_100g": 1.05,
+          "carbohydrate_g_per_100g": 2.64,
+          "fiber_g_per_100g": 1.59,
+          "protein_g_per_100g": 2.91
+        }
+      ]
+    }
+  }
+}
