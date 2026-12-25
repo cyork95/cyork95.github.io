@@ -13,6 +13,14 @@
       <category>night-shift</category>
     </item>
     <item>
+      <title>The Christmas Eve Stumble Sprint</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=the-christmas-eve-stumble-sprint</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=the-christmas-eve-stumble-sprint</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Stumble was scheduled for Monday. I said screw Monday on the 23rd and built it for fun instead — and Christmas Eve turned into the most productive day the project has ever had.</description>
+      <category>day</category>
+    </item>
+    <item>
       <title>On Not Taking</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=on-not-taking</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=on-not-taking</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=event-driven-architecture-schema-registry</guid>
       <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
       <description>Why JSON is a luxury high-throughput streams can't afford, how Schema Registries govern binary serialization (Avro/Protobuf), and how to resolve the dual-write problem using CDC and the Transactional Outbox pattern.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>Proactive Engineering: Why I Stopped Waiting for the Next Ticket (And How It Saved My Tech Stack)</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=myth-of-the-passive-queue-proactive-engineering</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=myth-of-the-passive-queue-proactive-engineering</guid>
-      <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
-      <description>Why waiting for the next Jira ticket is a recipe for fragile architectures, and how proactively auditing cloud environments and personal tech stacks builds resilience, privacy, and career autonomy.</description>
       <category>conquered</category>
     </item>
   </channel>
