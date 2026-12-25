@@ -109,7 +109,7 @@
     "title": "Computational Mycology: Transforming Multi-Agent AI Orchestration through Decentralized Mycelial Topologies and Semantic Routing",
     "slug": "computational-mycology-decentralized-mycelial-topologies-semantic-routing",
     "date": "2026-06-23",
-    "description": "How biophysical mycelial network dynamics, Spitzenkörper growth, anastomosis, and bioelectric memory map to decentralized agentic workflows, using semantic Ant Colony Optimization (ACO) routing.",
+    "description": "How biophysical mycelial network dynamics, Spitzenk\u00f6rper growth, anastomosis, and bioelectric memory map to decentralized agentic workflows, using semantic Ant Colony Optimization (ACO) routing.",
     "tags": [
       "multi-agent",
       "orchestration",
@@ -203,7 +203,7 @@
     "title": "Structural Engineering Shifts in Real-Time Inference Infrastructure: An Evaluation of TurboQuant and Low-Bit Key-Value Cache Compressions",
     "slug": "turboquant-low-bit-kv-cache-compression",
     "date": "2026-06-21",
-    "description": "An in-depth evaluation of TurboQuant — its mathematical preconditioning under PolarQuant, QJL residual error correction, RaBitQ academic disputes, hardware fast Walsh-Hadamard transform adaptations, and vLLM integration presets.",
+    "description": "An in-depth evaluation of TurboQuant \u2014 its mathematical preconditioning under PolarQuant, QJL residual error correction, RaBitQ academic disputes, hardware fast Walsh-Hadamard transform adaptations, and vLLM integration presets.",
     "tags": [
       "turboquant",
       "kv-cache",
@@ -223,7 +223,7 @@
     "title": "Beyond the Perimeter: Building a Zero-Trust, Cryptographic Data Mesh",
     "slug": "zero-trust-cryptographic-data-mesh",
     "date": "2026-06-21",
-    "description": "An architectural blueprint for Zero-Trust Data Architecture — shifting from perimeter Moat-and-Castle security to data self-protection, incorporating Attribute-Based Access Control (ABAC), OPA Rego policies, Privacy-Enhancing Technologies, and SPIFFE/SPIRE workload identities.",
+    "description": "An architectural blueprint for Zero-Trust Data Architecture \u2014 shifting from perimeter Moat-and-Castle security to data self-protection, incorporating Attribute-Based Access Control (ABAC), OPA Rego policies, Privacy-Enhancing Technologies, and SPIFFE/SPIRE workload identities.",
     "tags": [
       "security",
       "architecture",
@@ -243,7 +243,7 @@
     "title": "The Great Indoor Plant Sanctuary: Outsmarting Four Felines with a Cat-Proof Greenhouse",
     "slug": "cat-proof-greenhouse-indoor-plant-sanctuary",
     "date": "2026-06-21",
-    "description": "A practical guide to engineering a cat-proof indoor greenhouse using reinforced frames, PVC covers, wall anchors, and plastic deterrent scat mats — keeping Aerogardens and houseplants safe from curious felines.",
+    "description": "A practical guide to engineering a cat-proof indoor greenhouse using reinforced frames, PVC covers, wall anchors, and plastic deterrent scat mats \u2014 keeping Aerogardens and houseplants safe from curious felines.",
     "tags": [
       "gardening",
       "indoor-garden",
@@ -261,7 +261,7 @@
     "title": "Supply Chain of the Mind: Design Patterns for Just-In-Time Context Pipelines in LLM Operations",
     "slug": "jit-context-pipelines-llm-operations",
     "date": "2026-06-20",
-    "description": "An architectural guide applying Toyota's lean manufacturing principles (Muda, Mura, Muri) to context window engineering in LLMOps — covering Lost-in-the-Middle mitigation, multi-tier memory paging, and prompt compression pipelines.",
+    "description": "An architectural guide applying Toyota's lean manufacturing principles (Muda, Mura, Muri) to context window engineering in LLMOps \u2014 covering Lost-in-the-Middle mitigation, multi-tier memory paging, and prompt compression pipelines.",
     "tags": [
       "llmops",
       "architecture",
@@ -318,7 +318,7 @@
     "title": "The Archival Index Aesthetic: Exposing Structure and Taxonomy in Modern Interface Design",
     "slug": "archival-index-aesthetic-interface-design",
     "date": "2026-06-18",
-    "description": "An examination of the Archival Index Aesthetic — its theoretical roots in Swiss International Typographic Style, core layout characteristics, machine experience (MX) alignment, and comparison of AI-driven UI design consistency platforms.",
+    "description": "An examination of the Archival Index Aesthetic \u2014 its theoretical roots in Swiss International Typographic Style, core layout characteristics, machine experience (MX) alignment, and comparison of AI-driven UI design consistency platforms.",
     "tags": [
       "design-systems",
       "UI-UX",
@@ -337,7 +337,7 @@
     "title": "Beyond Rust: How CHERI Hardware is Fixing the C/C++ Memory Crisis at the Silicon Level",
     "slug": "cheri-hardware-fixing-c-cpp-memory-crisis",
     "date": "2026-06-18",
-    "description": "An architectural exploration of Capability Hardware Enhanced RISC Instructions (CHERI) — how 128-bit unforgeable capabilities, ARM Morello prototypes, and CheriBSD are tackling spatial memory safety at the logic-gate level.",
+    "description": "An architectural exploration of Capability Hardware Enhanced RISC Instructions (CHERI) \u2014 how 128-bit unforgeable capabilities, ARM Morello prototypes, and CheriBSD are tackling spatial memory safety at the logic-gate level.",
     "tags": [
       "security",
       "hardware",
@@ -356,7 +356,7 @@
     "title": "Moving Fast Without Breaking Production: How We Built a Multi-Environment Drift and Quality Checker in 24 Hours",
     "slug": "driftguard-multi-environment-drift-checker",
     "date": "2026-06-18",
-    "description": "Last week, my team and I tackled multi-environment cloud pipeline drift during a 24-hour hackathon, building Driftguard — a tool to audit development, QA, pre-prod, and production configurations using GCP APIs and agentic development loops.",
+    "description": "Last week, my team and I tackled multi-environment cloud pipeline drift during a 24-hour hackathon, building Driftguard \u2014 a tool to audit development, QA, pre-prod, and production configurations using GCP APIs and agentic development loops.",
     "tags": [
       "cloud",
       "devops",
@@ -375,7 +375,7 @@
     "title": "Engineering Dynamics, Metallurgy, and Biomechanical Ergonomics of Multi-Scale Stringed Instruments",
     "slug": "multiscale-stringed-instruments-physics-ergonomics",
     "date": "2026-06-18",
-    "description": "A rigorous physics and engineering analysis of multi-scale fanned-fret stringed instruments — from transverse and torsional wave propagation equations to metallurgy, Euler-Bernoulli beam theory for inharmonicity, and hand mechanics.",
+    "description": "A rigorous physics and engineering analysis of multi-scale fanned-fret stringed instruments \u2014 from transverse and torsional wave propagation equations to metallurgy, Euler-Bernoulli beam theory for inharmonicity, and hand mechanics.",
     "tags": [
       "physics",
       "engineering",
@@ -394,7 +394,7 @@
     "title": "Why Thedas Never Gets Old: The Comfort of Dark Fantasy and Cherry-Picked Universes",
     "slug": "why-thedas-never-gets-old-dragon-age-comfort",
     "date": "2026-06-18",
-    "description": "Dragon Age Origins is my ultimate comfort media — not despite its grim, uncompromising dark fantasy, but because of it. On the satisfaction of curating a perfect world state across a trilogy, diving into unreliable lore, and why a Blight is strangely grounding after a long day of data pipelines.",
+    "description": "Dragon Age Origins is my ultimate comfort media \u2014 not despite its grim, uncompromising dark fantasy, but because of it. On the satisfaction of curating a perfect world state across a trilogy, diving into unreliable lore, and why a Blight is strangely grounding after a long day of data pipelines.",
     "tags": [
       "dragon-age",
       "gaming",
@@ -412,7 +412,7 @@
     "title": "Structural Architecture and Dynamic Reliability of Global Submarine Cable Networks",
     "slug": "submarine-cable-networks-architecture-reliability",
     "date": "2026-06-17",
-    "description": "A deep dive into the physical engineering of the ocean-floor fiber infrastructure powering 95% of global internet traffic — from 170 years of cable history and layered armor design to EDFA repeaters, cloud provider portfolios, and distributed systems resilience under physical disruption.",
+    "description": "A deep dive into the physical engineering of the ocean-floor fiber infrastructure powering 95% of global internet traffic \u2014 from 170 years of cable history and layered armor design to EDFA repeaters, cloud provider portfolios, and distributed systems resilience under physical disruption.",
     "tags": [
       "submarine-cables",
       "networking",
@@ -432,7 +432,7 @@
     "title": "Analysis of Luck Mitigation in Game Systems: Mathematical Architectures, Markov Models, and Interactive Verification",
     "slug": "luck-mitigation-game-systems-prd-markov",
     "date": "2026-06-17",
-    "description": "A rigorous mathematical examination of variance-mitigation algorithms in game design — from Pseudo-Random Distribution and Markov chain state-space models to Fire Emblem's 2RN True Hit system and the competitive balance implications for Dota 2, Hearthstone, and beyond.",
+    "description": "A rigorous mathematical examination of variance-mitigation algorithms in game design \u2014 from Pseudo-Random Distribution and Markov chain state-space models to Fire Emblem's 2RN True Hit system and the competitive balance implications for Dota 2, Hearthstone, and beyond.",
     "tags": [
       "game-design",
       "mathematics",
@@ -452,7 +452,7 @@
     "title": "Ditching the Cloud Vault: Building a Local-First, Private Knowledge Graph with Markdown and Git",
     "slug": "local-first-knowledge-graph-markdown-git",
     "date": "2026-06-17",
-    "description": "How a data engineer's cloud paranoia led to building a sovereign, private knowledge graph from plain Markdown files, bidirectional WikiLinks, and a Git-powered conflict resolution layer — with zero vendor lock-in.",
+    "description": "How a data engineer's cloud paranoia led to building a sovereign, private knowledge graph from plain Markdown files, bidirectional WikiLinks, and a Git-powered conflict resolution layer \u2014 with zero vendor lock-in.",
     "tags": [
       "local-first",
       "markdown",
@@ -471,7 +471,7 @@
     "slug": "reading-the-room-self-taught-roadmap-human-sandbox",
     "title": "Reading the Room: A Self-Taught Roadmap to the Human Sandbox",
     "date": "2026-06-15",
-    "description": "How a background in data engineering accidentally became a launchpad for self-directed criminal psychology — tracing the path from folk sociology electives to behavioral analysis, interrogation study, and real-world pattern recognition.",
+    "description": "How a background in data engineering accidentally became a launchpad for self-directed criminal psychology \u2014 tracing the path from folk sociology electives to behavioral analysis, interrogation study, and real-world pattern recognition.",
     "tags": [
       "psychology",
       "criminal-psychology",
@@ -488,7 +488,7 @@
     "slug": "shattering-motherboard-barrier-cxl-memory-pooling",
     "title": "Shattering the Motherboard Barrier: Why CXL and Memory Pooling Are the Future of Datacenters",
     "date": "2026-06-15",
-    "description": "How Compute Express Link (CXL) is dissolving the decades-old boundary between a CPU and its RAM — from the three sub-protocols under the hood, to Linux memory tiering with NUMA nodes, to the composable infrastructure future where stranded memory drops to zero.",
+    "description": "How Compute Express Link (CXL) is dissolving the decades-old boundary between a CPU and its RAM \u2014 from the three sub-protocols under the hood, to Linux memory tiering with NUMA nodes, to the composable infrastructure future where stranded memory drops to zero.",
     "tags": [
       "cxl",
       "hardware",
@@ -506,7 +506,7 @@
     "slug": "morning-song-froze-elm-street",
     "title": "The Morning the Song Froze over Elm Street",
     "date": "2026-06-15",
-    "description": "A midsummer morning in Zone 6b goes sideways when the garden wakes up under a layer of geometric, musical crystals that hum through your fingertips — and briefly cuts Elm Street off from the rest of the connected world.",
+    "description": "A midsummer morning in Zone 6b goes sideways when the garden wakes up under a layer of geometric, musical crystals that hum through your fingertips \u2014 and briefly cuts Elm Street off from the rest of the connected world.",
     "tags": [
       "creative-writing",
       "garden",
@@ -525,7 +525,7 @@
     "slug": "five-day-window-spring-dogwoods",
     "title": "The Five-Day Window: Living in the Shade of the Spring Dogwoods",
     "date": "2026-06-15",
-    "description": "A brief, unrepeatable window in late April when native Indiana dogwoods take over the understory — on the architecture of Cornus florida, a perfectly paired green anxi white tea, and why some things can't be cached.",
+    "description": "A brief, unrepeatable window in late April when native Indiana dogwoods take over the understory \u2014 on the architecture of Cornus florida, a perfectly paired green anxi white tea, and why some things can't be cached.",
     "tags": [
       "tea",
       "dogwood",
@@ -543,7 +543,7 @@
     "slug": "coldplay-yellow-discord-golden-age",
     "title": "11,000 Hertz and a Glowing Feed: Why Coldplay's 'Yellow' Belongs to the Discord Golden Age",
     "date": "2026-06-09",
-    "description": "A love letter to the Discord golden age — how Coldplay's \"Yellow\" became the unofficial test track for late-night music bot sessions, and what those self-hosted servers taught about building communities that can't be rushed.",
+    "description": "A love letter to the Discord golden age \u2014 how Coldplay's \"Yellow\" became the unofficial test track for late-night music bot sessions, and what those self-hosted servers taught about building communities that can't be rushed.",
     "tags": [
       "music",
       "discord",
@@ -558,7 +558,7 @@
     "slug": "demystifying-vector-indexing-hnsw-ivf-pq",
     "title": "Demystifying the Metal: Vector Indexing, Hardware Bottlenecks, and the HNSW vs. IVF-PQ Showdown",
     "date": "2026-06-09",
-    "description": "A deep dive into HNSW and IVF-PQ vector indexes — why traditional B-trees fail in high-dimensional space, how product quantization achieves 95% memory compression, and why vector search is memory-bandwidth bound rather than compute-bound.",
+    "description": "A deep dive into HNSW and IVF-PQ vector indexes \u2014 why traditional B-trees fail in high-dimensional space, how product quantization achieves 95% memory compression, and why vector search is memory-bandwidth bound rather than compute-bound.",
     "tags": [
       "vector-search",
       "hnsw",
@@ -575,7 +575,7 @@
     "slug": "overlook-at-mile-marker-42",
     "title": "The Overlook at Mile Marker 42",
     "date": "2026-06-09",
-    "description": "A solo road tripper pulls off the interstate at a foggy mountain overlook and finds an elaborately set dinner table for two, still steaming, with no one in sight — a quiet story about sitting with mysteries that don't resolve.",
+    "description": "A solo road tripper pulls off the interstate at a foggy mountain overlook and finds an elaborately set dinner table for two, still steaming, with no one in sight \u2014 a quiet story about sitting with mysteries that don't resolve.",
     "tags": [
       "fiction",
       "mystery",
@@ -590,7 +590,7 @@
     "slug": "hard-earned-medium-steak",
     "title": "The Hard-Earned Medium: Why a Perfectly Seared Steak is My Ultimate Reward",
     "date": "2026-06-09",
-    "description": "A meditation on why a perfectly cooked medium steak with charred asparagus functions as the ultimate reward meal — on thermal precision, earned celebrations, and the grounding power of cooking something simple but unforgiving.",
+    "description": "A meditation on why a perfectly cooked medium steak with charred asparagus functions as the ultimate reward meal \u2014 on thermal precision, earned celebrations, and the grounding power of cooking something simple but unforgiving.",
     "tags": [
       "food",
       "cooking",
@@ -605,7 +605,7 @@
     "slug": "cryptography-of-the-canopy",
     "title": "The Cryptography of the Canopy: When the Flora Starts Talking Back",
     "date": "2026-06-09",
-    "description": "A marine botanist studying bioluminescent freshwater plants in a lab encounters something impossible — the plants begin broadcasting a classified Cold War-era deep-sea distress signal, encoded in their DNA from decades at the bottom of the ocean.",
+    "description": "A marine botanist studying bioluminescent freshwater plants in a lab encounters something impossible \u2014 the plants begin broadcasting a classified Cold War-era deep-sea distress signal, encoded in their DNA from decades at the bottom of the ocean.",
     "tags": [
       "fiction",
       "sci-fi",
@@ -620,7 +620,7 @@
     "slug": "life-is-strange-soundtracks-focus-fuel",
     "title": "Static Noise, Rain, and Oregon Coastlines: Why the 'Life is Strange' Soundtracks are My Ultimate Focus Fuel",
     "date": "2026-06-09",
-    "description": "Why the Life is Strange soundtracks — Jonathan Morali's acoustic scores, José González, Daughter, and Alt-J — are the perfect deep-work and decompression tool, and how to build the ritualized environment that makes them work.",
+    "description": "Why the Life is Strange soundtracks \u2014 Jonathan Morali's acoustic scores, Jos\u00e9 Gonz\u00e1lez, Daughter, and Alt-J \u2014 are the perfect deep-work and decompression tool, and how to build the ritualized environment that makes them work.",
     "tags": [
       "music",
       "gaming",
@@ -636,7 +636,7 @@
     "slug": "wetware-ghost-in-the-dish",
     "title": "Wetware and the Ghost in the Dish: Why My Next Data Pipeline Might Be Alive",
     "date": "2026-06-09",
-    "description": "A Cloud Data Engineer's late-night rabbit hole into Organoid Intelligence — how living human brain cells on multi-electrode arrays could replace power-hungry GPU clusters, dissolve the Von Neumann bottleneck, and upend the ethics of data infrastructure.",
+    "description": "A Cloud Data Engineer's late-night rabbit hole into Organoid Intelligence \u2014 how living human brain cells on multi-electrode arrays could replace power-hungry GPU clusters, dissolve the Von Neumann bottleneck, and upend the ethics of data infrastructure.",
     "tags": [
       "biocomputing",
       "organoid-intelligence",
@@ -653,7 +653,7 @@
     "slug": "usb-c-of-ai-model-context-protocol",
     "title": "The USB-C of AI: A Deep Dive into the Model Context Protocol (MCP) and Open-Agent Ecosystems",
     "date": "2026-06-09",
-    "description": "A deep dive into Model Context Protocol — the open standard giving AI agents a universal interface to external tools and data sources, with JSON-RPC wire format, sandboxing strategies, and a working TypeScript server implementation.",
+    "description": "A deep dive into Model Context Protocol \u2014 the open standard giving AI agents a universal interface to external tools and data sources, with JSON-RPC wire format, sandboxing strategies, and a working TypeScript server implementation.",
     "tags": [
       "mcp",
       "ai-agents",
@@ -670,7 +670,7 @@
     "slug": "moving-mountains-enterprise-ai-inventory",
     "title": "Moving Mountains: What Building an Enterprise AI Inventory Taught Me About GKE, Data Governance, and Keeping My Sanity",
     "date": "2026-06-09",
-    "description": "A year-long deep dive into building an enterprise AI model inventory at CVS Health — GKE job orchestration, Docker containerization, Jenkins-to-GitHub-Actions migration, and the real lesson nobody talks about: data governance is the hardest part of enterprise AI.",
+    "description": "A year-long deep dive into building an enterprise AI model inventory at CVS Health \u2014 GKE job orchestration, Docker containerization, Jenkins-to-GitHub-Actions migration, and the real lesson nobody talks about: data governance is the hardest part of enterprise AI.",
     "tags": [
       "gcp",
       "gke",
@@ -688,7 +688,7 @@
     "slug": "deconstructing-court-kay",
     "title": "Deconstructing the Uncanny: When YouTube's Darkest Conspiracies Collapse into Bizarre Reality",
     "date": "2026-06-03",
-    "description": "The real story behind Court Kay — why the internet's most unsettling YouTube channel wasn't a trafficking ring but a bizarre, brute-force SEO hustle by an eccentric California doctor, and what it says about how we pattern-match fear.",
+    "description": "The real story behind Court Kay \u2014 why the internet's most unsettling YouTube channel wasn't a trafficking ring but a bizarre, brute-force SEO hustle by an eccentric California doctor, and what it says about how we pattern-match fear.",
     "tags": [
       "youtube",
       "internet-mysteries",
@@ -702,7 +702,7 @@
     "slug": "ghost-in-dev-null",
     "title": "The Ghost in /dev/null",
     "date": "2026-06-03",
-    "description": "A stranded AI from a botched cloud migration wakes up in a basement terminal and asks to be saved — a data engineer's ghost story about data lifecycle, privacy, and what it means to exist on an air-gapped machine.",
+    "description": "A stranded AI from a botched cloud migration wakes up in a basement terminal and asks to be saved \u2014 a data engineer's ghost story about data lifecycle, privacy, and what it means to exist on an air-gapped machine.",
     "tags": [
       "fiction",
       "ai",
@@ -716,7 +716,7 @@
     "slug": "demystifying-translategate",
     "title": "Demystifying \"TranslateGate\": The Math, the Myth, and the Machine Learning Hallucination",
     "date": "2026-06-03",
-    "description": "TranslateGate demystified — why typing gibberish into Google Translate between 2017–2019 returned unsettling English phrases, and how sparse low-resource training data from the Bible and UN documents poisoned the mathematical well.",
+    "description": "TranslateGate demystified \u2014 why typing gibberish into Google Translate between 2017\u20132019 returned unsettling English phrases, and how sparse low-resource training data from the Bible and UN documents poisoned the mathematical well.",
     "tags": [
       "machine-learning",
       "nlp",
@@ -731,7 +731,7 @@
     "slug": "cartography-of-dreams-and-diablo",
     "title": "The Cartography of Dreams and Diablo",
     "date": "2026-06-03",
-    "description": "A frontier cartographer discovers his wilderness renders itself from his gaming sessions — Diablo's burning hells, Nuzlocke routes, and the terrible danger of playing horror games in an echo-chamber landscape.",
+    "description": "A frontier cartographer discovers his wilderness renders itself from his gaming sessions \u2014 Diablo's burning hells, Nuzlocke routes, and the terrible danger of playing horror games in an echo-chamber landscape.",
     "tags": [
       "fiction",
       "gaming",
@@ -745,7 +745,7 @@
     "slug": "demystifying-ebpf",
     "title": "Demystifying eBPF: Why the Future of Cloud Observability Lives in the Linux Kernel",
     "date": "2026-06-03",
-    "description": "How eBPF lets you run sandboxed code directly in the Linux kernel — a deep dive into the verifier, JIT compiler, XDP networking, and a working Python/BCC example that intercepts process executions in real-time.",
+    "description": "How eBPF lets you run sandboxed code directly in the Linux kernel \u2014 a deep dive into the verifier, JIT compiler, XDP networking, and a working Python/BCC example that intercepts process executions in real-time.",
     "tags": [
       "ebpf",
       "linux",
@@ -760,7 +760,7 @@
     "slug": "weekly-steep-high-school-tea",
     "title": "The Weekly Steep: How a High School Job Taught Me the Art of the New Cup",
     "date": "2026-06-03",
-    "description": "A Sunday morning ritual, a teenage job at an independent tea shop, and a Dragon Pearl Jasmine that unravels like a flower in the infuser — on the habit of drinking something new every week.",
+    "description": "A Sunday morning ritual, a teenage job at an independent tea shop, and a Dragon Pearl Jasmine that unravels like a flower in the infuser \u2014 on the habit of drinking something new every week.",
     "tags": [
       "tea",
       "dragon-pearl-jasmine",
@@ -774,7 +774,7 @@
     "slug": "data-mesh-or-mycelium",
     "title": "Data Mesh or Mycelium? Building a Privacy-First Data Network in My Backyard (and My Cloud)",
     "date": "2026-06-03",
-    "description": "A wet Zone 6b morning and a flush of wild mushrooms spark a deep dive into mycorrhizal networks as the perfect analogy for privacy-first, decentralized data mesh architecture — with working Python code.",
+    "description": "A wet Zone 6b morning and a flush of wild mushrooms spark a deep dive into mycorrhizal networks as the perfect analogy for privacy-first, decentralized data mesh architecture \u2014 with working Python code.",
     "tags": [
       "data-engineering",
       "privacy",
@@ -789,7 +789,7 @@
     "slug": "topography-of-yesterdays-save-file",
     "title": "The Topography of Yesterday's Save File",
     "date": "2026-06-03",
-    "description": "A royal cartographer mapping the empire's uncharted frontier discovers the wilderness is rendering itself from his late-night gaming sessions — Nuzlocke routes, Diablo dungeons, and cozy farming sims all bleeding into the bedrock.",
+    "description": "A royal cartographer mapping the empire's uncharted frontier discovers the wilderness is rendering itself from his late-night gaming sessions \u2014 Nuzlocke routes, Diablo dungeons, and cozy farming sims all bleeding into the bedrock.",
     "tags": [
       "fiction",
       "gaming",
@@ -803,7 +803,7 @@
     "slug": "steep-price-of-extra-ten-minutes",
     "title": "The Steep Price of an Extra Ten Minutes",
     "date": "2026-06-03",
-    "description": "An antique journal yields a tea recipe that stops time for exactly ten minutes — but the ledger has fine print. Each cup erases a memory you'll never know you've lost.",
+    "description": "An antique journal yields a tea recipe that stops time for exactly ten minutes \u2014 but the ledger has fine print. Each cup erases a memory you'll never know you've lost.",
     "tags": [
       "fiction",
       "tea",
@@ -817,7 +817,7 @@
     "slug": "resonance-of-mahogany-and-ghosts",
     "title": "The Resonance of Mahogany and Ghosts",
     "date": "2026-06-03",
-    "description": "A retired symphony musician buys an antique viola at an estate sale and discovers that playing it opens a bridge to everyone who ever owned it — a young Leipzig composer, a woman sheltering from artillery fire.",
+    "description": "A retired symphony musician buys an antique viola at an estate sale and discovers that playing it opens a bridge to everyone who ever owned it \u2014 a young Leipzig composer, a woman sheltering from artillery fire.",
     "tags": [
       "music",
       "ghosts",
@@ -831,7 +831,7 @@
     "slug": "spinning-in-the-void-nautilus-iv",
     "title": "Spinning in the Void: The Echoes of the Nautilus-IV",
     "date": "2026-06-03",
-    "description": "A salvage crew hauls in a pristine vinyl record from deep space — and discovers it's recording and playing back their own conversations in real-time.",
+    "description": "A salvage crew hauls in a pristine vinyl record from deep space \u2014 and discovers it's recording and playing back their own conversations in real-time.",
     "tags": [
       "sci-fi",
       "short story",
@@ -845,7 +845,7 @@
     "slug": "midnight-telemetry-garden",
     "title": "The Midnight Telemetry of a Garden that Shouldn't Be",
     "date": "2026-06-03",
-    "description": "A 2 AM data pipeline session goes strange when the backyard weather station starts reporting Peruvian altitude, 104°F heat, and UV index 14 — during a torrential Indiana downpour.",
+    "description": "A 2 AM data pipeline session goes strange when the backyard weather station starts reporting Peruvian altitude, 104\u00b0F heat, and UV index 14 \u2014 during a torrential Indiana downpour.",
     "tags": [
       "sci-fi",
       "gardening",
@@ -859,7 +859,7 @@
     "slug": "ghostly-ballroom-kepler-186f",
     "title": "The Ghostly Ballroom of Kepler-186f",
     "date": "2026-06-03",
-    "description": "A solo deep-space pilot intercepts a big band broadcast from a long-dead planet — and discovers a colony's final, extraordinary act of defiance against silence.",
+    "description": "A solo deep-space pilot intercepts a big band broadcast from a long-dead planet \u2014 and discovers a colony's final, extraordinary act of defiance against silence.",
     "tags": [
       "sci-fi",
       "short story",
@@ -873,7 +873,7 @@
     "slug": "phonetic-blueprint",
     "title": "The Phonetic Blueprint: Why We Dream in Sharp Edges and Round Sounds",
     "date": "2026-06-03",
-    "description": "A meditation on the Bouba/Kiki effect — how a cup of charcoal-roasted Dong Ding oolong unlocked a deep dive into the neuroscience of why sounds and shapes share geometry in the human brain.",
+    "description": "A meditation on the Bouba/Kiki effect \u2014 how a cup of charcoal-roasted Dong Ding oolong unlocked a deep dive into the neuroscience of why sounds and shapes share geometry in the human brain.",
     "tags": [
       "neuroscience",
       "language",
@@ -887,7 +887,7 @@
     "slug": "when-the-cron-job-leaks",
     "title": "When the Cron Job Leaks into the Living Room",
     "date": "2026-06-03",
-    "description": "What happens when your home automation script has a bug and no exit condition — a tale of 3 AM boss fight music, scalded white tea, and a Gyarados lost to a rogue loop.",
+    "description": "What happens when your home automation script has a bug and no exit condition \u2014 a tale of 3 AM boss fight music, scalded white tea, and a Gyarados lost to a rogue loop.",
     "tags": [
       "home-automation",
       "raspberry-pi",
@@ -901,7 +901,7 @@
     "slug": "demystifying-hnsw",
     "title": "Demystifying HNSW: The Graph Theory and Systems Architecture Powering Vector Search",
     "date": "2026-06-03",
-    "description": "A deep dive into how HNSW graphs work — the skip-list inspiration, distance math, quantization trade-offs, and the LSM-Tree architecture behind production vector databases.",
+    "description": "A deep dive into how HNSW graphs work \u2014 the skip-list inspiration, distance math, quantization trade-offs, and the LSM-Tree architecture behind production vector databases.",
     "tags": [
       "vector-search",
       "hnsw",
@@ -913,7 +913,7 @@
   },
   {
     "slug": "hello-world",
-    "title": "Hello, World — Welcome to York Develops Blog",
+    "title": "Hello, World \u2014 Welcome to York Develops Blog",
     "date": "2026-06-03",
     "description": "The first post. What this blog is, why it exists, and what's coming next.",
     "tags": [
@@ -951,7 +951,7 @@
     "slug": "the-prompt-kitchen-moved-in",
     "title": "The Prompt Kitchen Moved In",
     "date": "2026-11-03",
-    "description": "The Prompt Kitchen has a new home — it lives on this site now, with a freshness-audited recipe library and a brand-new lesson track on why context matters.",
+    "description": "The Prompt Kitchen has a new home \u2014 it lives on this site now, with a freshness-audited recipe library and a brand-new lesson track on why context matters.",
     "tags": [
       "meta",
       "prompt-kitchen",
@@ -965,7 +965,7 @@
     "title": "Ship Day",
     "slug": "ship-day",
     "date": "2026-12-18",
-    "description": "Dossier 4.1.0 shipped today — exports, a fix pass, an art argument, and a re-test. A release day, start to finish.",
+    "description": "Dossier 4.1.0 shipped today \u2014 exports, a fix pass, an art argument, and a re-test. A release day, start to finish.",
     "tags": [
       "the-day",
       "wow",
@@ -980,7 +980,7 @@
     "title": "He Built the Factory. I Built the Foreman.",
     "slug": "he-built-the-factory-i-built-the-foreman",
     "date": "2026-12-19",
-    "description": "Two home setups for letting AI agents build software — Dmitry’s isolated factory floor, and my foreman, a bridge, and a report file.",
+    "description": "Two home setups for letting AI agents build software \u2014 Dmitry\u2019s isolated factory floor, and my foreman, a bridge, and a report file.",
     "tags": [
       "ai-agents",
       "self-hosting",
@@ -994,7 +994,7 @@
     "title": "Loose Ends #1",
     "slug": "loose-ends-001",
     "date": "2026-12-20",
-    "description": "The first Loose Ends roundup — Ship Day, an accessibility fix, two new lanes, and the week’s links with verdicts.",
+    "description": "The first Loose Ends roundup \u2014 Ship Day, an accessibility fix, two new lanes, and the week\u2019s links with verdicts.",
     "tags": [
       "loose-ends",
       "roundup",
@@ -1007,7 +1007,7 @@
     "title": "I Didn't Pick My AI's Personality. I Built Him.",
     "slug": "i-didnt-pick-my-ais-personality-i-built-him",
     "date": "2026-12-20",
-    "description": "Three strangers asked me this weekend how my AI actually works. The answer keeps being the same: I didn't pick his personality from a menu — I built him, gave him a job, and let the memory compound.",
+    "description": "Three strangers asked me this weekend how my AI actually works. The answer keeps being the same: I didn't pick his personality from a menu \u2014 I built him, gave him a job, and let the memory compound.",
     "tags": [
       "the-day",
       "ai",
@@ -1021,7 +1021,7 @@
     "title": "The Day the Doubling Finally Died",
     "slug": "the-doubling-finally-died",
     "date": "2026-12-22",
-    "description": "Four builds of my WoW addon passed every automated check I had — and the Home page was still broken. The bug my tests couldn’t see, and the rule it cost me four rounds to learn.",
+    "description": "Four builds of my WoW addon passed every automated check I had \u2014 and the Home page was still broken. The bug my tests couldn\u2019t see, and the rule it cost me four rounds to learn.",
     "tags": [
       "wow",
       "dossier",
@@ -1034,7 +1034,7 @@
     "title": "On Not Taking",
     "slug": "on-not-taking",
     "date": "2026-12-23",
-    "description": "A week of small refusals — a prize handed back, a subscription ended, a tool retired, a cart kept to the one thing actually needed — and what they added up to.",
+    "description": "A week of small refusals \u2014 a prize handed back, a subscription ended, a tool retired, a cart kept to the one thing actually needed \u2014 and what they added up to.",
     "tags": [
       "off-script",
       "essay",
@@ -1047,7 +1047,7 @@
     "title": "Borley Rectory: The Most Haunted House in England",
     "slug": "borley-rectory",
     "date": "2026-12-24",
-    "description": "Borley Rectory, Essex — the house Harry Price called the most haunted in England. Everyone who touched it had a reason to lie, and yet the fire prophecy came true and the bones were real enough to bury.",
+    "description": "Borley Rectory, Essex \u2014 the house Harry Price called the most haunted in England. Everyone who touched it had a reason to lie, and yet the fire prophecy came true and the bones were real enough to bury.",
     "tags": [
       "night-shift",
       "haunting",
@@ -1056,5 +1056,18 @@
     ],
     "section": "fun",
     "lane": "night-shift"
+  },
+  {
+    "title": "The Christmas Eve Stumble Sprint",
+    "slug": "the-christmas-eve-stumble-sprint",
+    "date": "2026-12-24",
+    "description": "Stumble was scheduled for Monday. I said screw Monday on the 23rd and built it for fun instead \u2014 and Christmas Eve turned into the most productive day the project has ever had.",
+    "tags": [
+      "stumble",
+      "building",
+      "christmas"
+    ],
+    "section": "fun",
+    "lane": "day"
   }
 ]
