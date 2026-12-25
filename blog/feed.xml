@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>Borley Rectory: The Most Haunted House in England</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=borley-rectory</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=borley-rectory</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Borley Rectory, Essex — the house Harry Price called the most haunted in England. Everyone who touched it had a reason to lie, and yet the fire prophecy came true and the bones were real enough to bury.</description>
+      <category>night-shift</category>
+    </item>
+    <item>
       <title>On Not Taking</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=on-not-taking</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=on-not-taking</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=myth-of-the-passive-queue-proactive-engineering</guid>
       <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
       <description>Why waiting for the next Jira ticket is a recipe for fragile architectures, and how proactively auditing cloud environments and personal tech stacks builds resilience, privacy, and career autonomy.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>The Spatial, Legal, and Geological Dynamics of the Centralia Coal-Seam Fire: A Comparative Analysis of Chronic Subterranean Combustion and Acute Fossil Fuel Disasters in Pennsylvania</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=centralia-coal-seam-fire-subterranean-combustion</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=centralia-coal-seam-fire-subterranean-combustion</guid>
-      <pubDate>Sun, 21 Jun 2026 00:00:00 +0000</pubDate>
-      <description>A geological, legal, and historical analysis of the Centralia coal-seam fire and a comparative study with acute Pennsylvania fossil fuel disasters, from the 1861 Rouseville well fire to the 1975 Philadelphia refinery disaster.</description>
       <category>conquered</category>
     </item>
   </channel>
