@@ -1,0 +1,2091 @@
+{
+  "chart": "17-ign-best-game-bracket",
+  "slug": "ign-best-game-bracket",
+  "question": "How lopsided was IGN's Best Game of All Time bracket \u2014 and how did the champion and World of Warcraft actually get through it?",
+  "basis": "All figures computed from ign_bracket_competition_rev2.csv as downloaded (63 matches, 64 games; Ratio is the Upper-listed game's vote share, recorded to whole percent, so every split sums to 100). Winner share is the winner's own percentage. The dataset's original file (ign_bracket_competition.csv, 62 rows) was NOT used: it omits Grand Theft Auto V vs The Last of Us and flips the winner in 5 matches, including Portal 2 over the eventual champion. One relabel: Breath of the Wild vs Final Fantasy VII (1997) is marked Round 2 in rev2 but is Voting Order 32 and both games' first match, so it is counted as Round 1; round counts are 32/16/8/4/2/1. The dataset gives vote percentages only \u2014 no per-match vote counts \u2014 so no per-match vote totals are shown; the 26,604,825 total votes figure is the dataset page's own number for the whole competition. Select a round to see all of its matches, or a game to see its full path through the bracket.",
+  "totals": {
+    "matches": 63,
+    "games": 64,
+    "public_votes_total_per_dataset_page": 26604825,
+    "median_winner_share_pct": 64,
+    "matches_decided_at_55_45_or_closer": 12,
+    "matches_decided_at_75_25_or_wider": 11
+  },
+  "final": {
+    "round": 6,
+    "winner": "God of War (2018)",
+    "loser": "Grand Theft Auto V",
+    "winner_share_pct": 62,
+    "loser_share_pct": 38
+  },
+  "semifinals": [
+    {
+      "round": 5,
+      "winner": "God of War (2018)",
+      "loser": "Grand Theft Auto: San Andreas",
+      "winner_share_pct": 61,
+      "loser_share_pct": 39
+    },
+    {
+      "round": 5,
+      "winner": "Grand Theft Auto V",
+      "loser": "The Legend of Zelda: Breath of the Wild",
+      "winner_share_pct": 55,
+      "loser_share_pct": 45
+    }
+  ],
+  "champion_path": {
+    "game": "God of War (2018)",
+    "matches": [
+      {
+        "round": 1,
+        "opponent": "StarCraft",
+        "result": "W",
+        "game_share_pct": 90,
+        "opponent_share_pct": 10
+      },
+      {
+        "round": 2,
+        "opponent": "Portal 2",
+        "result": "W",
+        "game_share_pct": 79,
+        "opponent_share_pct": 21
+      },
+      {
+        "round": 3,
+        "opponent": "The Elder Scrolls V: Skyrim",
+        "result": "W",
+        "game_share_pct": 64,
+        "opponent_share_pct": 36
+      },
+      {
+        "round": 4,
+        "opponent": "The Witcher 3: Wild Hunt",
+        "result": "W",
+        "game_share_pct": 61,
+        "opponent_share_pct": 39
+      },
+      {
+        "round": 5,
+        "opponent": "Grand Theft Auto: San Andreas",
+        "result": "W",
+        "game_share_pct": 61,
+        "opponent_share_pct": 39
+      },
+      {
+        "round": 6,
+        "opponent": "Grand Theft Auto V",
+        "result": "W",
+        "game_share_pct": 62,
+        "opponent_share_pct": 38
+      }
+    ]
+  },
+  "world_of_warcraft_path": {
+    "game": "World of Warcraft",
+    "matches": [
+      {
+        "round": 1,
+        "opponent": "Fortnite",
+        "result": "W",
+        "game_share_pct": 62,
+        "opponent_share_pct": 38
+      },
+      {
+        "round": 2,
+        "opponent": "Burnout 3: Takedown",
+        "result": "W",
+        "game_share_pct": 60,
+        "opponent_share_pct": 40
+      },
+      {
+        "round": 3,
+        "opponent": "Call of Duty 4: Modern Warfare",
+        "result": "L",
+        "game_share_pct": 25,
+        "opponent_share_pct": 75
+      }
+    ]
+  },
+  "biggest_blowouts": [
+    {
+      "round": 1,
+      "winner": "God of War (2018)",
+      "loser": "StarCraft",
+      "winner_share_pct": 90,
+      "loser_share_pct": 10
+    },
+    {
+      "round": 1,
+      "winner": "Assassin's Creed IV: Black Flag",
+      "loser": "Sid Meier's Civilization IV",
+      "winner_share_pct": 85,
+      "loser_share_pct": 15
+    },
+    {
+      "round": 1,
+      "winner": "The Witcher 3: Wild Hunt",
+      "loser": "Diablo II",
+      "winner_share_pct": 85,
+      "loser_share_pct": 15
+    },
+    {
+      "round": 1,
+      "winner": "Red Dead Redemption",
+      "loser": "Borderlands 2",
+      "winner_share_pct": 79,
+      "loser_share_pct": 21
+    },
+    {
+      "round": 1,
+      "winner": "Resident Evil 4",
+      "loser": "Castlevania: Symphony of the Night",
+      "winner_share_pct": 79,
+      "loser_share_pct": 21
+    },
+    {
+      "round": 2,
+      "winner": "God of War (2018)",
+      "loser": "Portal 2",
+      "winner_share_pct": 79,
+      "loser_share_pct": 21
+    },
+    {
+      "round": 2,
+      "winner": "Call of Duty 4: Modern Warfare",
+      "loser": "Dishonored",
+      "winner_share_pct": 78,
+      "loser_share_pct": 22
+    },
+    {
+      "round": 1,
+      "winner": "Doom",
+      "loser": "Inside",
+      "winner_share_pct": 76,
+      "loser_share_pct": 24
+    },
+    {
+      "round": 2,
+      "winner": "The Witcher 3: Wild Hunt",
+      "loser": "Doom",
+      "winner_share_pct": 76,
+      "loser_share_pct": 24
+    },
+    {
+      "round": 1,
+      "winner": "Grand Theft Auto V",
+      "loser": "Uncharted 2: Among Thieves",
+      "winner_share_pct": 75,
+      "loser_share_pct": 25
+    }
+  ],
+  "closest_matches": [
+    {
+      "round": 2,
+      "winner": "Grand Theft Auto: San Andreas",
+      "loser": "Red Dead Redemption",
+      "winner_share_pct": 51,
+      "loser_share_pct": 49
+    },
+    {
+      "round": 2,
+      "winner": "Fallout: New Vegas",
+      "loser": "Star Wars: Knights of the Old Republic",
+      "winner_share_pct": 51,
+      "loser_share_pct": 49
+    },
+    {
+      "round": 1,
+      "winner": "Rise of the Tomb Raider",
+      "loser": "Half-Life 2",
+      "winner_share_pct": 52,
+      "loser_share_pct": 48
+    },
+    {
+      "round": 3,
+      "winner": "Bloodborne",
+      "loser": "Titanfall 2",
+      "winner_share_pct": 52,
+      "loser_share_pct": 48
+    },
+    {
+      "round": 1,
+      "winner": "Pokemon Yellow",
+      "loser": "Street Fighter II",
+      "winner_share_pct": 53,
+      "loser_share_pct": 47
+    },
+    {
+      "round": 1,
+      "winner": "Apex Legends",
+      "loser": "Super Metroid",
+      "winner_share_pct": 54,
+      "loser_share_pct": 46
+    },
+    {
+      "round": 1,
+      "winner": "Metroid Prime",
+      "loser": "Hades",
+      "winner_share_pct": 54,
+      "loser_share_pct": 46
+    },
+    {
+      "round": 2,
+      "winner": "Dark Souls",
+      "loser": "Rise of the Tomb Raider",
+      "winner_share_pct": 54,
+      "loser_share_pct": 46
+    },
+    {
+      "round": 1,
+      "winner": "Star Wars: Knights of the Old Republic",
+      "loser": "Tony Hawk Pro Skater 2",
+      "winner_share_pct": 55,
+      "loser_share_pct": 45
+    },
+    {
+      "round": 2,
+      "winner": "Bloodborne",
+      "loser": "Tetris",
+      "winner_share_pct": 55,
+      "loser_share_pct": 45
+    }
+  ],
+  "rounds": {
+    "1": {
+      "matches": 32,
+      "median_winner_share_pct": 69.5,
+      "mean_winner_share_pct": 68.4,
+      "closest_match": {
+        "round": 1,
+        "winner": "Rise of the Tomb Raider",
+        "loser": "Half-Life 2",
+        "winner_share_pct": 52,
+        "loser_share_pct": 48
+      },
+      "biggest_blowout": {
+        "round": 1,
+        "winner": "God of War (2018)",
+        "loser": "StarCraft",
+        "winner_share_pct": 90,
+        "loser_share_pct": 10
+      },
+      "all_matches": [
+        {
+          "round": 1,
+          "winner": "Red Dead Redemption",
+          "loser": "Borderlands 2",
+          "winner_share_pct": 79,
+          "loser_share_pct": 21
+        },
+        {
+          "round": 1,
+          "winner": "Grand Theft Auto: San Andreas",
+          "loser": "Mario Kart 8 Deluxe",
+          "winner_share_pct": 73,
+          "loser_share_pct": 27
+        },
+        {
+          "round": 1,
+          "winner": "Star Wars: Knights of the Old Republic",
+          "loser": "Tony Hawk Pro Skater 2",
+          "winner_share_pct": 55,
+          "loser_share_pct": 45
+        },
+        {
+          "round": 1,
+          "winner": "Fallout: New Vegas",
+          "loser": "League of Legends",
+          "winner_share_pct": 74,
+          "loser_share_pct": 26
+        },
+        {
+          "round": 1,
+          "winner": "World of Warcraft",
+          "loser": "Fortnite",
+          "winner_share_pct": 62,
+          "loser_share_pct": 38
+        },
+        {
+          "round": 1,
+          "winner": "Burnout 3: Takedown",
+          "loser": "Chrono Trigger",
+          "winner_share_pct": 59,
+          "loser_share_pct": 41
+        },
+        {
+          "round": 1,
+          "winner": "Call of Duty 4: Modern Warfare",
+          "loser": "GoldenEye 007",
+          "winner_share_pct": 72,
+          "loser_share_pct": 28
+        },
+        {
+          "round": 1,
+          "winner": "Dishonored",
+          "loser": "Journey",
+          "winner_share_pct": 70,
+          "loser_share_pct": 30
+        },
+        {
+          "round": 1,
+          "winner": "Portal 2",
+          "loser": "The Sims 3",
+          "winner_share_pct": 72,
+          "loser_share_pct": 28
+        },
+        {
+          "round": 1,
+          "winner": "God of War (2018)",
+          "loser": "StarCraft",
+          "winner_share_pct": 90,
+          "loser_share_pct": 10
+        },
+        {
+          "round": 1,
+          "winner": "Assassin's Creed IV: Black Flag",
+          "loser": "Sid Meier's Civilization IV",
+          "winner_share_pct": 85,
+          "loser_share_pct": 15
+        },
+        {
+          "round": 1,
+          "winner": "The Elder Scrolls V: Skyrim",
+          "loser": "The Legend of Zelda: Ocarina of Time",
+          "winner_share_pct": 63,
+          "loser_share_pct": 37
+        },
+        {
+          "round": 1,
+          "winner": "BioShock",
+          "loser": "Overwatch",
+          "winner_share_pct": 65,
+          "loser_share_pct": 35
+        },
+        {
+          "round": 1,
+          "winner": "Minecraft",
+          "loser": "Fable 2",
+          "winner_share_pct": 71,
+          "loser_share_pct": 29
+        },
+        {
+          "round": 1,
+          "winner": "The Witcher 3: Wild Hunt",
+          "loser": "Diablo II",
+          "winner_share_pct": 85,
+          "loser_share_pct": 15
+        },
+        {
+          "round": 1,
+          "winner": "Doom",
+          "loser": "Inside",
+          "winner_share_pct": 76,
+          "loser_share_pct": 24
+        },
+        {
+          "round": 1,
+          "winner": "Super Smash Bros. Ultimate",
+          "loser": "Super Mario World",
+          "winner_share_pct": 60,
+          "loser_share_pct": 40
+        },
+        {
+          "round": 1,
+          "winner": "The Last of Us",
+          "loser": "Metal Gear Solid 3: Snake Eater",
+          "winner_share_pct": 74,
+          "loser_share_pct": 26
+        },
+        {
+          "round": 1,
+          "winner": "Halo 2",
+          "loser": "Mass Effect 2",
+          "winner_share_pct": 69,
+          "loser_share_pct": 31
+        },
+        {
+          "round": 1,
+          "winner": "Grand Theft Auto V",
+          "loser": "Uncharted 2: Among Thieves",
+          "winner_share_pct": 75,
+          "loser_share_pct": 25
+        },
+        {
+          "round": 1,
+          "winner": "Pokemon Yellow",
+          "loser": "Street Fighter II",
+          "winner_share_pct": 53,
+          "loser_share_pct": 47
+        },
+        {
+          "round": 1,
+          "winner": "Batman: Arkham City",
+          "loser": "Super Mario 64",
+          "winner_share_pct": 61,
+          "loser_share_pct": 39
+        },
+        {
+          "round": 1,
+          "winner": "Dark Souls",
+          "loser": "Shadow of the Colossus",
+          "winner_share_pct": 66,
+          "loser_share_pct": 34
+        },
+        {
+          "round": 1,
+          "winner": "Rise of the Tomb Raider",
+          "loser": "Half-Life 2",
+          "winner_share_pct": 52,
+          "loser_share_pct": 48
+        },
+        {
+          "round": 1,
+          "winner": "Apex Legends",
+          "loser": "Super Metroid",
+          "winner_share_pct": 54,
+          "loser_share_pct": 46
+        },
+        {
+          "round": 1,
+          "winner": "Titanfall 2",
+          "loser": "Animal Crossing: New Horizons",
+          "winner_share_pct": 67,
+          "loser_share_pct": 33
+        },
+        {
+          "round": 1,
+          "winner": "Bloodborne",
+          "loser": "Half-Life: Alyx",
+          "winner_share_pct": 70,
+          "loser_share_pct": 30
+        },
+        {
+          "round": 1,
+          "winner": "Tetris",
+          "loser": "Rock Band",
+          "winner_share_pct": 68,
+          "loser_share_pct": 32
+        },
+        {
+          "round": 1,
+          "winner": "Metroid Prime",
+          "loser": "Hades",
+          "winner_share_pct": 54,
+          "loser_share_pct": 46
+        },
+        {
+          "round": 1,
+          "winner": "Super Mario Bros. 3",
+          "loser": "Persona 5 Royal",
+          "winner_share_pct": 70,
+          "loser_share_pct": 30
+        },
+        {
+          "round": 1,
+          "winner": "Resident Evil 4",
+          "loser": "Castlevania: Symphony of the Night",
+          "winner_share_pct": 79,
+          "loser_share_pct": 21
+        },
+        {
+          "round": 1,
+          "winner": "The Legend of Zelda: Breath of the Wild",
+          "loser": "Final Fantasy VII (1997)",
+          "winner_share_pct": 65,
+          "loser_share_pct": 35
+        }
+      ]
+    },
+    "2": {
+      "matches": 16,
+      "median_winner_share_pct": 59.5,
+      "mean_winner_share_pct": 63,
+      "closest_match": {
+        "round": 2,
+        "winner": "Grand Theft Auto: San Andreas",
+        "loser": "Red Dead Redemption",
+        "winner_share_pct": 51,
+        "loser_share_pct": 49
+      },
+      "biggest_blowout": {
+        "round": 2,
+        "winner": "God of War (2018)",
+        "loser": "Portal 2",
+        "winner_share_pct": 79,
+        "loser_share_pct": 21
+      },
+      "all_matches": [
+        {
+          "round": 2,
+          "winner": "Grand Theft Auto: San Andreas",
+          "loser": "Red Dead Redemption",
+          "winner_share_pct": 51,
+          "loser_share_pct": 49
+        },
+        {
+          "round": 2,
+          "winner": "Fallout: New Vegas",
+          "loser": "Star Wars: Knights of the Old Republic",
+          "winner_share_pct": 51,
+          "loser_share_pct": 49
+        },
+        {
+          "round": 2,
+          "winner": "World of Warcraft",
+          "loser": "Burnout 3: Takedown",
+          "winner_share_pct": 60,
+          "loser_share_pct": 40
+        },
+        {
+          "round": 2,
+          "winner": "Call of Duty 4: Modern Warfare",
+          "loser": "Dishonored",
+          "winner_share_pct": 78,
+          "loser_share_pct": 22
+        },
+        {
+          "round": 2,
+          "winner": "God of War (2018)",
+          "loser": "Portal 2",
+          "winner_share_pct": 79,
+          "loser_share_pct": 21
+        },
+        {
+          "round": 2,
+          "winner": "The Elder Scrolls V: Skyrim",
+          "loser": "Assassin's Creed IV: Black Flag",
+          "winner_share_pct": 58,
+          "loser_share_pct": 42
+        },
+        {
+          "round": 2,
+          "winner": "Minecraft",
+          "loser": "BioShock",
+          "winner_share_pct": 57,
+          "loser_share_pct": 43
+        },
+        {
+          "round": 2,
+          "winner": "The Witcher 3: Wild Hunt",
+          "loser": "Doom",
+          "winner_share_pct": 76,
+          "loser_share_pct": 24
+        },
+        {
+          "round": 2,
+          "winner": "The Last of Us",
+          "loser": "Super Smash Bros. Ultimate",
+          "winner_share_pct": 64,
+          "loser_share_pct": 36
+        },
+        {
+          "round": 2,
+          "winner": "Grand Theft Auto V",
+          "loser": "Halo 2",
+          "winner_share_pct": 72,
+          "loser_share_pct": 28
+        },
+        {
+          "round": 2,
+          "winner": "Batman: Arkham City",
+          "loser": "Pokemon Yellow",
+          "winner_share_pct": 67,
+          "loser_share_pct": 33
+        },
+        {
+          "round": 2,
+          "winner": "Dark Souls",
+          "loser": "Rise of the Tomb Raider",
+          "winner_share_pct": 54,
+          "loser_share_pct": 46
+        },
+        {
+          "round": 2,
+          "winner": "Titanfall 2",
+          "loser": "Apex Legends",
+          "winner_share_pct": 59,
+          "loser_share_pct": 41
+        },
+        {
+          "round": 2,
+          "winner": "Bloodborne",
+          "loser": "Tetris",
+          "winner_share_pct": 55,
+          "loser_share_pct": 45
+        },
+        {
+          "round": 2,
+          "winner": "Super Mario Bros. 3",
+          "loser": "Metroid Prime",
+          "winner_share_pct": 72,
+          "loser_share_pct": 28
+        },
+        {
+          "round": 2,
+          "winner": "The Legend of Zelda: Breath of the Wild",
+          "loser": "Resident Evil 4",
+          "winner_share_pct": 55,
+          "loser_share_pct": 45
+        }
+      ]
+    },
+    "3": {
+      "matches": 8,
+      "median_winner_share_pct": 64.0,
+      "mean_winner_share_pct": 63,
+      "closest_match": {
+        "round": 3,
+        "winner": "Bloodborne",
+        "loser": "Titanfall 2",
+        "winner_share_pct": 52,
+        "loser_share_pct": 48
+      },
+      "biggest_blowout": {
+        "round": 3,
+        "winner": "Call of Duty 4: Modern Warfare",
+        "loser": "World of Warcraft",
+        "winner_share_pct": 75,
+        "loser_share_pct": 25
+      },
+      "all_matches": [
+        {
+          "round": 3,
+          "winner": "Grand Theft Auto: San Andreas",
+          "loser": "Fallout: New Vegas",
+          "winner_share_pct": 69,
+          "loser_share_pct": 31
+        },
+        {
+          "round": 3,
+          "winner": "Call of Duty 4: Modern Warfare",
+          "loser": "World of Warcraft",
+          "winner_share_pct": 75,
+          "loser_share_pct": 25
+        },
+        {
+          "round": 3,
+          "winner": "God of War (2018)",
+          "loser": "The Elder Scrolls V: Skyrim",
+          "winner_share_pct": 64,
+          "loser_share_pct": 36
+        },
+        {
+          "round": 3,
+          "winner": "The Witcher 3: Wild Hunt",
+          "loser": "Minecraft",
+          "winner_share_pct": 58,
+          "loser_share_pct": 42
+        },
+        {
+          "round": 3,
+          "winner": "Grand Theft Auto V",
+          "loser": "The Last of Us",
+          "winner_share_pct": 58,
+          "loser_share_pct": 42
+        },
+        {
+          "round": 3,
+          "winner": "Batman: Arkham City",
+          "loser": "Dark Souls",
+          "winner_share_pct": 64,
+          "loser_share_pct": 36
+        },
+        {
+          "round": 3,
+          "winner": "Bloodborne",
+          "loser": "Titanfall 2",
+          "winner_share_pct": 52,
+          "loser_share_pct": 48
+        },
+        {
+          "round": 3,
+          "winner": "The Legend of Zelda: Breath of the Wild",
+          "loser": "Super Mario Bros. 3",
+          "winner_share_pct": 64,
+          "loser_share_pct": 36
+        }
+      ]
+    },
+    "4": {
+      "matches": 4,
+      "median_winner_share_pct": 62.5,
+      "mean_winner_share_pct": 62.8,
+      "closest_match": {
+        "round": 4,
+        "winner": "God of War (2018)",
+        "loser": "The Witcher 3: Wild Hunt",
+        "winner_share_pct": 61,
+        "loser_share_pct": 39
+      },
+      "biggest_blowout": {
+        "round": 4,
+        "winner": "The Legend of Zelda: Breath of the Wild",
+        "loser": "Bloodborne",
+        "winner_share_pct": 65,
+        "loser_share_pct": 35
+      },
+      "all_matches": [
+        {
+          "round": 4,
+          "winner": "Grand Theft Auto: San Andreas",
+          "loser": "Call of Duty 4: Modern Warfare",
+          "winner_share_pct": 63,
+          "loser_share_pct": 37
+        },
+        {
+          "round": 4,
+          "winner": "God of War (2018)",
+          "loser": "The Witcher 3: Wild Hunt",
+          "winner_share_pct": 61,
+          "loser_share_pct": 39
+        },
+        {
+          "round": 4,
+          "winner": "Grand Theft Auto V",
+          "loser": "Batman: Arkham City",
+          "winner_share_pct": 62,
+          "loser_share_pct": 38
+        },
+        {
+          "round": 4,
+          "winner": "The Legend of Zelda: Breath of the Wild",
+          "loser": "Bloodborne",
+          "winner_share_pct": 65,
+          "loser_share_pct": 35
+        }
+      ]
+    },
+    "5": {
+      "matches": 2,
+      "median_winner_share_pct": 58.0,
+      "mean_winner_share_pct": 58,
+      "closest_match": {
+        "round": 5,
+        "winner": "Grand Theft Auto V",
+        "loser": "The Legend of Zelda: Breath of the Wild",
+        "winner_share_pct": 55,
+        "loser_share_pct": 45
+      },
+      "biggest_blowout": {
+        "round": 5,
+        "winner": "God of War (2018)",
+        "loser": "Grand Theft Auto: San Andreas",
+        "winner_share_pct": 61,
+        "loser_share_pct": 39
+      },
+      "all_matches": [
+        {
+          "round": 5,
+          "winner": "God of War (2018)",
+          "loser": "Grand Theft Auto: San Andreas",
+          "winner_share_pct": 61,
+          "loser_share_pct": 39
+        },
+        {
+          "round": 5,
+          "winner": "Grand Theft Auto V",
+          "loser": "The Legend of Zelda: Breath of the Wild",
+          "winner_share_pct": 55,
+          "loser_share_pct": 45
+        }
+      ]
+    },
+    "6": {
+      "matches": 1,
+      "median_winner_share_pct": 62,
+      "mean_winner_share_pct": 62,
+      "closest_match": {
+        "round": 6,
+        "winner": "God of War (2018)",
+        "loser": "Grand Theft Auto V",
+        "winner_share_pct": 62,
+        "loser_share_pct": 38
+      },
+      "biggest_blowout": {
+        "round": 6,
+        "winner": "God of War (2018)",
+        "loser": "Grand Theft Auto V",
+        "winner_share_pct": 62,
+        "loser_share_pct": 38
+      },
+      "all_matches": [
+        {
+          "round": 6,
+          "winner": "God of War (2018)",
+          "loser": "Grand Theft Auto V",
+          "winner_share_pct": 62,
+          "loser_share_pct": 38
+        }
+      ]
+    }
+  },
+  "games": {
+    "Animal Crossing: New Horizons": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Titanfall 2",
+          "result": "L",
+          "game_share_pct": 33,
+          "opponent_share_pct": 67
+        }
+      ]
+    },
+    "Apex Legends": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Super Metroid",
+          "result": "W",
+          "game_share_pct": 54,
+          "opponent_share_pct": 46
+        },
+        {
+          "round": 2,
+          "opponent": "Titanfall 2",
+          "result": "L",
+          "game_share_pct": 41,
+          "opponent_share_pct": 59
+        }
+      ]
+    },
+    "Assassin's Creed IV: Black Flag": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Sid Meier's Civilization IV",
+          "result": "W",
+          "game_share_pct": 85,
+          "opponent_share_pct": 15
+        },
+        {
+          "round": 2,
+          "opponent": "The Elder Scrolls V: Skyrim",
+          "result": "L",
+          "game_share_pct": 42,
+          "opponent_share_pct": 58
+        }
+      ]
+    },
+    "Batman: Arkham City": {
+      "wins": 3,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Super Mario 64",
+          "result": "W",
+          "game_share_pct": 61,
+          "opponent_share_pct": 39
+        },
+        {
+          "round": 2,
+          "opponent": "Pokemon Yellow",
+          "result": "W",
+          "game_share_pct": 67,
+          "opponent_share_pct": 33
+        },
+        {
+          "round": 3,
+          "opponent": "Dark Souls",
+          "result": "W",
+          "game_share_pct": 64,
+          "opponent_share_pct": 36
+        },
+        {
+          "round": 4,
+          "opponent": "Grand Theft Auto V",
+          "result": "L",
+          "game_share_pct": 38,
+          "opponent_share_pct": 62
+        }
+      ]
+    },
+    "BioShock": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Overwatch",
+          "result": "W",
+          "game_share_pct": 65,
+          "opponent_share_pct": 35
+        },
+        {
+          "round": 2,
+          "opponent": "Minecraft",
+          "result": "L",
+          "game_share_pct": 43,
+          "opponent_share_pct": 57
+        }
+      ]
+    },
+    "Bloodborne": {
+      "wins": 3,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Half-Life: Alyx",
+          "result": "W",
+          "game_share_pct": 70,
+          "opponent_share_pct": 30
+        },
+        {
+          "round": 2,
+          "opponent": "Tetris",
+          "result": "W",
+          "game_share_pct": 55,
+          "opponent_share_pct": 45
+        },
+        {
+          "round": 3,
+          "opponent": "Titanfall 2",
+          "result": "W",
+          "game_share_pct": 52,
+          "opponent_share_pct": 48
+        },
+        {
+          "round": 4,
+          "opponent": "The Legend of Zelda: Breath of the Wild",
+          "result": "L",
+          "game_share_pct": 35,
+          "opponent_share_pct": 65
+        }
+      ]
+    },
+    "Borderlands 2": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Red Dead Redemption",
+          "result": "L",
+          "game_share_pct": 21,
+          "opponent_share_pct": 79
+        }
+      ]
+    },
+    "Burnout 3: Takedown": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Chrono Trigger",
+          "result": "W",
+          "game_share_pct": 59,
+          "opponent_share_pct": 41
+        },
+        {
+          "round": 2,
+          "opponent": "World of Warcraft",
+          "result": "L",
+          "game_share_pct": 40,
+          "opponent_share_pct": 60
+        }
+      ]
+    },
+    "Call of Duty 4: Modern Warfare": {
+      "wins": 3,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "GoldenEye 007",
+          "result": "W",
+          "game_share_pct": 72,
+          "opponent_share_pct": 28
+        },
+        {
+          "round": 2,
+          "opponent": "Dishonored",
+          "result": "W",
+          "game_share_pct": 78,
+          "opponent_share_pct": 22
+        },
+        {
+          "round": 3,
+          "opponent": "World of Warcraft",
+          "result": "W",
+          "game_share_pct": 75,
+          "opponent_share_pct": 25
+        },
+        {
+          "round": 4,
+          "opponent": "Grand Theft Auto: San Andreas",
+          "result": "L",
+          "game_share_pct": 37,
+          "opponent_share_pct": 63
+        }
+      ]
+    },
+    "Castlevania: Symphony of the Night": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Resident Evil 4",
+          "result": "L",
+          "game_share_pct": 21,
+          "opponent_share_pct": 79
+        }
+      ]
+    },
+    "Chrono Trigger": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Burnout 3: Takedown",
+          "result": "L",
+          "game_share_pct": 41,
+          "opponent_share_pct": 59
+        }
+      ]
+    },
+    "Dark Souls": {
+      "wins": 2,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Shadow of the Colossus",
+          "result": "W",
+          "game_share_pct": 66,
+          "opponent_share_pct": 34
+        },
+        {
+          "round": 2,
+          "opponent": "Rise of the Tomb Raider",
+          "result": "W",
+          "game_share_pct": 54,
+          "opponent_share_pct": 46
+        },
+        {
+          "round": 3,
+          "opponent": "Batman: Arkham City",
+          "result": "L",
+          "game_share_pct": 36,
+          "opponent_share_pct": 64
+        }
+      ]
+    },
+    "Diablo II": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "The Witcher 3: Wild Hunt",
+          "result": "L",
+          "game_share_pct": 15,
+          "opponent_share_pct": 85
+        }
+      ]
+    },
+    "Dishonored": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Journey",
+          "result": "W",
+          "game_share_pct": 70,
+          "opponent_share_pct": 30
+        },
+        {
+          "round": 2,
+          "opponent": "Call of Duty 4: Modern Warfare",
+          "result": "L",
+          "game_share_pct": 22,
+          "opponent_share_pct": 78
+        }
+      ]
+    },
+    "Doom": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Inside",
+          "result": "W",
+          "game_share_pct": 76,
+          "opponent_share_pct": 24
+        },
+        {
+          "round": 2,
+          "opponent": "The Witcher 3: Wild Hunt",
+          "result": "L",
+          "game_share_pct": 24,
+          "opponent_share_pct": 76
+        }
+      ]
+    },
+    "Fable 2": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Minecraft",
+          "result": "L",
+          "game_share_pct": 29,
+          "opponent_share_pct": 71
+        }
+      ]
+    },
+    "Fallout: New Vegas": {
+      "wins": 2,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "League of Legends",
+          "result": "W",
+          "game_share_pct": 74,
+          "opponent_share_pct": 26
+        },
+        {
+          "round": 2,
+          "opponent": "Star Wars: Knights of the Old Republic",
+          "result": "W",
+          "game_share_pct": 51,
+          "opponent_share_pct": 49
+        },
+        {
+          "round": 3,
+          "opponent": "Grand Theft Auto: San Andreas",
+          "result": "L",
+          "game_share_pct": 31,
+          "opponent_share_pct": 69
+        }
+      ]
+    },
+    "Final Fantasy VII (1997)": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "The Legend of Zelda: Breath of the Wild",
+          "result": "L",
+          "game_share_pct": 35,
+          "opponent_share_pct": 65
+        }
+      ]
+    },
+    "Fortnite": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "World of Warcraft",
+          "result": "L",
+          "game_share_pct": 38,
+          "opponent_share_pct": 62
+        }
+      ]
+    },
+    "God of War (2018)": {
+      "wins": 6,
+      "losses": 0,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "StarCraft",
+          "result": "W",
+          "game_share_pct": 90,
+          "opponent_share_pct": 10
+        },
+        {
+          "round": 2,
+          "opponent": "Portal 2",
+          "result": "W",
+          "game_share_pct": 79,
+          "opponent_share_pct": 21
+        },
+        {
+          "round": 3,
+          "opponent": "The Elder Scrolls V: Skyrim",
+          "result": "W",
+          "game_share_pct": 64,
+          "opponent_share_pct": 36
+        },
+        {
+          "round": 4,
+          "opponent": "The Witcher 3: Wild Hunt",
+          "result": "W",
+          "game_share_pct": 61,
+          "opponent_share_pct": 39
+        },
+        {
+          "round": 5,
+          "opponent": "Grand Theft Auto: San Andreas",
+          "result": "W",
+          "game_share_pct": 61,
+          "opponent_share_pct": 39
+        },
+        {
+          "round": 6,
+          "opponent": "Grand Theft Auto V",
+          "result": "W",
+          "game_share_pct": 62,
+          "opponent_share_pct": 38
+        }
+      ]
+    },
+    "GoldenEye 007": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Call of Duty 4: Modern Warfare",
+          "result": "L",
+          "game_share_pct": 28,
+          "opponent_share_pct": 72
+        }
+      ]
+    },
+    "Grand Theft Auto V": {
+      "wins": 5,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Uncharted 2: Among Thieves",
+          "result": "W",
+          "game_share_pct": 75,
+          "opponent_share_pct": 25
+        },
+        {
+          "round": 2,
+          "opponent": "Halo 2",
+          "result": "W",
+          "game_share_pct": 72,
+          "opponent_share_pct": 28
+        },
+        {
+          "round": 3,
+          "opponent": "The Last of Us",
+          "result": "W",
+          "game_share_pct": 58,
+          "opponent_share_pct": 42
+        },
+        {
+          "round": 4,
+          "opponent": "Batman: Arkham City",
+          "result": "W",
+          "game_share_pct": 62,
+          "opponent_share_pct": 38
+        },
+        {
+          "round": 5,
+          "opponent": "The Legend of Zelda: Breath of the Wild",
+          "result": "W",
+          "game_share_pct": 55,
+          "opponent_share_pct": 45
+        },
+        {
+          "round": 6,
+          "opponent": "God of War (2018)",
+          "result": "L",
+          "game_share_pct": 38,
+          "opponent_share_pct": 62
+        }
+      ]
+    },
+    "Grand Theft Auto: San Andreas": {
+      "wins": 4,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Mario Kart 8 Deluxe",
+          "result": "W",
+          "game_share_pct": 73,
+          "opponent_share_pct": 27
+        },
+        {
+          "round": 2,
+          "opponent": "Red Dead Redemption",
+          "result": "W",
+          "game_share_pct": 51,
+          "opponent_share_pct": 49
+        },
+        {
+          "round": 3,
+          "opponent": "Fallout: New Vegas",
+          "result": "W",
+          "game_share_pct": 69,
+          "opponent_share_pct": 31
+        },
+        {
+          "round": 4,
+          "opponent": "Call of Duty 4: Modern Warfare",
+          "result": "W",
+          "game_share_pct": 63,
+          "opponent_share_pct": 37
+        },
+        {
+          "round": 5,
+          "opponent": "God of War (2018)",
+          "result": "L",
+          "game_share_pct": 39,
+          "opponent_share_pct": 61
+        }
+      ]
+    },
+    "Hades": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Metroid Prime",
+          "result": "L",
+          "game_share_pct": 46,
+          "opponent_share_pct": 54
+        }
+      ]
+    },
+    "Half-Life 2": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Rise of the Tomb Raider",
+          "result": "L",
+          "game_share_pct": 48,
+          "opponent_share_pct": 52
+        }
+      ]
+    },
+    "Half-Life: Alyx": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Bloodborne",
+          "result": "L",
+          "game_share_pct": 30,
+          "opponent_share_pct": 70
+        }
+      ]
+    },
+    "Halo 2": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Mass Effect 2",
+          "result": "W",
+          "game_share_pct": 69,
+          "opponent_share_pct": 31
+        },
+        {
+          "round": 2,
+          "opponent": "Grand Theft Auto V",
+          "result": "L",
+          "game_share_pct": 28,
+          "opponent_share_pct": 72
+        }
+      ]
+    },
+    "Inside": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Doom",
+          "result": "L",
+          "game_share_pct": 24,
+          "opponent_share_pct": 76
+        }
+      ]
+    },
+    "Journey": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Dishonored",
+          "result": "L",
+          "game_share_pct": 30,
+          "opponent_share_pct": 70
+        }
+      ]
+    },
+    "League of Legends": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Fallout: New Vegas",
+          "result": "L",
+          "game_share_pct": 26,
+          "opponent_share_pct": 74
+        }
+      ]
+    },
+    "Mario Kart 8 Deluxe": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Grand Theft Auto: San Andreas",
+          "result": "L",
+          "game_share_pct": 27,
+          "opponent_share_pct": 73
+        }
+      ]
+    },
+    "Mass Effect 2": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Halo 2",
+          "result": "L",
+          "game_share_pct": 31,
+          "opponent_share_pct": 69
+        }
+      ]
+    },
+    "Metal Gear Solid 3: Snake Eater": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "The Last of Us",
+          "result": "L",
+          "game_share_pct": 26,
+          "opponent_share_pct": 74
+        }
+      ]
+    },
+    "Metroid Prime": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Hades",
+          "result": "W",
+          "game_share_pct": 54,
+          "opponent_share_pct": 46
+        },
+        {
+          "round": 2,
+          "opponent": "Super Mario Bros. 3",
+          "result": "L",
+          "game_share_pct": 28,
+          "opponent_share_pct": 72
+        }
+      ]
+    },
+    "Minecraft": {
+      "wins": 2,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Fable 2",
+          "result": "W",
+          "game_share_pct": 71,
+          "opponent_share_pct": 29
+        },
+        {
+          "round": 2,
+          "opponent": "BioShock",
+          "result": "W",
+          "game_share_pct": 57,
+          "opponent_share_pct": 43
+        },
+        {
+          "round": 3,
+          "opponent": "The Witcher 3: Wild Hunt",
+          "result": "L",
+          "game_share_pct": 42,
+          "opponent_share_pct": 58
+        }
+      ]
+    },
+    "Overwatch": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "BioShock",
+          "result": "L",
+          "game_share_pct": 35,
+          "opponent_share_pct": 65
+        }
+      ]
+    },
+    "Persona 5 Royal": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Super Mario Bros. 3",
+          "result": "L",
+          "game_share_pct": 30,
+          "opponent_share_pct": 70
+        }
+      ]
+    },
+    "Pokemon Yellow": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Street Fighter II",
+          "result": "W",
+          "game_share_pct": 53,
+          "opponent_share_pct": 47
+        },
+        {
+          "round": 2,
+          "opponent": "Batman: Arkham City",
+          "result": "L",
+          "game_share_pct": 33,
+          "opponent_share_pct": 67
+        }
+      ]
+    },
+    "Portal 2": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "The Sims 3",
+          "result": "W",
+          "game_share_pct": 72,
+          "opponent_share_pct": 28
+        },
+        {
+          "round": 2,
+          "opponent": "God of War (2018)",
+          "result": "L",
+          "game_share_pct": 21,
+          "opponent_share_pct": 79
+        }
+      ]
+    },
+    "Red Dead Redemption": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Borderlands 2",
+          "result": "W",
+          "game_share_pct": 79,
+          "opponent_share_pct": 21
+        },
+        {
+          "round": 2,
+          "opponent": "Grand Theft Auto: San Andreas",
+          "result": "L",
+          "game_share_pct": 49,
+          "opponent_share_pct": 51
+        }
+      ]
+    },
+    "Resident Evil 4": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Castlevania: Symphony of the Night",
+          "result": "W",
+          "game_share_pct": 79,
+          "opponent_share_pct": 21
+        },
+        {
+          "round": 2,
+          "opponent": "The Legend of Zelda: Breath of the Wild",
+          "result": "L",
+          "game_share_pct": 45,
+          "opponent_share_pct": 55
+        }
+      ]
+    },
+    "Rise of the Tomb Raider": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Half-Life 2",
+          "result": "W",
+          "game_share_pct": 52,
+          "opponent_share_pct": 48
+        },
+        {
+          "round": 2,
+          "opponent": "Dark Souls",
+          "result": "L",
+          "game_share_pct": 46,
+          "opponent_share_pct": 54
+        }
+      ]
+    },
+    "Rock Band": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Tetris",
+          "result": "L",
+          "game_share_pct": 32,
+          "opponent_share_pct": 68
+        }
+      ]
+    },
+    "Shadow of the Colossus": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Dark Souls",
+          "result": "L",
+          "game_share_pct": 34,
+          "opponent_share_pct": 66
+        }
+      ]
+    },
+    "Sid Meier's Civilization IV": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Assassin's Creed IV: Black Flag",
+          "result": "L",
+          "game_share_pct": 15,
+          "opponent_share_pct": 85
+        }
+      ]
+    },
+    "Star Wars: Knights of the Old Republic": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Tony Hawk Pro Skater 2",
+          "result": "W",
+          "game_share_pct": 55,
+          "opponent_share_pct": 45
+        },
+        {
+          "round": 2,
+          "opponent": "Fallout: New Vegas",
+          "result": "L",
+          "game_share_pct": 49,
+          "opponent_share_pct": 51
+        }
+      ]
+    },
+    "StarCraft": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "God of War (2018)",
+          "result": "L",
+          "game_share_pct": 10,
+          "opponent_share_pct": 90
+        }
+      ]
+    },
+    "Street Fighter II": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Pokemon Yellow",
+          "result": "L",
+          "game_share_pct": 47,
+          "opponent_share_pct": 53
+        }
+      ]
+    },
+    "Super Mario 64": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Batman: Arkham City",
+          "result": "L",
+          "game_share_pct": 39,
+          "opponent_share_pct": 61
+        }
+      ]
+    },
+    "Super Mario Bros. 3": {
+      "wins": 2,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Persona 5 Royal",
+          "result": "W",
+          "game_share_pct": 70,
+          "opponent_share_pct": 30
+        },
+        {
+          "round": 2,
+          "opponent": "Metroid Prime",
+          "result": "W",
+          "game_share_pct": 72,
+          "opponent_share_pct": 28
+        },
+        {
+          "round": 3,
+          "opponent": "The Legend of Zelda: Breath of the Wild",
+          "result": "L",
+          "game_share_pct": 36,
+          "opponent_share_pct": 64
+        }
+      ]
+    },
+    "Super Mario World": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Super Smash Bros. Ultimate",
+          "result": "L",
+          "game_share_pct": 40,
+          "opponent_share_pct": 60
+        }
+      ]
+    },
+    "Super Metroid": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Apex Legends",
+          "result": "L",
+          "game_share_pct": 46,
+          "opponent_share_pct": 54
+        }
+      ]
+    },
+    "Super Smash Bros. Ultimate": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Super Mario World",
+          "result": "W",
+          "game_share_pct": 60,
+          "opponent_share_pct": 40
+        },
+        {
+          "round": 2,
+          "opponent": "The Last of Us",
+          "result": "L",
+          "game_share_pct": 36,
+          "opponent_share_pct": 64
+        }
+      ]
+    },
+    "Tetris": {
+      "wins": 1,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Rock Band",
+          "result": "W",
+          "game_share_pct": 68,
+          "opponent_share_pct": 32
+        },
+        {
+          "round": 2,
+          "opponent": "Bloodborne",
+          "result": "L",
+          "game_share_pct": 45,
+          "opponent_share_pct": 55
+        }
+      ]
+    },
+    "The Elder Scrolls V: Skyrim": {
+      "wins": 2,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "The Legend of Zelda: Ocarina of Time",
+          "result": "W",
+          "game_share_pct": 63,
+          "opponent_share_pct": 37
+        },
+        {
+          "round": 2,
+          "opponent": "Assassin's Creed IV: Black Flag",
+          "result": "W",
+          "game_share_pct": 58,
+          "opponent_share_pct": 42
+        },
+        {
+          "round": 3,
+          "opponent": "God of War (2018)",
+          "result": "L",
+          "game_share_pct": 36,
+          "opponent_share_pct": 64
+        }
+      ]
+    },
+    "The Last of Us": {
+      "wins": 2,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Metal Gear Solid 3: Snake Eater",
+          "result": "W",
+          "game_share_pct": 74,
+          "opponent_share_pct": 26
+        },
+        {
+          "round": 2,
+          "opponent": "Super Smash Bros. Ultimate",
+          "result": "W",
+          "game_share_pct": 64,
+          "opponent_share_pct": 36
+        },
+        {
+          "round": 3,
+          "opponent": "Grand Theft Auto V",
+          "result": "L",
+          "game_share_pct": 42,
+          "opponent_share_pct": 58
+        }
+      ]
+    },
+    "The Legend of Zelda: Breath of the Wild": {
+      "wins": 4,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Final Fantasy VII (1997)",
+          "result": "W",
+          "game_share_pct": 65,
+          "opponent_share_pct": 35
+        },
+        {
+          "round": 2,
+          "opponent": "Resident Evil 4",
+          "result": "W",
+          "game_share_pct": 55,
+          "opponent_share_pct": 45
+        },
+        {
+          "round": 3,
+          "opponent": "Super Mario Bros. 3",
+          "result": "W",
+          "game_share_pct": 64,
+          "opponent_share_pct": 36
+        },
+        {
+          "round": 4,
+          "opponent": "Bloodborne",
+          "result": "W",
+          "game_share_pct": 65,
+          "opponent_share_pct": 35
+        },
+        {
+          "round": 5,
+          "opponent": "Grand Theft Auto V",
+          "result": "L",
+          "game_share_pct": 45,
+          "opponent_share_pct": 55
+        }
+      ]
+    },
+    "The Legend of Zelda: Ocarina of Time": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "The Elder Scrolls V: Skyrim",
+          "result": "L",
+          "game_share_pct": 37,
+          "opponent_share_pct": 63
+        }
+      ]
+    },
+    "The Sims 3": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Portal 2",
+          "result": "L",
+          "game_share_pct": 28,
+          "opponent_share_pct": 72
+        }
+      ]
+    },
+    "The Witcher 3: Wild Hunt": {
+      "wins": 3,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Diablo II",
+          "result": "W",
+          "game_share_pct": 85,
+          "opponent_share_pct": 15
+        },
+        {
+          "round": 2,
+          "opponent": "Doom",
+          "result": "W",
+          "game_share_pct": 76,
+          "opponent_share_pct": 24
+        },
+        {
+          "round": 3,
+          "opponent": "Minecraft",
+          "result": "W",
+          "game_share_pct": 58,
+          "opponent_share_pct": 42
+        },
+        {
+          "round": 4,
+          "opponent": "God of War (2018)",
+          "result": "L",
+          "game_share_pct": 39,
+          "opponent_share_pct": 61
+        }
+      ]
+    },
+    "Titanfall 2": {
+      "wins": 2,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Animal Crossing: New Horizons",
+          "result": "W",
+          "game_share_pct": 67,
+          "opponent_share_pct": 33
+        },
+        {
+          "round": 2,
+          "opponent": "Apex Legends",
+          "result": "W",
+          "game_share_pct": 59,
+          "opponent_share_pct": 41
+        },
+        {
+          "round": 3,
+          "opponent": "Bloodborne",
+          "result": "L",
+          "game_share_pct": 48,
+          "opponent_share_pct": 52
+        }
+      ]
+    },
+    "Tony Hawk Pro Skater 2": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Star Wars: Knights of the Old Republic",
+          "result": "L",
+          "game_share_pct": 45,
+          "opponent_share_pct": 55
+        }
+      ]
+    },
+    "Uncharted 2: Among Thieves": {
+      "wins": 0,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Grand Theft Auto V",
+          "result": "L",
+          "game_share_pct": 25,
+          "opponent_share_pct": 75
+        }
+      ]
+    },
+    "World of Warcraft": {
+      "wins": 2,
+      "losses": 1,
+      "matches": [
+        {
+          "round": 1,
+          "opponent": "Fortnite",
+          "result": "W",
+          "game_share_pct": 62,
+          "opponent_share_pct": 38
+        },
+        {
+          "round": 2,
+          "opponent": "Burnout 3: Takedown",
+          "result": "W",
+          "game_share_pct": 60,
+          "opponent_share_pct": 40
+        },
+        {
+          "round": 3,
+          "opponent": "Call of Duty 4: Modern Warfare",
+          "result": "L",
+          "game_share_pct": 25,
+          "opponent_share_pct": 75
+        }
+      ]
+    }
+  }
+}
