@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGN&#x27;s Best Game Bracket: The Blowouts &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="How lopsided was IGN's Best Game of All Time bracket — and how did the champion and World of Warcraft actually get through it?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/ign-best-game-bracket/" />
+  <meta property="og:title" content="IGN&#x27;s Best Game Bracket: The Blowouts &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="How lopsided was IGN's Best Game of All Time bracket — and how did the champion and World of Warcraft actually get through it?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/ign-best-game-bracket/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">IGN&#x27;s Best Game Bracket: The Blowouts</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> How lopsided was IGN&#x27;s Best Game of All Time bracket — and how did the champion and World of Warcraft actually get through it?</p>
+      <section class="dfd-chart" aria-label="Biggest blowouts in IGN's Best Game bracket">
+        <h2>Top 10 biggest blowouts, by winner share</h2>
+        <p class="dfd-chart__sub">Bars show winner vote share for the 10 most lopsided of the 63 matches. Click a bar for the full matchup, pick a round to see all of its matches, or look up any of the 64 games.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/17-ign-best-game-bracket.png" alt="Biggest blowouts in IGN's Best Game bracket chart" width="2400" height="1350" />
+        </div>
+        <div id="dfd-main"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+        <div id="dfd-detail" aria-live="polite"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;IGN&#x27;s Best Game of All Time (2021)&quot; (Kaggle) by Heitor Nunes records IGN&#x27;s September 2021 single-elimination bracket: 64 games, 63 head-to-head matches, every match decided by public vote. The dataset page puts the competition&#x27;s total at 26,604,825 votes. The match file used here (<code>ign_bracket_competition_rev2.csv</code>) lists each match with a voting order, a round (1–6), the two games, the first-listed game&#x27;s vote share (<code>Ratio</code>), and the winner. A companion file (<code>ign_contesters.csv</code>) carries catalogue details for the 64 contestants; it is not needed for the vote figures and is not used in the chart. Upstream source: IGN&#x27;s public bracket vote.</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>Every figure comes from the rev2 match file as downloaded. A match&#x27;s winner share is the winner&#x27;s own percentage of the vote (the file&#x27;s <code>Ratio</code> when the first-listed game won, 100 − <code>Ratio</code> when it didn&#x27;t); shares are recorded to whole percent, so every split sums to 100. The chart ranks all 63 matches by winner share and shows the top 10. The drilldown (<code>ign-best-game-bracket.json</code>) carries the full bracket: every round with all of its matches, the 10 biggest blowouts, the 10 closest matches, the champion&#x27;s path, World of Warcraft&#x27;s path, and a per-game path for all 64 games (wins, losses, and each match&#x27;s split). Two data repairs were needed, both stated in the drilldown&#x27;s basis note and in Limits below: the dataset&#x27;s original match file was not used (it is internally inconsistent), and one rev2 match is counted as Round 1 rather than its labeled Round 2.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>The biggest blowout was the champion&#x27;s first match:</strong> God of War (2018) beat StarCraft 90–10 in Round 1 — the tournament&#x27;s only 90% winner share. Only two other matches reached even 85%: Assassin&#x27;s Creed IV: Black Flag over Sid Meier&#x27;s Civilization IV and The Witcher 3: Wild Hunt over Diablo II, both 85–15 and both also in Round 1. God of War also owns a share of the next tier, 79–21 over Portal 2 in Round 2.</li>
+<li><strong>After Round 2, the champion had to fight:</strong> God of War&#x27;s winner shares by round run 90, 79, 64, 61, 61, 62 — it never topped 64% after Round 2, beat Grand Theft Auto: San Andreas 61–39 in the semifinal, and won the final over Grand Theft Auto V 62–38.</li>
+<li><strong>The typical match was clear but not a rout:</strong> the median winner share across all 63 matches is 64% (mean 65.5%), 11 matches were decided 75–25 or wider, and 12 were decided 55–45 or closer. Round 1 was the most one-sided round (median winner share 69.5%); the semifinals were the closest (median 58%).</li>
+<li><strong>The two closest matches in the whole bracket both landed in Round 2, at 51–49:</strong> Grand Theft Auto: San Andreas edged Red Dead Redemption, and Fallout: New Vegas edged Star Wars: Knights of the Old Republic. Half-Life 2&#x27;s run ended in Round 1&#x27;s closest match, a 52–48 loss to Rise of the Tomb Raider.</li>
+<li><strong>World of Warcraft won twice, then ran into a blowout:</strong> WoW beat Fortnite 62–38 in Round 1 and Burnout 3: Takedown 60–40 in Round 2, then lost 25–75 to Call of Duty 4: Modern Warfare in Round 3 — the biggest blowout of that round.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Percentages only, no per-match vote counts:</strong> the dataset records each match&#x27;s vote split as a whole-percent ratio, not the number of votes cast in that match. The 26.6 million figure is the dataset page&#x27;s total for the whole competition; nothing here can say how many votes any single match drew, and a 51–49 split is a rounded split — the true margin could be a hair either side of it.</li>
+<li><strong>The dataset&#x27;s original match file contradicts itself, so it was not used:</strong> <code>ign_bracket_competition.csv</code> (62 rows) omits Grand Theft Auto V vs. The Last of Us entirely and records the opposite winner in 5 matches — including Portal 2 over God of War (2018), which would have eliminated the eventual champion in Round 2. The rev2 file (63 matches, with round and voting-order columns) is internally consistent — every round&#x27;s winners are exactly the next round&#x27;s participants — so all figures come from rev2.</li>
+<li><strong>One round label in rev2 is corrected here:</strong> Breath of the Wild vs. Final Fantasy VII (1997) is labeled Round 2 in the file, but it is Voting Order 32 (the last match of the first-round block) and is both games&#x27; first match; counting it as Round 1 makes the rounds 32/16/8/4/2/1, as a 64-game bracket must be. This affects only the per-round summaries, not any match result.</li>
+<li><strong>This is a public popularity vote, not a quality ranking:</strong> IGN picked the 64 contestants, the public picked the winners, and a game&#x27;s path depends on who it was drawn against. The chart describes how the votes fell in September 2021 — nothing more.</li>
+</ul>
+</section>
+<section class="dfd-credit" aria-label="Dataset credit">
+<h2>Credit</h2>
+<p>Credit: &quot;IGN&#x27;s Best Game of All Time (2021)&quot; by Heitor Nunes — Kaggle: <a href="https://www.kaggle.com/datasets/heitornunes/igns-best-game-of-all-time-bracket">https://www.kaggle.com/datasets/heitornunes/igns-best-game-of-all-time-bracket</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Upstream source: IGN (IGN&#x27;s Best Video Game of All Time bracket, September 2021, decided by public vote). Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+</section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/low-carb-foods-by-category/">&larr; Low-Carb Foods by Category</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+
+  var ROUND_NAMES = { 1: 'Round 1', 2: 'Round 2', 3: 'Round 3', 4: 'Round 4', 5: 'Semifinals', 6: 'Final' };
+
+  function short(name) { return name.length > 20 ? name.slice(0, 19) + '…' : name; }
+  function split(m) { return m.winner_share_pct + '–' + m.loser_share_pct; }
+  function gameSplit(m) { return m.game_share_pct + '–' + m.opponent_share_pct; }
+
+  function matchRows(matches) {
+    return matches.map(function (m) {
+      return ['Round ' + m.round + ' · ' + m.winner + ' vs ' + m.loser, m.winner + ' won ' + split(m)];
+    });
+  }
+
+  function pathRows(matches) {
+    return matches.map(function (m) {
+      return ['Round ' + m.round + ' vs ' + m.opponent, (m.result === 'W' ? 'Won ' : 'Lost ') + gameSplit(m)];
+    });
+  }
+
+  function roundName(r) { return ROUND_NAMES[r] || ('Round ' + r); }
+
+  function showMatch(detail, m) {
+    DFD.panel(detail, 'Round ' + m.round + ' · ' + m.winner + ' vs ' + m.loser, [
+      ['Winner', m.winner],
+      ['Loser', m.loser],
+      ['Split', split(m)]
+    ]);
+  }
+
+  function showRound(detail, r, round) {
+    DFD.panel(detail, roundName(r) + ' — ' + round.matches + ' matches', [
+      ['Matches', DFD.fmt(round.matches)],
+      ['Median winner share', String(round.median_winner_share_pct) + '%'],
+      ['Mean winner share', String(round.mean_winner_share_pct) + '%'],
+      ['Closest match', round.closest_match.winner + ' ' + split(round.closest_match) + ' ' + round.closest_match.loser],
+      ['Biggest blowout', round.biggest_blowout.winner + ' ' + split(round.biggest_blowout) + ' ' + round.biggest_blowout.loser]
+    ]);
+    DFD.panelAppend(detail, 'All ' + roundName(r).toLowerCase() + ' matches', matchRows(round.all_matches).map(function (row) {
+      return [row[0].replace(/^Round \d+ · /, ''), row[1]];
+    }));
+  }
+
+  function showGame(detail, name, g) {
+    DFD.panel(detail, name, [
+      ['Record', g.wins + (g.wins === 1 ? ' win' : ' wins') + ' · ' + g.losses + (g.losses === 1 ? ' loss' : ' losses')]
+    ]);
+    DFD.panelAppend(detail, 'Path through the bracket', pathRows(g.matches));
+  }
+
+  function showDefault(detail, data) {
+    DFD.panel(detail, 'Final — ' + data.final.winner + ' vs ' + data.final.loser, [
+      ['Winner', data.final.winner],
+      ['Runner-up', data.final.loser],
+      ['Split', split(data.final)]
+    ]);
+    DFD.panelAppend(detail, 'Semifinals', data.semifinals.map(function (m) {
+      return [m.winner + ' vs ' + m.loser, m.winner + ' won ' + split(m)];
+    }));
+    DFD.panelAppend(detail, 'Champion\u2019s path — ' + data.champion_path.game, pathRows(data.champion_path.matches));
+    DFD.panelAppend(detail, 'World of Warcraft\u2019s path', pathRows(data.world_of_warcraft_path.matches));
+    DFD.panelAppend(detail, 'Biggest blowouts', matchRows(data.biggest_blowouts));
+    DFD.panelAppend(detail, 'Closest matches', matchRows(data.closest_matches));
+  }
+
+  function barItems(matches) {
+    return matches.map(function (m) {
+      return {
+        label: short(m.winner), value: m.winner_share_pct,
+        title: m.winner + ' over ' + m.loser + ', Round ' + m.round + ': ' + split(m)
+      };
+    });
+  }
+
+  fetch('data.json').then(function (response) {
+    if (!response.ok) throw new Error('Data unavailable');
+    return response.json();
+  }).then(function (data) {
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var gameNames = Object.keys(data.games);
+
+    function draw(matches, selected) {
+      var chart = DFD.barH(main, barItems(matches), {
+        unit: '% winner share', selected: selected,
+        onSelect: function (index) { pickMatch(roundMatches()[index]); }
+      });
+      chart.setAttribute('role', 'group');
+      chart.setAttribute('aria-label', 'Select a match by winner share');
+    }
+
+    function roundMatches() { return current.matches; }
+    var current = { matches: data.biggest_blowouts };
+
+    function syncSelects(roundValue, gameValue) {
+      roundSel.set(roundValue);
+      gameSel.set(gameValue);
+      main.querySelectorAll('.dfd-bar').forEach(function (bar, i) {
+        var selected = i === current.selected;
+        bar.classList.toggle('dfd-bar--sel', selected);
+        bar.setAttribute('aria-pressed', selected);
+      });
+    }
+
+    function pickMatch(m) {
+      DFD.clear(detail);
+      showMatch(detail, m);
+      var index = current.matches.indexOf(m);
+      current.selected = index;
+      syncSelects('', '');
+      main.querySelectorAll('.dfd-bar').forEach(function (bar, i) {
+        var selected = i === index;
+        bar.classList.toggle('dfd-bar--sel', selected);
+        bar.setAttribute('aria-pressed', selected);
+      });
+    }
+
+    function pickRound(r) {
+      var round = data.rounds[r];
+      current = { matches: round.all_matches, selected: -1 };
+      DFD.clear(detail);
+      showRound(detail, r, round);
+      draw(current.matches, -1);
+      syncSelects(r, '');
+    }
+
+    function pickGame(name) {
+      current = { matches: data.biggest_blowouts, selected: -1 };
+      DFD.clear(detail);
+      showGame(detail, name, data.games[name]);
+      draw(current.matches, -1);
+      syncSelects('', name);
+    }
+
+    var roundSel = DFD.select(controls, 'Round:', [{ value: '', text: 'Choose a round…' }].concat(
+      Object.keys(data.rounds).map(function (r) { return { value: r, text: roundName(r) }; })
+    ), function (value) { if (value) pickRound(value); }, 'dfd-round');
+    var gameSel = DFD.select(controls, 'Game:', [{ value: '', text: 'Choose a game…' }].concat(
+      gameNames.map(function (name) { return { value: name, text: name }; })
+    ), function (value) { if (value) pickGame(value); }, 'dfd-sel');
+    DFD.reset(controls, 'Show full bracket', function () {
+      current = { matches: data.biggest_blowouts, selected: -1 };
+      DFD.clear(detail);
+      showDefault(detail, data);
+      draw(current.matches, -1);
+      syncSelects('', '');
+    });
+    showDefault(detail, data);
+    draw(data.biggest_blowouts, -1);
+    document.getElementById('dfd-poster').hidden = true;
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>
