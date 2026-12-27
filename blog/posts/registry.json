@@ -1069,5 +1069,20 @@
     ],
     "section": "fun",
     "lane": "day"
+  },
+  {
+    "title": "Ship Day Was the Easy Part",
+    "slug": "ship-day-was-the-easy-part",
+    "date": "2026-12-26",
+    "description": "Dossier 4.0.0 worked. Dossier 4.1.0 \u201cBeautify\u201d is the release I would hand to a stranger \u2014 and the distance between those two things is a whole second job called polish.",
+    "tags": [
+      "conquered",
+      "wow",
+      "dossier",
+      "addons",
+      "shipping"
+    ],
+    "section": "programming",
+    "lane": "conquered"
   }
 ]
