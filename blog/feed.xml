@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>Loose Ends #2</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=loose-ends-002</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=loose-ends-002</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The second Loose Ends roundup — a haunted tracker, a 212-gigabyte dataset, a font drawn by everyone, and Christmas week fragments.</description>
+      <category>loose-ends</category>
+    </item>
+    <item>
       <title>Ship Day Was the Easy Part</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=ship-day-was-the-easy-part</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=ship-day-was-the-easy-part</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=unified-framework-crawl-budget-management-indexation-governance-robots-txt</guid>
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
       <description>A comprehensive guide to managing crawl budgets, indexation anomalies (such as 'Indexed, though blocked by robots.txt'), platform constraints, link obfuscation, and edge-caching conflicts.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>Mathematical Limits and Coordination Dynamics in Distributed Database Systems</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=mathematical-limits-coordination-dynamics-distributed-database-systems</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=mathematical-limits-coordination-dynamics-distributed-database-systems</guid>
-      <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
-      <description>An analysis of consensus protocols (Raft, Paxos, Multi-Paxos, PBFT), performance tradeoffs, and systemic limits like the FLP Impossibility Theorem, the PACELC frontier, the PRAM bounds, and the SNOW Theorem.</description>
       <category>conquered</category>
     </item>
   </channel>
