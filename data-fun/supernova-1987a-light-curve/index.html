@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supernova 1987A&#x27;s Light Curve &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="How does a supernova fade — and how long did Supernova 1987A take to get to its peak in the first place?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/supernova-1987a-light-curve/" />
+  <meta property="og:title" content="Supernova 1987A&#x27;s Light Curve &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="How does a supernova fade — and how long did Supernova 1987A take to get to its peak in the first place?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/supernova-1987a-light-curve/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Supernova 1987A&#x27;s Light Curve</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> How does a supernova fade — and how long did Supernova 1987A take to get to its peak in the first place?</p>
+      <section class="dfd-chart" aria-label="Supernova 1987A bolometric light curve">
+        <h2>Bolometric luminosity over time</h2>
+        <p class="dfd-chart__sub">Each of the 45 measurements is one point, in units of 10⁴¹ erg per second on a linear scale. Click a point to see its day, luminosity, and share of peak — or pick a phase or measurement below.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/18-supernova-1987a-light-curve.png" alt="Supernova 1987A bolometric light curve chart" width="2400" height="1350" />
+        </div>
+        <div id="dfd-main"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+        <div id="dfd-detail" aria-live="polite"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;SN 1987A bolometric lightcurve&quot; (Kaggle) by Jonathan Mushkin is a single small file with two rows: 45 measurement times in days since the explosion, and the matching bolometric luminosity at each time, given as log₁₀ luminosity in erg per second. Bolometric means the total light across infrared, visible, and ultraviolet, per the dataset page. The measurements run from day 1.14 to day 439.69. Upstream source: Suntzeff &amp; Bouchet, &quot;The Bolometric Light Curve of SN 1987A. I. Results from ESO and CTIO U to Q0 Photometry,&quot; Astronomical Journal 99, 650 (1990), DOI 10.1086/115358, as the dataset page itself acknowledges.</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>The file&#x27;s two rows were reshaped into 45 (day, luminosity) points. Every luminosity on the chart is 10 raised to the file&#x27;s log₁₀ value, shown on a linear scale in units of 10⁴¹ erg per second — no log axis, no smoothing, no interpolation, and no points filtered out. Percentages are relative to the highest sampled point. The drilldown (<code>supernova-1987a-light-curve.json</code>) carries all 45 points, the same points grouped into four phases (first light and dip, rise to peak, early decline, and the long tail), and the milestone points: first measurement, early dip, peak, first sampled point below half of peak, first sampled point below one-tenth of peak, and last measurement.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>It dipped before it rose:</strong> the first measurement, at day 1.14, is 5.01×10⁴¹ erg/s, but by day 10.79 the supernova had fallen to 1.73×10⁴¹ erg/s — 34.4% of that first point, and the lowest point of the early measurements.</li>
+<li><strong>The rise to peak took about three months:</strong> from that dip it climbed steadily for roughly 79 days, reaching its peak at day 89.63 with 7.74×10⁴¹ erg/s — 4.49 times the dip, and about 202 million times the Sun&#x27;s luminosity using the standard solar luminosity of 3.828×10³³ erg/s.</li>
+<li><strong>The fall from peak was fast at first:</strong> the day-121.67 measurement is the first sampled point below half of peak (3.47×10⁴¹ erg/s), only about a month after the peak, and by day 188.07 it was down to 1.77×10⁴¹ erg/s — close to where the early dip had been.</li>
+<li><strong>Then came the long tail:</strong> the day-280.92 measurement is the first sampled point below one-tenth of peak, and the decline kept slowing rather than stopping. The last measurement, at day 439.69, is 1.41×10⁴⁰ erg/s.</li>
+<li><strong>End to end, the fade is 55-fold:</strong> that last point is just 1.82% of peak — the supernova ended this record about 55 times fainter than it was at its brightest sampled point, more than a year after it exploded.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Sampled points, not a continuous curve:</strong> there are 45 measurements, with a median gap of 6.02 days and a largest gap of 26.44 days (day 130.65 to day 157.09). The true peak could sit between samples, and statements like &quot;first below half of peak&quot; mean the first <em>sampled</em> point below that level — the crossing itself happened somewhere between measurements.</li>
+<li><strong>This record ends at day 439.69:</strong> Supernova 1987A did not stop shining then; this dataset simply stops there. Nothing here describes its later behaviour.</li>
+<li><strong>Luminosities are converted, not re-measured:</strong> the file stores log₁₀ values rounded to three decimal places, so the converted erg-per-second figures inherit that rounding. Ratios between points (the dip, the 4.49× rise, the 55-fold fade) are computed from those same rounded values.</li>
+<li><strong>One dataset, one supernova:</strong> this is the light curve of a single, famously unusual supernova, compiled from one 1990 paper. It is not a template for how all supernovae behave — the slow, ~90-day rise is part of what made 1987A distinctive.</li>
+</ul>
+</section>
+<section class="dfd-credit" aria-label="Dataset credit">
+<h2>Credit</h2>
+<p>Credit: &quot;SN 1987A bolometric lightcurve&quot; by Jonathan Mushkin — Kaggle: <a href="https://www.kaggle.com/datasets/jonathanmushkin/lightcurve">https://www.kaggle.com/datasets/jonathanmushkin/lightcurve</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Upstream source: Suntzeff &amp; Bouchet, &quot;The Bolometric Light Curve of SN 1987A. I.&quot;, Astronomical Journal 99, 650 (1990), DOI 10.1086/115358. Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+</section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/ign-best-game-bracket/">&larr; IGN&#x27;s Best Game Bracket: The Blowouts</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+
+  function ptLabel(p) { return 'Day ' + p.day + ' — ' + p.luminosity_x1e41_erg_s + ' ×10⁴¹ erg/s'; }
+
+  function showPoint(detail, p) {
+    DFD.panel(detail, 'Day ' + p.day, [
+      ['Days since explosion', String(p.day)],
+      ['Luminosity', p.luminosity_x1e41_erg_s + ' ×10⁴¹ erg/s'],
+      ['log₁₀ luminosity (erg/s)', String(p.log10_luminosity_erg_s)],
+      ['Share of peak', p.pct_of_peak + '%']
+    ]);
+  }
+
+  function showPhase(detail, phase) {
+    DFD.panel(detail, phase.label, [
+      ['Measurements', String(phase.points.length)]
+    ]);
+    DFD.panelAppend(detail, 'Points in this phase', phase.points.map(function (p) {
+      return ['Day ' + p.day, p.luminosity_x1e41_erg_s + ' ×10⁴¹ erg/s · ' + p.pct_of_peak + '% of peak'];
+    }));
+  }
+
+  function showDefault(detail, data) {
+    DFD.panel(detail, 'Peak — day ' + data.peak.day, [
+      ['Days since explosion', String(data.peak.day)],
+      ['Luminosity', data.peak.luminosity_x1e41_erg_s + ' ×10⁴¹ erg/s'],
+      ['Share of peak', data.peak.pct_of_peak + '%']
+    ]);
+    DFD.panelAppend(detail, 'Milestones', data.milestones.map(function (m) {
+      return [m.label, 'Day ' + m.point.day + ' · ' + m.point.luminosity_x1e41_erg_s + ' ×10⁴¹ erg/s · ' + m.point.pct_of_peak + '% of peak'];
+    }));
+  }
+
+  function toScatter(list) {
+    return list.map(function (p) {
+      return { x: p.day, y: p.luminosity_x1e41_erg_s, label: 'Day ' + p.day, sub: p.luminosity_x1e41_erg_s + ' ×10⁴¹ erg/s, ' + p.pct_of_peak + '% of peak' };
+    });
+  }
+
+  fetch('data.json').then(function (response) {
+    if (!response.ok) throw new Error('Data unavailable');
+    return response.json();
+  }).then(function (data) {
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var current = { list: data.all_points, selected: -1 };
+
+    function draw() {
+      var chart = DFD.scatter(main, toScatter(current.list), {
+        xLabel: 'days since explosion', selected: current.selected,
+        onPick: function (index) { pickPoint(current.list[index]); }
+      });
+      chart.setAttribute('role', 'group');
+      chart.setAttribute('aria-label', 'Select a measurement by day and luminosity');
+    }
+
+    function syncSelects(phaseValue, pointValue) {
+      phaseSel.set(phaseValue);
+      pointSel.set(pointValue);
+      main.querySelectorAll('.dfd-pt').forEach(function (pt, i) {
+        var selected = i === current.selected;
+        pt.classList.toggle('dfd-pt--sel', selected);
+        pt.setAttribute('aria-pressed', selected);
+      });
+    }
+
+    function pickPoint(p) {
+      var index = current.list.indexOf(p);
+      current.selected = index;
+      DFD.clear(detail);
+      showPoint(detail, p);
+      syncSelects('', String(p.day));
+    }
+
+    function pickPhase(id) {
+      var phase = null;
+      data.phases.forEach(function (ph) { if (ph.id === id) phase = ph; });
+      if (!phase) return;
+      current = { list: phase.points, selected: -1 };
+      DFD.clear(detail);
+      showPhase(detail, phase);
+      draw();
+      syncSelects(id, '');
+    }
+
+    function pickDay(day) {
+      var found = null;
+      data.all_points.forEach(function (p) { if (String(p.day) === day) found = p; });
+      if (!found) return;
+      current = { list: data.all_points, selected: data.all_points.indexOf(found) };
+      DFD.clear(detail);
+      showPoint(detail, found);
+      draw();
+      syncSelects('', day);
+    }
+
+    var phaseSel = DFD.select(controls, 'Phase:', [{ value: '', text: 'Choose a phase…' }].concat(
+      data.phases.map(function (ph) { return { value: ph.id, text: ph.label }; })
+    ), function (value) { if (value) pickPhase(value); }, 'dfd-phase');
+    var pointSel = DFD.select(controls, 'Measurement:', [{ value: '', text: 'Choose a measurement…' }].concat(
+      data.all_points.map(function (p) { return { value: String(p.day), text: ptLabel(p) }; })
+    ), function (value) { if (value) pickDay(value); }, 'dfd-sel');
+    DFD.reset(controls, 'Show full light curve', function () {
+      current = { list: data.all_points, selected: -1 };
+      DFD.clear(detail);
+      showDefault(detail, data);
+      draw();
+      syncSelects('', '');
+    });
+    showDefault(detail, data);
+    draw();
+    document.getElementById('dfd-poster').hidden = true;
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>
