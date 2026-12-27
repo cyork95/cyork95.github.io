@@ -1084,5 +1084,18 @@
     ],
     "section": "programming",
     "lane": "conquered"
+  },
+  {
+    "title": "Loose Ends #2",
+    "slug": "loose-ends-002",
+    "date": "2026-12-27",
+    "description": "The second Loose Ends roundup — a haunted tracker, a 212-gigabyte dataset, a font drawn by everyone, and Christmas week fragments.",
+    "tags": [
+      "loose-ends",
+      "roundup",
+      "christmas"
+    ],
+    "section": "fun",
+    "lane": "loose-ends"
   }
 ]
