@@ -1,0 +1,730 @@
+{
+  "basis": "All 45 measurements from the dataset file '1987A bolometric lightcurve.txt' (two rows: days since explosion, and log10 luminosity in erg/second), reshaped into points. Luminosities are 10^log10 values computed from the file; percentages are relative to the peak sampled point (day 89.63). No points were filtered, interpolated, or smoothed.",
+  "peak": {
+    "day": 89.63,
+    "log10_luminosity_erg_s": 41.889,
+    "luminosity_erg_s": 7.744617978025239e+41,
+    "luminosity_x1e41_erg_s": 7.745,
+    "pct_of_peak": 100.0
+  },
+  "phases": [
+    {
+      "id": "first-light-and-dip",
+      "label": "Days 1.1-10.8: first light, then a dip",
+      "points": [
+        {
+          "day": 1.14,
+          "log10_luminosity_erg_s": 41.7,
+          "luminosity_erg_s": 5.011872336272755e+41,
+          "luminosity_x1e41_erg_s": 5.012,
+          "pct_of_peak": 64.7
+        },
+        {
+          "day": 4.7,
+          "log10_luminosity_erg_s": 41.245,
+          "luminosity_erg_s": 1.7579236139586824e+41,
+          "luminosity_x1e41_erg_s": 1.758,
+          "pct_of_peak": 22.7
+        },
+        {
+          "day": 10.79,
+          "log10_luminosity_erg_s": 41.237,
+          "luminosity_erg_s": 1.725837891990211e+41,
+          "luminosity_x1e41_erg_s": 1.726,
+          "pct_of_peak": 22.3
+        }
+      ]
+    },
+    {
+      "id": "rise-to-peak",
+      "label": "Days 14.8-89.6: the long rise to peak",
+      "points": [
+        {
+          "day": 14.82,
+          "log10_luminosity_erg_s": 41.293,
+          "luminosity_erg_s": 1.9633602768360433e+41,
+          "luminosity_x1e41_erg_s": 1.963,
+          "pct_of_peak": 25.4
+        },
+        {
+          "day": 19.73,
+          "log10_luminosity_erg_s": 41.357,
+          "luminosity_erg_s": 2.275097430772067e+41,
+          "luminosity_x1e41_erg_s": 2.275,
+          "pct_of_peak": 29.4
+        },
+        {
+          "day": 24.75,
+          "log10_luminosity_erg_s": 41.424,
+          "luminosity_erg_s": 2.6546055619755363e+41,
+          "luminosity_x1e41_erg_s": 2.655,
+          "pct_of_peak": 34.3
+        },
+        {
+          "day": 30.77,
+          "log10_luminosity_erg_s": 41.491,
+          "luminosity_erg_s": 3.097419299216578e+41,
+          "luminosity_x1e41_erg_s": 3.097,
+          "pct_of_peak": 40.0
+        },
+        {
+          "day": 34.76,
+          "log10_luminosity_erg_s": 41.531,
+          "luminosity_erg_s": 3.396252725904075e+41,
+          "luminosity_x1e41_erg_s": 3.396,
+          "pct_of_peak": 43.9
+        },
+        {
+          "day": 41.71,
+          "log10_luminosity_erg_s": 41.616,
+          "luminosity_erg_s": 4.13047501990161e+41,
+          "luminosity_x1e41_erg_s": 4.13,
+          "pct_of_peak": 53.3
+        },
+        {
+          "day": 45.7,
+          "log10_luminosity_erg_s": 41.663,
+          "luminosity_erg_s": 4.6025657358135256e+41,
+          "luminosity_x1e41_erg_s": 4.603,
+          "pct_of_peak": 59.4
+        },
+        {
+          "day": 51.7,
+          "log10_luminosity_erg_s": 41.725,
+          "luminosity_erg_s": 5.308844442309901e+41,
+          "luminosity_x1e41_erg_s": 5.309,
+          "pct_of_peak": 68.5
+        },
+        {
+          "day": 54.7,
+          "log10_luminosity_erg_s": 41.751,
+          "luminosity_erg_s": 5.6363765582595144e+41,
+          "luminosity_x1e41_erg_s": 5.636,
+          "pct_of_peak": 72.8
+        },
+        {
+          "day": 59.72,
+          "log10_luminosity_erg_s": 41.79,
+          "luminosity_erg_s": 6.16595001861481e+41,
+          "luminosity_x1e41_erg_s": 6.166,
+          "pct_of_peak": 79.6
+        },
+        {
+          "day": 63.67,
+          "log10_luminosity_erg_s": 41.819,
+          "luminosity_erg_s": 6.5917389524432535e+41,
+          "luminosity_x1e41_erg_s": 6.592,
+          "pct_of_peak": 85.1
+        },
+        {
+          "day": 70.68,
+          "log10_luminosity_erg_s": 41.857,
+          "luminosity_erg_s": 7.194489780036984e+41,
+          "luminosity_x1e41_erg_s": 7.194,
+          "pct_of_peak": 92.9
+        },
+        {
+          "day": 75.68,
+          "log10_luminosity_erg_s": 41.876,
+          "luminosity_erg_s": 7.516228940182015e+41,
+          "luminosity_x1e41_erg_s": 7.516,
+          "pct_of_peak": 97.1
+        },
+        {
+          "day": 80.67,
+          "log10_luminosity_erg_s": 41.887,
+          "luminosity_erg_s": 7.709034690644308e+41,
+          "luminosity_x1e41_erg_s": 7.709,
+          "pct_of_peak": 99.5
+        },
+        {
+          "day": 85.72,
+          "log10_luminosity_erg_s": 41.888,
+          "luminosity_erg_s": 7.72680585095699e+41,
+          "luminosity_x1e41_erg_s": 7.727,
+          "pct_of_peak": 99.8
+        },
+        {
+          "day": 89.63,
+          "log10_luminosity_erg_s": 41.889,
+          "luminosity_erg_s": 7.744617978025239e+41,
+          "luminosity_x1e41_erg_s": 7.745,
+          "pct_of_peak": 100.0
+        }
+      ]
+    },
+    {
+      "id": "early-decline",
+      "label": "Days 95.7-188.1: early decline",
+      "points": [
+        {
+          "day": 95.65,
+          "log10_luminosity_erg_s": 41.869,
+          "luminosity_erg_s": 7.396052750582375e+41,
+          "luminosity_x1e41_erg_s": 7.396,
+          "pct_of_peak": 95.5
+        },
+        {
+          "day": 101.64,
+          "log10_luminosity_erg_s": 41.832,
+          "luminosity_erg_s": 6.792036326171857e+41,
+          "luminosity_x1e41_erg_s": 6.792,
+          "pct_of_peak": 87.7
+        },
+        {
+          "day": 104.67,
+          "log10_luminosity_erg_s": 41.8,
+          "luminosity_erg_s": 6.3095734448018915e+41,
+          "luminosity_x1e41_erg_s": 6.31,
+          "pct_of_peak": 81.5
+        },
+        {
+          "day": 110.67,
+          "log10_luminosity_erg_s": 41.71,
+          "luminosity_erg_s": 5.128613839913659e+41,
+          "luminosity_x1e41_erg_s": 5.129,
+          "pct_of_peak": 66.2
+        },
+        {
+          "day": 115.65,
+          "log10_luminosity_erg_s": 41.618,
+          "luminosity_erg_s": 4.1495404263436494e+41,
+          "luminosity_x1e41_erg_s": 4.15,
+          "pct_of_peak": 53.6
+        },
+        {
+          "day": 121.67,
+          "log10_luminosity_erg_s": 41.54,
+          "luminosity_erg_s": 3.4673685045253094e+41,
+          "luminosity_x1e41_erg_s": 3.467,
+          "pct_of_peak": 44.8
+        },
+        {
+          "day": 125.66,
+          "log10_luminosity_erg_s": 41.514,
+          "luminosity_erg_s": 3.26587832172338e+41,
+          "luminosity_x1e41_erg_s": 3.266,
+          "pct_of_peak": 42.2
+        },
+        {
+          "day": 130.65,
+          "log10_luminosity_erg_s": 41.492,
+          "luminosity_erg_s": 3.1045595881283366e+41,
+          "luminosity_x1e41_erg_s": 3.105,
+          "pct_of_peak": 40.1
+        },
+        {
+          "day": 157.09,
+          "log10_luminosity_erg_s": 41.378,
+          "luminosity_erg_s": 2.387811282913178e+41,
+          "luminosity_x1e41_erg_s": 2.388,
+          "pct_of_peak": 30.8
+        },
+        {
+          "day": 164.09,
+          "log10_luminosity_erg_s": 41.349,
+          "luminosity_erg_s": 2.2335722228305143e+41,
+          "luminosity_x1e41_erg_s": 2.234,
+          "pct_of_peak": 28.8
+        },
+        {
+          "day": 175.09,
+          "log10_luminosity_erg_s": 41.301,
+          "luminosity_erg_s": 1.999861869632753e+41,
+          "luminosity_x1e41_erg_s": 2.0,
+          "pct_of_peak": 25.8
+        },
+        {
+          "day": 188.07,
+          "log10_luminosity_erg_s": 41.248,
+          "luminosity_erg_s": 1.770108958317411e+41,
+          "luminosity_x1e41_erg_s": 1.77,
+          "pct_of_peak": 22.9
+        }
+      ]
+    },
+    {
+      "id": "radioactive-tail",
+      "label": "Days 201.0-439.7: the long tail",
+      "points": [
+        {
+          "day": 200.97,
+          "log10_luminosity_erg_s": 41.193,
+          "luminosity_erg_s": 1.5595525028269458e+41,
+          "luminosity_x1e41_erg_s": 1.56,
+          "pct_of_peak": 20.1
+        },
+        {
+          "day": 214.98,
+          "log10_luminosity_erg_s": 41.135,
+          "luminosity_erg_s": 1.3645831365889183e+41,
+          "luminosity_x1e41_erg_s": 1.365,
+          "pct_of_peak": 17.6
+        },
+        {
+          "day": 237.99,
+          "log10_luminosity_erg_s": 41.041,
+          "luminosity_erg_s": 1.099005839432513e+41,
+          "luminosity_x1e41_erg_s": 1.099,
+          "pct_of_peak": 14.2
+        },
+        {
+          "day": 245.94,
+          "log10_luminosity_erg_s": 41.009,
+          "luminosity_erg_s": 1.0209394837076808e+41,
+          "luminosity_x1e41_erg_s": 1.021,
+          "pct_of_peak": 13.2
+        },
+        {
+          "day": 260.82,
+          "log10_luminosity_erg_s": 40.941,
+          "luminosity_erg_s": 8.729713683881167e+40,
+          "luminosity_x1e41_erg_s": 0.873,
+          "pct_of_peak": 11.3
+        },
+        {
+          "day": 280.92,
+          "log10_luminosity_erg_s": 40.861,
+          "luminosity_erg_s": 7.261059574351499e+40,
+          "luminosity_x1e41_erg_s": 0.726,
+          "pct_of_peak": 9.4
+        },
+        {
+          "day": 301.85,
+          "log10_luminosity_erg_s": 40.765,
+          "luminosity_erg_s": 5.821032177708721e+40,
+          "luminosity_x1e41_erg_s": 0.582,
+          "pct_of_peak": 7.5
+        },
+        {
+          "day": 321.8,
+          "log10_luminosity_erg_s": 40.686,
+          "luminosity_erg_s": 4.85288500162121e+40,
+          "luminosity_x1e41_erg_s": 0.485,
+          "pct_of_peak": 6.3
+        },
+        {
+          "day": 339.81,
+          "log10_luminosity_erg_s": 40.602,
+          "luminosity_erg_s": 3.999447497610945e+40,
+          "luminosity_x1e41_erg_s": 0.4,
+          "pct_of_peak": 5.2
+        },
+        {
+          "day": 361.8,
+          "log10_luminosity_erg_s": 40.503,
+          "luminosity_erg_s": 3.1841975217261256e+40,
+          "luminosity_x1e41_erg_s": 0.318,
+          "pct_of_peak": 4.1
+        },
+        {
+          "day": 381.73,
+          "log10_luminosity_erg_s": 40.417,
+          "luminosity_erg_s": 2.612161354399216e+40,
+          "luminosity_x1e41_erg_s": 0.261,
+          "pct_of_peak": 3.4
+        },
+        {
+          "day": 401.71,
+          "log10_luminosity_erg_s": 40.327,
+          "luminosity_erg_s": 2.1232444620002105e+40,
+          "luminosity_x1e41_erg_s": 0.212,
+          "pct_of_peak": 2.7
+        },
+        {
+          "day": 418.7,
+          "log10_luminosity_erg_s": 40.246,
+          "luminosity_erg_s": 1.7619760464116382e+40,
+          "luminosity_x1e41_erg_s": 0.176,
+          "pct_of_peak": 2.3
+        },
+        {
+          "day": 439.69,
+          "log10_luminosity_erg_s": 40.148,
+          "luminosity_erg_s": 1.4060475241299244e+40,
+          "luminosity_x1e41_erg_s": 0.141,
+          "pct_of_peak": 1.8
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "label": "First measurement",
+      "point": {
+        "day": 1.14,
+        "log10_luminosity_erg_s": 41.7,
+        "luminosity_erg_s": 5.011872336272755e+41,
+        "luminosity_x1e41_erg_s": 5.012,
+        "pct_of_peak": 64.7
+      }
+    },
+    {
+      "label": "Early dip (lowest of the first three points)",
+      "point": {
+        "day": 10.79,
+        "log10_luminosity_erg_s": 41.237,
+        "luminosity_erg_s": 1.725837891990211e+41,
+        "luminosity_x1e41_erg_s": 1.726,
+        "pct_of_peak": 22.3
+      }
+    },
+    {
+      "label": "Peak",
+      "point": {
+        "day": 89.63,
+        "log10_luminosity_erg_s": 41.889,
+        "luminosity_erg_s": 7.744617978025239e+41,
+        "luminosity_x1e41_erg_s": 7.745,
+        "pct_of_peak": 100.0
+      }
+    },
+    {
+      "label": "First sampled point below half of peak",
+      "point": {
+        "day": 121.67,
+        "log10_luminosity_erg_s": 41.54,
+        "luminosity_erg_s": 3.4673685045253094e+41,
+        "luminosity_x1e41_erg_s": 3.467,
+        "pct_of_peak": 44.8
+      }
+    },
+    {
+      "label": "First sampled point below one-tenth of peak",
+      "point": {
+        "day": 280.92,
+        "log10_luminosity_erg_s": 40.861,
+        "luminosity_erg_s": 7.261059574351499e+40,
+        "luminosity_x1e41_erg_s": 0.726,
+        "pct_of_peak": 9.4
+      }
+    },
+    {
+      "label": "Last measurement",
+      "point": {
+        "day": 439.69,
+        "log10_luminosity_erg_s": 40.148,
+        "luminosity_erg_s": 1.4060475241299244e+40,
+        "luminosity_x1e41_erg_s": 0.141,
+        "pct_of_peak": 1.8
+      }
+    }
+  ],
+  "all_points": [
+    {
+      "day": 1.14,
+      "log10_luminosity_erg_s": 41.7,
+      "luminosity_erg_s": 5.011872336272755e+41,
+      "luminosity_x1e41_erg_s": 5.012,
+      "pct_of_peak": 64.7
+    },
+    {
+      "day": 4.7,
+      "log10_luminosity_erg_s": 41.245,
+      "luminosity_erg_s": 1.7579236139586824e+41,
+      "luminosity_x1e41_erg_s": 1.758,
+      "pct_of_peak": 22.7
+    },
+    {
+      "day": 10.79,
+      "log10_luminosity_erg_s": 41.237,
+      "luminosity_erg_s": 1.725837891990211e+41,
+      "luminosity_x1e41_erg_s": 1.726,
+      "pct_of_peak": 22.3
+    },
+    {
+      "day": 14.82,
+      "log10_luminosity_erg_s": 41.293,
+      "luminosity_erg_s": 1.9633602768360433e+41,
+      "luminosity_x1e41_erg_s": 1.963,
+      "pct_of_peak": 25.4
+    },
+    {
+      "day": 19.73,
+      "log10_luminosity_erg_s": 41.357,
+      "luminosity_erg_s": 2.275097430772067e+41,
+      "luminosity_x1e41_erg_s": 2.275,
+      "pct_of_peak": 29.4
+    },
+    {
+      "day": 24.75,
+      "log10_luminosity_erg_s": 41.424,
+      "luminosity_erg_s": 2.6546055619755363e+41,
+      "luminosity_x1e41_erg_s": 2.655,
+      "pct_of_peak": 34.3
+    },
+    {
+      "day": 30.77,
+      "log10_luminosity_erg_s": 41.491,
+      "luminosity_erg_s": 3.097419299216578e+41,
+      "luminosity_x1e41_erg_s": 3.097,
+      "pct_of_peak": 40.0
+    },
+    {
+      "day": 34.76,
+      "log10_luminosity_erg_s": 41.531,
+      "luminosity_erg_s": 3.396252725904075e+41,
+      "luminosity_x1e41_erg_s": 3.396,
+      "pct_of_peak": 43.9
+    },
+    {
+      "day": 41.71,
+      "log10_luminosity_erg_s": 41.616,
+      "luminosity_erg_s": 4.13047501990161e+41,
+      "luminosity_x1e41_erg_s": 4.13,
+      "pct_of_peak": 53.3
+    },
+    {
+      "day": 45.7,
+      "log10_luminosity_erg_s": 41.663,
+      "luminosity_erg_s": 4.6025657358135256e+41,
+      "luminosity_x1e41_erg_s": 4.603,
+      "pct_of_peak": 59.4
+    },
+    {
+      "day": 51.7,
+      "log10_luminosity_erg_s": 41.725,
+      "luminosity_erg_s": 5.308844442309901e+41,
+      "luminosity_x1e41_erg_s": 5.309,
+      "pct_of_peak": 68.5
+    },
+    {
+      "day": 54.7,
+      "log10_luminosity_erg_s": 41.751,
+      "luminosity_erg_s": 5.6363765582595144e+41,
+      "luminosity_x1e41_erg_s": 5.636,
+      "pct_of_peak": 72.8
+    },
+    {
+      "day": 59.72,
+      "log10_luminosity_erg_s": 41.79,
+      "luminosity_erg_s": 6.16595001861481e+41,
+      "luminosity_x1e41_erg_s": 6.166,
+      "pct_of_peak": 79.6
+    },
+    {
+      "day": 63.67,
+      "log10_luminosity_erg_s": 41.819,
+      "luminosity_erg_s": 6.5917389524432535e+41,
+      "luminosity_x1e41_erg_s": 6.592,
+      "pct_of_peak": 85.1
+    },
+    {
+      "day": 70.68,
+      "log10_luminosity_erg_s": 41.857,
+      "luminosity_erg_s": 7.194489780036984e+41,
+      "luminosity_x1e41_erg_s": 7.194,
+      "pct_of_peak": 92.9
+    },
+    {
+      "day": 75.68,
+      "log10_luminosity_erg_s": 41.876,
+      "luminosity_erg_s": 7.516228940182015e+41,
+      "luminosity_x1e41_erg_s": 7.516,
+      "pct_of_peak": 97.1
+    },
+    {
+      "day": 80.67,
+      "log10_luminosity_erg_s": 41.887,
+      "luminosity_erg_s": 7.709034690644308e+41,
+      "luminosity_x1e41_erg_s": 7.709,
+      "pct_of_peak": 99.5
+    },
+    {
+      "day": 85.72,
+      "log10_luminosity_erg_s": 41.888,
+      "luminosity_erg_s": 7.72680585095699e+41,
+      "luminosity_x1e41_erg_s": 7.727,
+      "pct_of_peak": 99.8
+    },
+    {
+      "day": 89.63,
+      "log10_luminosity_erg_s": 41.889,
+      "luminosity_erg_s": 7.744617978025239e+41,
+      "luminosity_x1e41_erg_s": 7.745,
+      "pct_of_peak": 100.0
+    },
+    {
+      "day": 95.65,
+      "log10_luminosity_erg_s": 41.869,
+      "luminosity_erg_s": 7.396052750582375e+41,
+      "luminosity_x1e41_erg_s": 7.396,
+      "pct_of_peak": 95.5
+    },
+    {
+      "day": 101.64,
+      "log10_luminosity_erg_s": 41.832,
+      "luminosity_erg_s": 6.792036326171857e+41,
+      "luminosity_x1e41_erg_s": 6.792,
+      "pct_of_peak": 87.7
+    },
+    {
+      "day": 104.67,
+      "log10_luminosity_erg_s": 41.8,
+      "luminosity_erg_s": 6.3095734448018915e+41,
+      "luminosity_x1e41_erg_s": 6.31,
+      "pct_of_peak": 81.5
+    },
+    {
+      "day": 110.67,
+      "log10_luminosity_erg_s": 41.71,
+      "luminosity_erg_s": 5.128613839913659e+41,
+      "luminosity_x1e41_erg_s": 5.129,
+      "pct_of_peak": 66.2
+    },
+    {
+      "day": 115.65,
+      "log10_luminosity_erg_s": 41.618,
+      "luminosity_erg_s": 4.1495404263436494e+41,
+      "luminosity_x1e41_erg_s": 4.15,
+      "pct_of_peak": 53.6
+    },
+    {
+      "day": 121.67,
+      "log10_luminosity_erg_s": 41.54,
+      "luminosity_erg_s": 3.4673685045253094e+41,
+      "luminosity_x1e41_erg_s": 3.467,
+      "pct_of_peak": 44.8
+    },
+    {
+      "day": 125.66,
+      "log10_luminosity_erg_s": 41.514,
+      "luminosity_erg_s": 3.26587832172338e+41,
+      "luminosity_x1e41_erg_s": 3.266,
+      "pct_of_peak": 42.2
+    },
+    {
+      "day": 130.65,
+      "log10_luminosity_erg_s": 41.492,
+      "luminosity_erg_s": 3.1045595881283366e+41,
+      "luminosity_x1e41_erg_s": 3.105,
+      "pct_of_peak": 40.1
+    },
+    {
+      "day": 157.09,
+      "log10_luminosity_erg_s": 41.378,
+      "luminosity_erg_s": 2.387811282913178e+41,
+      "luminosity_x1e41_erg_s": 2.388,
+      "pct_of_peak": 30.8
+    },
+    {
+      "day": 164.09,
+      "log10_luminosity_erg_s": 41.349,
+      "luminosity_erg_s": 2.2335722228305143e+41,
+      "luminosity_x1e41_erg_s": 2.234,
+      "pct_of_peak": 28.8
+    },
+    {
+      "day": 175.09,
+      "log10_luminosity_erg_s": 41.301,
+      "luminosity_erg_s": 1.999861869632753e+41,
+      "luminosity_x1e41_erg_s": 2.0,
+      "pct_of_peak": 25.8
+    },
+    {
+      "day": 188.07,
+      "log10_luminosity_erg_s": 41.248,
+      "luminosity_erg_s": 1.770108958317411e+41,
+      "luminosity_x1e41_erg_s": 1.77,
+      "pct_of_peak": 22.9
+    },
+    {
+      "day": 200.97,
+      "log10_luminosity_erg_s": 41.193,
+      "luminosity_erg_s": 1.5595525028269458e+41,
+      "luminosity_x1e41_erg_s": 1.56,
+      "pct_of_peak": 20.1
+    },
+    {
+      "day": 214.98,
+      "log10_luminosity_erg_s": 41.135,
+      "luminosity_erg_s": 1.3645831365889183e+41,
+      "luminosity_x1e41_erg_s": 1.365,
+      "pct_of_peak": 17.6
+    },
+    {
+      "day": 237.99,
+      "log10_luminosity_erg_s": 41.041,
+      "luminosity_erg_s": 1.099005839432513e+41,
+      "luminosity_x1e41_erg_s": 1.099,
+      "pct_of_peak": 14.2
+    },
+    {
+      "day": 245.94,
+      "log10_luminosity_erg_s": 41.009,
+      "luminosity_erg_s": 1.0209394837076808e+41,
+      "luminosity_x1e41_erg_s": 1.021,
+      "pct_of_peak": 13.2
+    },
+    {
+      "day": 260.82,
+      "log10_luminosity_erg_s": 40.941,
+      "luminosity_erg_s": 8.729713683881167e+40,
+      "luminosity_x1e41_erg_s": 0.873,
+      "pct_of_peak": 11.3
+    },
+    {
+      "day": 280.92,
+      "log10_luminosity_erg_s": 40.861,
+      "luminosity_erg_s": 7.261059574351499e+40,
+      "luminosity_x1e41_erg_s": 0.726,
+      "pct_of_peak": 9.4
+    },
+    {
+      "day": 301.85,
+      "log10_luminosity_erg_s": 40.765,
+      "luminosity_erg_s": 5.821032177708721e+40,
+      "luminosity_x1e41_erg_s": 0.582,
+      "pct_of_peak": 7.5
+    },
+    {
+      "day": 321.8,
+      "log10_luminosity_erg_s": 40.686,
+      "luminosity_erg_s": 4.85288500162121e+40,
+      "luminosity_x1e41_erg_s": 0.485,
+      "pct_of_peak": 6.3
+    },
+    {
+      "day": 339.81,
+      "log10_luminosity_erg_s": 40.602,
+      "luminosity_erg_s": 3.999447497610945e+40,
+      "luminosity_x1e41_erg_s": 0.4,
+      "pct_of_peak": 5.2
+    },
+    {
+      "day": 361.8,
+      "log10_luminosity_erg_s": 40.503,
+      "luminosity_erg_s": 3.1841975217261256e+40,
+      "luminosity_x1e41_erg_s": 0.318,
+      "pct_of_peak": 4.1
+    },
+    {
+      "day": 381.73,
+      "log10_luminosity_erg_s": 40.417,
+      "luminosity_erg_s": 2.612161354399216e+40,
+      "luminosity_x1e41_erg_s": 0.261,
+      "pct_of_peak": 3.4
+    },
+    {
+      "day": 401.71,
+      "log10_luminosity_erg_s": 40.327,
+      "luminosity_erg_s": 2.1232444620002105e+40,
+      "luminosity_x1e41_erg_s": 0.212,
+      "pct_of_peak": 2.7
+    },
+    {
+      "day": 418.7,
+      "log10_luminosity_erg_s": 40.246,
+      "luminosity_erg_s": 1.7619760464116382e+40,
+      "luminosity_x1e41_erg_s": 0.176,
+      "pct_of_peak": 2.3
+    },
+    {
+      "day": 439.69,
+      "log10_luminosity_erg_s": 40.148,
+      "luminosity_erg_s": 1.4060475241299244e+40,
+      "luminosity_x1e41_erg_s": 0.141,
+      "pct_of_peak": 1.8
+    }
+  ]
+}
