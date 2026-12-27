@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>Ship Day Was the Easy Part</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=ship-day-was-the-easy-part</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=ship-day-was-the-easy-part</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Dossier 4.0.0 worked. Dossier 4.1.0 “Beautify” is the release I would hand to a stranger — and the distance between those two things is a whole second job called polish.</description>
+      <category>conquered</category>
+    </item>
+    <item>
       <title>Borley Rectory: The Most Haunted House in England</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=borley-rectory</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=borley-rectory</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=mathematical-limits-coordination-dynamics-distributed-database-systems</guid>
       <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
       <description>An analysis of consensus protocols (Raft, Paxos, Multi-Paxos, PBFT), performance tradeoffs, and systemic limits like the FLP Impossibility Theorem, the PACELC frontier, the PRAM bounds, and the SNOW Theorem.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>Total Order in Asynchronous Chaos: A Deep Dive into Schema Registries and EDA</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=event-driven-architecture-schema-registry</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=event-driven-architecture-schema-registry</guid>
-      <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
-      <description>Why JSON is a luxury high-throughput streams can't afford, how Schema Registries govern binary serialization (Avro/Protobuf), and how to resolve the dual-write problem using CDC and the Transactional Outbox pattern.</description>
       <category>conquered</category>
     </item>
   </channel>
