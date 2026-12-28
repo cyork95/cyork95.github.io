@@ -10,6 +10,7 @@
   var SEEDS = DATA.SEEDS || [];
   var GARNISH = DATA.GARNISH || [];
   var DARK_LINKS = DATA.DARK_LINKS || [];
+  var WORDS = DATA.WORDS || [];
   var LIKE_KEY = 'stumble-likes-v1';
   var LAST_KEY = 'stumble-last-shown-v1';
 
@@ -483,6 +484,15 @@ var T1 = {
     },
     archive: function () {
       return archiveLaneServe();
+    },
+    taste: function () {
+      return mealCard('taste');
+    },
+    cosmos: function () {
+      return cosmosDispatch();
+    },
+    words: function () {
+      return wordsPoem();
     }
   };
 
@@ -556,15 +566,24 @@ var T1 = {
     dark: function () {
       return Promise.resolve(darkLink('k-randomstory'));
     },
+    taste: function () {
+      return cocktailCard('taste');
+    },
+    cosmos: function () {
+      return cosmosDeep();
+    },
+    words: function () {
+      return wordsPlay();
+    },
     surprise2: function () {
-      var seconds = ['blogs', 'code', 'play', 'learn', 'media', 'weird', 'dark'];
+      var seconds = ['blogs', 'code', 'play', 'learn', 'media', 'weird', 'dark', 'taste', 'cosmos', 'words'];
       var ch = pick(seconds);
       if (ch === 'learn') return Promise.resolve(deckCard('learn'));
       return T2[ch]();
     }
   };
 
-  var SURPRISE_ORDER = ['blogs', 'code', 'play', 'learn', 'media', 'weird', 'dark'];
+  var SURPRISE_ORDER = ['blogs', 'code', 'play', 'learn', 'media', 'weird', 'dark', 'taste', 'cosmos', 'words'];
   var surpriseIdx = Math.floor(Math.random() * SURPRISE_ORDER.length);
 
   /* Extra serves: latest commit (code), pool draw (media video pool). */
@@ -939,13 +958,14 @@ var T1 = {
     return out;
   }
 
-  function mealCard() {
+  function mealCard(ch) {
+    ch = ch || 'learn';
     return fetchJSON('https://www.themealdb.com/api/json/v1/1/random.php').then(function (d) {
       var m = d && d.meals && d.meals[0];
       if (!m || !m.strMeal) throw new Error('no meal');
       var ings = mealIngredients(m, 20);
       return {
-        id: 't1-learn-meal-' + m.idMeal, ch: 'learn', t: m.strMeal,
+        id: 't1-' + ch + '-meal-' + m.idMeal, ch: ch, t: m.strMeal,
         b: [m.strCategory, m.strArea].filter(Boolean).join(' \u00b7 ') +
           (ings.length ? ' \u2014 ' + ings.join(' \u00b7 ') : '') + '. Tier 1 \u2014 the source randomizes the draw.',
         img: m.strMealThumb, u: m.strSource || ('https://www.themealdb.com/meal/' + m.idMeal),
@@ -954,17 +974,185 @@ var T1 = {
     });
   }
 
-  function cocktailCard() {
+  function cocktailCard(ch) {
+    ch = ch || 'surprise';
     return fetchJSON('https://www.thecocktaildb.com/api/json/v1/1/random.php').then(function (d) {
       var k = d && d.drinks && d.drinks[0];
       if (!k || !k.strDrink) throw new Error('no drink');
       var ings = mealIngredients(k, 15);
       return {
-        id: 't1-surprise-cocktail-' + k.idDrink, ch: 'surprise', t: k.strDrink,
+        id: 't1-' + ch + '-cocktail-' + k.idDrink, ch: ch, t: k.strDrink,
         b: [k.strCategory, k.strGlass, k.strAlcoholic].filter(Boolean).join(' \u00b7 ') +
           (ings.length ? ' \u2014 ' + ings.join(' \u00b7 ') : '') + '. Tier 1 \u2014 the source randomizes the draw.',
         img: k.strDrinkThumb, u: 'https://www.thecocktaildb.com/drink/' + k.idDrink,
         blank: true, verb: 'Read', src: 'TheCocktailDB \u00b7 Tier 1'
+      };
+    });
+  }
+
+  /* ---------- Round 2 channels: Taste, Cosmos, Words serves ----------
+     Same contract as the older serves: resolve a card, reject on failure so
+     the channel falls back to a deck card with the established note. */
+  var COSMO_BODIES = [
+    ['mercury', 'Mercury_(planet)'], ['venus', 'Venus'], ['earth', 'Earth'],
+    ['mars', 'Mars'], ['jupiter', 'Jupiter'], ['saturn', 'Saturn'],
+    ['uranus', 'Uranus_(planet)'], ['neptune', 'Neptune'], ['pluto', 'Pluto']
+  ];
+
+  function spaceflightArticle(a) {
+    if (!a || !a.title || !a.url) throw new Error('no article');
+    return {
+      t: a.title,
+      b: ((a.summary || 'A space dispatch.').slice(0, 160)) +
+        (a.news_site ? ' \u2014 ' + a.news_site : ''),
+      u: a.url, img: a.image_url || null, blank: true, verb: 'Read'
+    };
+  }
+
+  function cosmosDispatch() {
+    return fetchJSON('https://api.spaceflightnewsapi.net/v4/articles/?limit=1').then(function (d) {
+      var base = spaceflightArticle((d && d.results && d.results[0]));
+      base.id = 't1-cosmos-dispatch-latest';
+      base.ch = 'cosmos';
+      base.b += '. Fresh, labelled latest not random.';
+      base.src = 'Spaceflight News \u00b7 fresh';
+      return base;
+    });
+  }
+
+  function cosmosLaunch() {
+    var off = Math.floor(Math.random() * 460);
+    return fetchJSON('https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=20&offset=' + off).then(function (d) {
+      var items = (d && d.results) || [];
+      var withUrl = items.filter(function (l) {
+        return l && l.name && ((l.vid_urls && l.vid_urls[0] && l.vid_urls[0].url) || (l.info_urls && l.info_urls[0] && l.info_urls[0].url));
+      });
+      if (!withUrl.length) throw new Error('no linkable launch');
+      var l = pick(withUrl);
+      var vid = (l.vid_urls && l.vid_urls[0] && l.vid_urls[0].url) || null;
+      var info = (l.info_urls && l.info_urls[0] && l.info_urls[0].url) || null;
+      var who = (l.launch_service_provider && l.launch_service_provider.name) || 'Unknown provider';
+      var where = (l.pad && (l.pad.name || (l.pad.location && l.pad.location.name))) || 'Unknown pad';
+      return {
+        id: 't2-cosmos-launch-' + l.id, ch: 'cosmos', t: l.name,
+        b: who + ' \u00b7 ' + where + (l.net ? ' \u00b7 NET ' + String(l.net).slice(0, 10) : '') +
+          '. Tier 2 \u2014 a random offset into the launch manifest.',
+        u: vid || info, blank: true, verb: vid ? 'Watch' : 'Visit',
+        src: 'Launch Library 2 \u00b7 Tier 2'
+      };
+    });
+  }
+
+  function cosmosNews() {
+    var off = Math.floor(Math.random() * 37000);
+    return fetchJSON('https://api.spaceflightnewsapi.net/v4/articles/?limit=10&offset=' + off).then(function (d) {
+      var items = (d && d.results) || [];
+      if (!items.length) throw new Error('no articles');
+      var base = spaceflightArticle(pick(items));
+      base.id = 't2-cosmos-news-' + Date.now() % 1000000;
+      base.ch = 'cosmos';
+      base.b += '. Tier 2 \u2014 a random offset into the article index.';
+      base.src = 'Spaceflight News \u00b7 Tier 2';
+      return base;
+    });
+  }
+
+  function cosmosBody() {
+    var body = pick(COSMO_BODIES);
+    return fetchJSON('https://cosmodex.nuttakul-sv.workers.dev/v1/planets/' + body[0] + '/details').then(function (d) {
+      if (!d || !d.name) throw new Error('no body');
+      var secs = d.sections || {};
+      function num(key) {
+        var s = secs[key];
+        if (!s || s.value == null) return null;
+        return s.name + ': ' + s.value + (s.unit && s.unit !== '1' ? ' ' + s.unit : '');
+      }
+      var facts = [num('summary_diameter') || num('physical_equatorial_diameter'),
+        num('summary_mass') || num('physical_mass')].filter(Boolean);
+      return {
+        id: 't2-cosmos-body-' + d.id, ch: 'cosmos',
+        t: d.name + ((d.type && d.type !== 'planet') ? ' (' + d.type + ')' : ''),
+        b: (((d.parent ? 'Orbits ' + d.parent + '. ' : '')) + facts.join(' \u00b7 ')).slice(0, 220) +
+          '. Tier 2 \u2014 a random planet file.',
+        u: 'https://en.wikipedia.org/wiki/' + body[1],
+        blank: true, verb: 'Visit', src: 'CosmoDex \u00b7 Tier 2'
+      };
+    });
+  }
+
+  function cosmosDeep() {
+    var fns = shuffle([cosmosLaunch, cosmosNews, cosmosBody]);
+    function attempt(i) {
+      if (i >= fns.length) return Promise.reject(new Error('deep field missed'));
+      return fns[i]().then(null, function () { return attempt(i + 1); });
+    }
+    return attempt(0);
+  }
+
+  function wordsPoem() {
+    return fetchJSON('https://poetrydb.org/random').then(function (d) {
+      var p = d && d[0];
+      if (!p || !p.title || !p.author || !p.lines || !p.lines.length) throw new Error('no poem');
+      var excerpt = p.lines.filter(function (l) { return l && l.trim(); }).slice(0, 2).join(' / ');
+      return {
+        id: 't1-words-poem-' + encodeURIComponent(p.title).slice(0, 40), ch: 'words', t: p.title,
+        b: p.author + (excerpt ? ' \u2014 \u201c' + excerpt.slice(0, 140) + '\u201d' : '') +
+          '. Tier 1 \u2014 the source randomizes the draw.',
+        u: 'https://www.poetryfoundation.org/search?query=' + encodeURIComponent(p.title),
+        blank: true, verb: 'Read', src: 'PoetryDB \u00b7 Tier 1'
+      };
+    });
+  }
+
+  var DATAMUSE_SEEDS = ['moon', 'sea', 'fire', 'road', 'light', 'dream', 'song', 'time', 'heart', 'night'];
+  var DATAMUSE_RELS = [['rel_rhy', 'rhymes with'], ['rel_nry', 'near-rhymes with'], ['rel_trg', 'triggered by'], ['rel_jjb', 'described as']];
+
+  function wordsPlay() {
+    var seed = pick(DATAMUSE_SEEDS);
+    var rel = pick(DATAMUSE_RELS);
+    return fetchJSON('https://api.datamuse.com/words?' + rel[0] + '=' + encodeURIComponent(seed) + '&max_d=8&max=10').then(function (d) {
+      var items = (d || []).filter(function (w) { return w && w.word; });
+      if (!items.length) throw new Error('no words');
+      var w = pick(items);
+      return {
+        id: 't2-words-play-' + encodeURIComponent(w.word).slice(0, 40), ch: 'words', t: w.word,
+        b: '\u201c' + seed + '\u201d ' + rel[1] + ' \u201c' + w.word + '\u201d, says the dictionary graph.' +
+          ' Tier 2 \u2014 a stocked seed word and relation, looked up live.',
+        u: 'https://en.wiktionary.org/wiki/Special:Search?search=' + encodeURIComponent(w.word),
+        blank: true, verb: 'Read', src: 'Datamuse \u00b7 Tier 2'
+      };
+    });
+  }
+
+  function wordsDefine() {
+    if (!WORDS.length) return Promise.reject(new Error('no wordlist'));
+    var word = pick(WORDS);
+    return fetchJSON('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word)).then(function (d) {
+      var e = d && d[0];
+      var m = e && e.meanings && e.meanings[0];
+      var def = m && m.definitions && m.definitions[0] && m.definitions[0].definition;
+      if (!e || !def) throw new Error('no definition');
+      var src = (e.sourceUrls && e.sourceUrls[0]) ||
+        ('https://en.wiktionary.org/wiki/Special:Search?search=' + encodeURIComponent(word));
+      return {
+        id: 't2-words-define-' + encodeURIComponent(word), ch: 'words', t: word,
+        b: ((e.phonetic ? e.phonetic + ' \u00b7 ' : '') + (m.partOfSpeech ? m.partOfSpeech + '. ' : '') + def).slice(0, 220) +
+          '. Tier 2 \u2014 drawn from the stocked wordlist, defined live.',
+        u: src, blank: true, verb: 'Read', src: 'Free Dictionary \u00b7 Tier 2'
+      };
+    });
+  }
+
+  function wordsLexicon() {
+    return fetchJSON('https://randomlexicon.com/api/random-definition').then(function (d) {
+      if (!d || !d.word) throw new Error('no lexicon entry');
+      return {
+        id: 't1-words-lexicon-' + encodeURIComponent(d.word).slice(0, 40), ch: 'words',
+        t: d.word + (d.pos ? ' (' + d.pos + ')' : ''),
+        b: ((d.definition || 'Fresh from the lexicon, no definition attached.')).slice(0, 220) +
+          '. Tier 1 \u2014 the source randomizes the draw.',
+        u: 'https://en.wiktionary.org/wiki/Special:Search?search=' + encodeURIComponent(d.word),
+        blank: true, verb: 'Read', src: 'Random Lexicon \u00b7 Tier 1'
       };
     });
   }
@@ -1096,12 +1284,13 @@ var T1 = {
     });
   }
 
-  function apodCard() {
+  function apodCard(ch) {
+    ch = ch || 'learn';
     return bakedPool('apod.json').then(function (pool) {
       var a = pool.item;
       if (!a.date || !a.image) throw new Error('no apod');
       return {
-        id: 't3-learn-apod-' + a.date, ch: 'learn', t: a.title || 'Untitled',
+        id: 't3-' + ch + '-apod-' + a.date, ch: ch, t: a.title || 'Untitled',
         b: (a.explanation || 'A picture from space.') + ' \u2014 ' + friendlyDate(a.date) +
           '. Tier 3 \u2014 stored pool, baked ' + poolDate(pool.baked) + '.',
         img: a.image, u: 'https://science.nasa.gov/apod/archive/',
@@ -1602,6 +1791,8 @@ var T1 = {
           else if (kind === 'guten') run = gutenCard();
           else if (kind === 'fruit') run = fruitCard();
           else if (kind === 'stackex') run = stackExchangeCard();
+          else if (kind === 'define') run = wordsDefine();
+          else if (kind === 'lexicon') run = wordsLexicon();
           else run = floridaServe();
         } catch (e) { run = Promise.reject(e); }
         var bakedKinds = ['stocks', 'apod', 'arxiv', 'xkcd', 'aic', 'guten', 'fruit'];
@@ -1936,7 +2127,10 @@ var T1 = {
     media: '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2Zm16 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2 2 2 0 0 0 2-2Z"/>',
     weird: '<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>',
     dark: '<path d="M21 13.5A9 9 0 1 1 10.5 3 8 8 0 0 0 21 13.5Z"/>',
-    archive: '<path d="M4 8v12h16V8M3 4h18v4H3zm6 8h6"/>'
+    archive: '<path d="M4 8v12h16V8M3 4h18v4H3zm6 8h6"/>',
+    taste: '<path d="M4 16h16M5 16a7 7 0 0 1 14 0M12 6V4m-2 4h4"/>',
+    cosmos: '<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/>',
+    words: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Zm0 0v14"/>'
   };
 
   function channelIcon(ch) {

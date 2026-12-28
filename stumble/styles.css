@@ -64,6 +64,9 @@ body[data-stumble-page] {
 [data-channel-icon="weird"] { --st-channel-tint: #A49BCB; }
 [data-channel-icon="dark"] { --st-channel-tint: #BB8F9B; }
 [data-channel-icon="archive"] { --st-channel-tint: #A7A9C4; }
+[data-channel-icon="taste"] { --st-channel-tint: #D8A27A; }
+[data-channel-icon="cosmos"] { --st-channel-tint: #8E9BD1; }
+[data-channel-icon="words"] { --st-channel-tint: #9CC3A5; }
 
 .st-eyebrow[data-channel-icon],
 .st-channel-icon {
