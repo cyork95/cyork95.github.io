@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoYo Stumble — Good Food</title>
+  <meta name="description" content="Random recipes and cocktails from the vendors' own kitchens, plus a shelf of food histories." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/stumble/taste/" />
+  <meta property="og:title" content="CoYo Stumble — Good Food" />
+  <meta property="og:description" content="A random meal, a random drink, or a rabbit hole about food. Pull up a stool." />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/stumble/taste/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/stumble/manifest.webmanifest" />
+  <meta name="theme-color" content="#0D1117" />
+  <link rel="apple-touch-icon" href="/stumble/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+</head>
+<body data-stumble-page="taste">
+  <a class="st-skip" href="#st-main">Skip to the button</a>
+  <div id="site-nav"></div>
+
+  <main id="st-main">
+    <div class="st-wrap">
+      <a class="st-card__open" href="/stumble/">&larr; Stumble home</a>
+      <section class="st-hero">
+        <p class="st-eyebrow">Stumble &middot; Channel</p>
+        <h1>Good Food</h1>
+        <p class="st-lede">A random recipe or cocktail, dealt by the databases that catalogue them &mdash; or a card from the shelf of food histories and kitchen science.</p>
+        <div class="st-actions">
+          <button type="button" class="st-btn" id="st-go">Stumble: random meal</button>
+        </div>
+        <div class="st-toggle" role="group" aria-label="Pick a tier">
+          <button type="button" data-tier="t1" aria-pressed="true">Tier 1 &middot; Meal</button>
+          <button type="button" data-tier="t2" aria-pressed="false">Tier 1 &middot; Drink</button>
+        </div>
+        <p class="st-why">Tier 1 &middot; the source deals &mdash; Tier 2 &middot; we deal from a big index &mdash; Tier 3 &middot; a stocked pool, dealt at random.</p>
+        <p class="st-why">Both buttons are source-randomized (Tier 1): the meal and cocktail databases deal from their own kitchens. The toggle picks which kitchen.</p>
+      </section>
+
+      <p class="st-status" id="st-status" role="status"></p>
+      <div class="st-stage" id="st-stage" aria-live="polite"></div>
+      <noscript><div class="st-empty"><p style="margin:0">The button needs JavaScript — the decks are dealt in your browser, not on a server. <a href="/stumble/">Stumble home</a> describes every channel.</p></div></noscript>
+
+      <section class="st-deck" aria-label="From the deck">
+        <h2>From the deck</h2>
+        <ul class="st-grid" id="st-deck-list"></ul>
+        <a class="st-btn st-btn--ghost" id="st-open-deck" href="/stumble/browse/">Open the full deck &rarr;</a>
+      </section>
+
+      <a class="st-back" href="/stumble/">&larr; All channels</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../data.js"></script>
+  <script src="../app.js" defer></script>
+</body>
+</html>
