@@ -1,0 +1,1089 @@
+{
+  "basis": "All 8,124 hypothetical samples in mushrooms.csv, no rows filtered. 'Poisonous' is the dataset's class 'p', which per the Kaggle page combines definitely poisonous with unknown-edibility/not-recommended samples. Single-feature accuracy means: for each value of that one feature, predict the majority class for that value, and count how often that prediction matches the sample's class. Percentages are poisonous share within each value group.",
+  "summary": {
+    "samples_total": 8124,
+    "edible": 4208,
+    "poisonous_or_unknown_not_recommended": 3916
+  },
+  "by_odor": [
+    {
+      "odor": "foul",
+      "code": "f",
+      "samples": 2160,
+      "poisonous": 2160,
+      "edible": 0,
+      "pct_poisonous": 100.0
+    },
+    {
+      "odor": "spicy",
+      "code": "s",
+      "samples": 576,
+      "poisonous": 576,
+      "edible": 0,
+      "pct_poisonous": 100.0
+    },
+    {
+      "odor": "fishy",
+      "code": "y",
+      "samples": 576,
+      "poisonous": 576,
+      "edible": 0,
+      "pct_poisonous": 100.0
+    },
+    {
+      "odor": "pungent",
+      "code": "p",
+      "samples": 256,
+      "poisonous": 256,
+      "edible": 0,
+      "pct_poisonous": 100.0
+    },
+    {
+      "odor": "creosote",
+      "code": "c",
+      "samples": 192,
+      "poisonous": 192,
+      "edible": 0,
+      "pct_poisonous": 100.0
+    },
+    {
+      "odor": "musty",
+      "code": "m",
+      "samples": 36,
+      "poisonous": 36,
+      "edible": 0,
+      "pct_poisonous": 100.0
+    },
+    {
+      "odor": "none",
+      "code": "n",
+      "samples": 3528,
+      "poisonous": 120,
+      "edible": 3408,
+      "pct_poisonous": 3.4
+    },
+    {
+      "odor": "almond",
+      "code": "a",
+      "samples": 400,
+      "poisonous": 0,
+      "edible": 400,
+      "pct_poisonous": 0.0
+    },
+    {
+      "odor": "anise",
+      "code": "l",
+      "samples": 400,
+      "poisonous": 0,
+      "edible": 400,
+      "pct_poisonous": 0.0
+    }
+  ],
+  "by_feature": [
+    {
+      "feature": "odor",
+      "single_feature_majority_accuracy_pct": 98.52,
+      "values": [
+        {
+          "value": "creosote",
+          "code": "c",
+          "samples": 192,
+          "poisonous": 192,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "foul",
+          "code": "f",
+          "samples": 2160,
+          "poisonous": 2160,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "musty",
+          "code": "m",
+          "samples": 36,
+          "poisonous": 36,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "pungent",
+          "code": "p",
+          "samples": 256,
+          "poisonous": 256,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "spicy",
+          "code": "s",
+          "samples": 576,
+          "poisonous": 576,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "fishy",
+          "code": "y",
+          "samples": 576,
+          "poisonous": 576,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "none",
+          "code": "n",
+          "samples": 3528,
+          "poisonous": 120,
+          "pct_poisonous": 3.4
+        },
+        {
+          "value": "almond",
+          "code": "a",
+          "samples": 400,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "anise",
+          "code": "l",
+          "samples": 400,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "spore-print-color",
+      "single_feature_majority_accuracy_pct": 86.8,
+      "values": [
+        {
+          "value": "green",
+          "code": "r",
+          "samples": 72,
+          "poisonous": 72,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "chocolate",
+          "code": "h",
+          "samples": 1632,
+          "poisonous": 1584,
+          "pct_poisonous": 97.1
+        },
+        {
+          "value": "white",
+          "code": "w",
+          "samples": 2388,
+          "poisonous": 1812,
+          "pct_poisonous": 75.9
+        },
+        {
+          "value": "black",
+          "code": "k",
+          "samples": 1872,
+          "poisonous": 224,
+          "pct_poisonous": 12.0
+        },
+        {
+          "value": "brown",
+          "code": "n",
+          "samples": 1968,
+          "poisonous": 224,
+          "pct_poisonous": 11.4
+        },
+        {
+          "value": "buff",
+          "code": "b",
+          "samples": 48,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "orange",
+          "code": "o",
+          "samples": 48,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "purple",
+          "code": "u",
+          "samples": 48,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "yellow",
+          "code": "y",
+          "samples": 48,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "gill-color",
+      "single_feature_majority_accuracy_pct": 80.5,
+      "values": [
+        {
+          "value": "buff",
+          "code": "b",
+          "samples": 1728,
+          "poisonous": 1728,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "green",
+          "code": "r",
+          "samples": 24,
+          "poisonous": 24,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "chocolate",
+          "code": "h",
+          "samples": 732,
+          "poisonous": 528,
+          "pct_poisonous": 72.1
+        },
+        {
+          "value": "gray",
+          "code": "g",
+          "samples": 752,
+          "poisonous": 504,
+          "pct_poisonous": 67.0
+        },
+        {
+          "value": "pink",
+          "code": "p",
+          "samples": 1492,
+          "poisonous": 640,
+          "pct_poisonous": 42.9
+        },
+        {
+          "value": "yellow",
+          "code": "y",
+          "samples": 86,
+          "poisonous": 22,
+          "pct_poisonous": 25.6
+        },
+        {
+          "value": "white",
+          "code": "w",
+          "samples": 1202,
+          "poisonous": 246,
+          "pct_poisonous": 20.5
+        },
+        {
+          "value": "black",
+          "code": "k",
+          "samples": 408,
+          "poisonous": 64,
+          "pct_poisonous": 15.7
+        },
+        {
+          "value": "brown",
+          "code": "n",
+          "samples": 1048,
+          "poisonous": 112,
+          "pct_poisonous": 10.7
+        },
+        {
+          "value": "purple",
+          "code": "u",
+          "samples": 492,
+          "poisonous": 48,
+          "pct_poisonous": 9.8
+        },
+        {
+          "value": "red",
+          "code": "e",
+          "samples": 96,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "orange",
+          "code": "o",
+          "samples": 64,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "ring-type",
+      "single_feature_majority_accuracy_pct": 77.55,
+      "values": [
+        {
+          "value": "large",
+          "code": "l",
+          "samples": 1296,
+          "poisonous": 1296,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "none",
+          "code": "n",
+          "samples": 36,
+          "poisonous": 36,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "evanescent",
+          "code": "e",
+          "samples": 2776,
+          "poisonous": 1768,
+          "pct_poisonous": 63.7
+        },
+        {
+          "value": "pendant",
+          "code": "p",
+          "samples": 3968,
+          "poisonous": 816,
+          "pct_poisonous": 20.6
+        },
+        {
+          "value": "flaring",
+          "code": "f",
+          "samples": 48,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "stalk-surface-above-ring",
+      "single_feature_majority_accuracy_pct": 77.45,
+      "values": [
+        {
+          "value": "silky",
+          "code": "k",
+          "samples": 2372,
+          "poisonous": 2228,
+          "pct_poisonous": 93.9
+        },
+        {
+          "value": "scaly",
+          "code": "y",
+          "samples": 24,
+          "poisonous": 8,
+          "pct_poisonous": 33.3
+        },
+        {
+          "value": "smooth",
+          "code": "s",
+          "samples": 5176,
+          "poisonous": 1536,
+          "pct_poisonous": 29.7
+        },
+        {
+          "value": "fibrous",
+          "code": "f",
+          "samples": 552,
+          "poisonous": 144,
+          "pct_poisonous": 26.1
+        }
+      ]
+    },
+    {
+      "feature": "stalk-surface-below-ring",
+      "single_feature_majority_accuracy_pct": 76.61,
+      "values": [
+        {
+          "value": "silky",
+          "code": "k",
+          "samples": 2304,
+          "poisonous": 2160,
+          "pct_poisonous": 93.8
+        },
+        {
+          "value": "smooth",
+          "code": "s",
+          "samples": 4936,
+          "poisonous": 1536,
+          "pct_poisonous": 31.1
+        },
+        {
+          "value": "scaly",
+          "code": "y",
+          "samples": 284,
+          "poisonous": 76,
+          "pct_poisonous": 26.8
+        },
+        {
+          "value": "fibrous",
+          "code": "f",
+          "samples": 600,
+          "poisonous": 144,
+          "pct_poisonous": 24.0
+        }
+      ]
+    },
+    {
+      "feature": "gill-size",
+      "single_feature_majority_accuracy_pct": 75.63,
+      "values": [
+        {
+          "value": "narrow",
+          "code": "n",
+          "samples": 2512,
+          "poisonous": 2224,
+          "pct_poisonous": 88.5
+        },
+        {
+          "value": "broad",
+          "code": "b",
+          "samples": 5612,
+          "poisonous": 1692,
+          "pct_poisonous": 30.1
+        }
+      ]
+    },
+    {
+      "feature": "bruises",
+      "single_feature_majority_accuracy_pct": 74.4,
+      "values": [
+        {
+          "value": "no bruises",
+          "code": "f",
+          "samples": 4748,
+          "poisonous": 3292,
+          "pct_poisonous": 69.3
+        },
+        {
+          "value": "bruises",
+          "code": "t",
+          "samples": 3376,
+          "poisonous": 624,
+          "pct_poisonous": 18.5
+        }
+      ]
+    },
+    {
+      "feature": "population",
+      "single_feature_majority_accuracy_pct": 72.18,
+      "values": [
+        {
+          "value": "several",
+          "code": "v",
+          "samples": 4040,
+          "poisonous": 2848,
+          "pct_poisonous": 70.5
+        },
+        {
+          "value": "solitary",
+          "code": "y",
+          "samples": 1712,
+          "poisonous": 648,
+          "pct_poisonous": 37.9
+        },
+        {
+          "value": "scattered",
+          "code": "s",
+          "samples": 1248,
+          "poisonous": 368,
+          "pct_poisonous": 29.5
+        },
+        {
+          "value": "clustered",
+          "code": "c",
+          "samples": 340,
+          "poisonous": 52,
+          "pct_poisonous": 15.3
+        },
+        {
+          "value": "abundant",
+          "code": "a",
+          "samples": 384,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "numerous",
+          "code": "n",
+          "samples": 400,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "stalk-color-above-ring",
+      "single_feature_majority_accuracy_pct": 71.64,
+      "values": [
+        {
+          "value": "buff",
+          "code": "b",
+          "samples": 432,
+          "poisonous": 432,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "cinnamon",
+          "code": "c",
+          "samples": 36,
+          "poisonous": 36,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "yellow",
+          "code": "y",
+          "samples": 8,
+          "poisonous": 8,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "brown",
+          "code": "n",
+          "samples": 448,
+          "poisonous": 432,
+          "pct_poisonous": 96.4
+        },
+        {
+          "value": "pink",
+          "code": "p",
+          "samples": 1872,
+          "poisonous": 1296,
+          "pct_poisonous": 69.2
+        },
+        {
+          "value": "white",
+          "code": "w",
+          "samples": 4464,
+          "poisonous": 1712,
+          "pct_poisonous": 38.4
+        },
+        {
+          "value": "red",
+          "code": "e",
+          "samples": 96,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "gray",
+          "code": "g",
+          "samples": 576,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "orange",
+          "code": "o",
+          "samples": 192,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "stalk-color-below-ring",
+      "single_feature_majority_accuracy_pct": 71.44,
+      "values": [
+        {
+          "value": "buff",
+          "code": "b",
+          "samples": 432,
+          "poisonous": 432,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "cinnamon",
+          "code": "c",
+          "samples": 36,
+          "poisonous": 36,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "yellow",
+          "code": "y",
+          "samples": 24,
+          "poisonous": 24,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "brown",
+          "code": "n",
+          "samples": 512,
+          "poisonous": 448,
+          "pct_poisonous": 87.5
+        },
+        {
+          "value": "pink",
+          "code": "p",
+          "samples": 1872,
+          "poisonous": 1296,
+          "pct_poisonous": 69.2
+        },
+        {
+          "value": "white",
+          "code": "w",
+          "samples": 4384,
+          "poisonous": 1680,
+          "pct_poisonous": 38.3
+        },
+        {
+          "value": "red",
+          "code": "e",
+          "samples": 96,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "gray",
+          "code": "g",
+          "samples": 576,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "orange",
+          "code": "o",
+          "samples": 192,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "habitat",
+      "single_feature_majority_accuracy_pct": 69.03,
+      "values": [
+        {
+          "value": "paths",
+          "code": "p",
+          "samples": 1144,
+          "poisonous": 1008,
+          "pct_poisonous": 88.1
+        },
+        {
+          "value": "urban",
+          "code": "u",
+          "samples": 368,
+          "poisonous": 272,
+          "pct_poisonous": 73.9
+        },
+        {
+          "value": "leaves",
+          "code": "l",
+          "samples": 832,
+          "poisonous": 592,
+          "pct_poisonous": 71.2
+        },
+        {
+          "value": "woods",
+          "code": "d",
+          "samples": 3148,
+          "poisonous": 1268,
+          "pct_poisonous": 40.3
+        },
+        {
+          "value": "grasses",
+          "code": "g",
+          "samples": 2148,
+          "poisonous": 740,
+          "pct_poisonous": 34.5
+        },
+        {
+          "value": "meadows",
+          "code": "m",
+          "samples": 292,
+          "poisonous": 36,
+          "pct_poisonous": 12.3
+        },
+        {
+          "value": "waste",
+          "code": "w",
+          "samples": 192,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "stalk-root",
+      "single_feature_majority_accuracy_pct": 64.6,
+      "values": [
+        {
+          "value": "missing",
+          "code": "?",
+          "samples": 2480,
+          "poisonous": 1760,
+          "pct_poisonous": 71.0
+        },
+        {
+          "value": "bulbous",
+          "code": "b",
+          "samples": 3776,
+          "poisonous": 1856,
+          "pct_poisonous": 49.2
+        },
+        {
+          "value": "equal",
+          "code": "e",
+          "samples": 1120,
+          "poisonous": 256,
+          "pct_poisonous": 22.9
+        },
+        {
+          "value": "club",
+          "code": "c",
+          "samples": 556,
+          "poisonous": 44,
+          "pct_poisonous": 7.9
+        },
+        {
+          "value": "rooted",
+          "code": "r",
+          "samples": 192,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "gill-spacing",
+      "single_feature_majority_accuracy_pct": 61.6,
+      "values": [
+        {
+          "value": "close",
+          "code": "c",
+          "samples": 6812,
+          "poisonous": 3804,
+          "pct_poisonous": 55.8
+        },
+        {
+          "value": "crowded",
+          "code": "w",
+          "samples": 1312,
+          "poisonous": 112,
+          "pct_poisonous": 8.5
+        }
+      ]
+    },
+    {
+      "feature": "cap-color",
+      "single_feature_majority_accuracy_pct": 59.53,
+      "values": [
+        {
+          "value": "buff",
+          "code": "b",
+          "samples": 168,
+          "poisonous": 120,
+          "pct_poisonous": 71.4
+        },
+        {
+          "value": "yellow",
+          "code": "y",
+          "samples": 1072,
+          "poisonous": 672,
+          "pct_poisonous": 62.7
+        },
+        {
+          "value": "pink",
+          "code": "p",
+          "samples": 144,
+          "poisonous": 88,
+          "pct_poisonous": 61.1
+        },
+        {
+          "value": "red",
+          "code": "e",
+          "samples": 1500,
+          "poisonous": 876,
+          "pct_poisonous": 58.4
+        },
+        {
+          "value": "brown",
+          "code": "n",
+          "samples": 2284,
+          "poisonous": 1020,
+          "pct_poisonous": 44.7
+        },
+        {
+          "value": "gray",
+          "code": "g",
+          "samples": 1840,
+          "poisonous": 808,
+          "pct_poisonous": 43.9
+        },
+        {
+          "value": "white",
+          "code": "w",
+          "samples": 1040,
+          "poisonous": 320,
+          "pct_poisonous": 30.8
+        },
+        {
+          "value": "cinnamon",
+          "code": "c",
+          "samples": 44,
+          "poisonous": 12,
+          "pct_poisonous": 27.3
+        },
+        {
+          "value": "green",
+          "code": "r",
+          "samples": 16,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "purple",
+          "code": "u",
+          "samples": 16,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "cap-surface",
+      "single_feature_majority_accuracy_pct": 58.05,
+      "values": [
+        {
+          "value": "grooves",
+          "code": "g",
+          "samples": 4,
+          "poisonous": 4,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "smooth",
+          "code": "s",
+          "samples": 2556,
+          "poisonous": 1412,
+          "pct_poisonous": 55.2
+        },
+        {
+          "value": "scaly",
+          "code": "y",
+          "samples": 3244,
+          "poisonous": 1740,
+          "pct_poisonous": 53.6
+        },
+        {
+          "value": "fibrous",
+          "code": "f",
+          "samples": 2320,
+          "poisonous": 760,
+          "pct_poisonous": 32.8
+        }
+      ]
+    },
+    {
+      "feature": "cap-shape",
+      "single_feature_majority_accuracy_pct": 56.43,
+      "values": [
+        {
+          "value": "conical",
+          "code": "c",
+          "samples": 4,
+          "poisonous": 4,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "knobbed",
+          "code": "k",
+          "samples": 828,
+          "poisonous": 600,
+          "pct_poisonous": 72.5
+        },
+        {
+          "value": "flat",
+          "code": "f",
+          "samples": 3152,
+          "poisonous": 1556,
+          "pct_poisonous": 49.4
+        },
+        {
+          "value": "convex",
+          "code": "x",
+          "samples": 3656,
+          "poisonous": 1708,
+          "pct_poisonous": 46.7
+        },
+        {
+          "value": "bell",
+          "code": "b",
+          "samples": 452,
+          "poisonous": 48,
+          "pct_poisonous": 10.6
+        },
+        {
+          "value": "sunken",
+          "code": "s",
+          "samples": 32,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "stalk-shape",
+      "single_feature_majority_accuracy_pct": 55.29,
+      "values": [
+        {
+          "value": "enlarging",
+          "code": "e",
+          "samples": 3516,
+          "poisonous": 1900,
+          "pct_poisonous": 54.0
+        },
+        {
+          "value": "tapering",
+          "code": "t",
+          "samples": 4608,
+          "poisonous": 2016,
+          "pct_poisonous": 43.8
+        }
+      ]
+    },
+    {
+      "feature": "ring-number",
+      "single_feature_majority_accuracy_pct": 53.82,
+      "values": [
+        {
+          "value": "none",
+          "code": "n",
+          "samples": 36,
+          "poisonous": 36,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "one",
+          "code": "o",
+          "samples": 7488,
+          "poisonous": 3808,
+          "pct_poisonous": 50.9
+        },
+        {
+          "value": "two",
+          "code": "t",
+          "samples": 600,
+          "poisonous": 72,
+          "pct_poisonous": 12.0
+        }
+      ]
+    },
+    {
+      "feature": "veil-color",
+      "single_feature_majority_accuracy_pct": 51.9,
+      "values": [
+        {
+          "value": "yellow",
+          "code": "y",
+          "samples": 8,
+          "poisonous": 8,
+          "pct_poisonous": 100.0
+        },
+        {
+          "value": "white",
+          "code": "w",
+          "samples": 7924,
+          "poisonous": 3908,
+          "pct_poisonous": 49.3
+        },
+        {
+          "value": "brown",
+          "code": "n",
+          "samples": 96,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        },
+        {
+          "value": "orange",
+          "code": "o",
+          "samples": 96,
+          "poisonous": 0,
+          "pct_poisonous": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "gill-attachment",
+      "single_feature_majority_accuracy_pct": 51.8,
+      "values": [
+        {
+          "value": "free",
+          "code": "f",
+          "samples": 7914,
+          "poisonous": 3898,
+          "pct_poisonous": 49.3
+        },
+        {
+          "value": "attached",
+          "code": "a",
+          "samples": 210,
+          "poisonous": 18,
+          "pct_poisonous": 8.6
+        }
+      ]
+    },
+    {
+      "feature": "veil-type",
+      "single_feature_majority_accuracy_pct": 51.8,
+      "values": [
+        {
+          "value": "partial",
+          "code": "p",
+          "samples": 8124,
+          "poisonous": 3916,
+          "pct_poisonous": 48.2
+        }
+      ]
+    }
+  ],
+  "odorless_mushrooms_by_spore_print_color": [
+    {
+      "spore_print_color": "green",
+      "samples": 72,
+      "poisonous": 72,
+      "pct_poisonous": 100.0
+    },
+    {
+      "spore_print_color": "white",
+      "samples": 624,
+      "poisonous": 48,
+      "pct_poisonous": 7.7
+    },
+    {
+      "spore_print_color": "buff",
+      "samples": 48,
+      "poisonous": 0,
+      "pct_poisonous": 0.0
+    },
+    {
+      "spore_print_color": "chocolate",
+      "samples": 48,
+      "poisonous": 0,
+      "pct_poisonous": 0.0
+    },
+    {
+      "spore_print_color": "black",
+      "samples": 1296,
+      "poisonous": 0,
+      "pct_poisonous": 0.0
+    },
+    {
+      "spore_print_color": "brown",
+      "samples": 1344,
+      "poisonous": 0,
+      "pct_poisonous": 0.0
+    },
+    {
+      "spore_print_color": "orange",
+      "samples": 48,
+      "poisonous": 0,
+      "pct_poisonous": 0.0
+    },
+    {
+      "spore_print_color": "yellow",
+      "samples": 48,
+      "poisonous": 0,
+      "pct_poisonous": 0.0
+    }
+  ],
+  "notes": [
+    "This is a data puzzle from a 1981 field guide's 23 species, not foraging advice: the dataset page itself says there is no simple rule for determining edibility.",
+    "veil-type has only one value (partial) in this file, so its accuracy is just the overall majority-class rate."
+  ]
+}
