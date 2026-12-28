@@ -86,7 +86,17 @@
       { id: 'b-aeon-altered', t: 'What altered states reveal', b: 'Trips, meditation, and the mind seen from the outside.', u: 'https://aeon.co/essays/what-altered-states-reveal-about-the-shape-of-the-mind', g: ['essay', 'science'] },
       { id: 'b-aeon-neanderthal', t: 'Neanderthals, science and fiction', b: 'What we project onto our closest cousins says a lot.', u: 'https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us', g: ['essay', 'history'] },
       { id: 'b-pr-solar', t: 'The noir history of solar power', b: 'Boosters, busts, and a future that kept stalling. Flare up.', u: 'https://www.theparisreview.org/blog/2026/12/18/solar-flare/', g: ['essay', 'history'] },
-      { id: 'b-anil-power', t: 'You have power over AI', b: 'Your attention is negotiable. Notes on opting out of the slop.', u: 'https://anildash.com/2026/12/15/power-over-ai-in-your-life/', g: ['essay', 'ideas'] }
+      { id: 'b-anil-power', t: 'You have power over AI', b: 'Your attention is negotiable. Notes on opting out of the slop.', u: 'https://anildash.com/2026/12/15/power-over-ai-in-your-life/', g: ['essay', 'ideas'] },
+      { id: 'b-pg-scale', t: 'Do Things that Do Not Scale', b: 'Recruit users by hand, then automate later. The startup manual for beginnings.', u: 'https://www.paulgraham.com/ds.html', g: ['essay', 'work'] },
+      { id: 'b-pg-startup', t: 'How to Get Startup Ideas', b: 'Stop hunting ideas and start noticing problems, preferably your own.', u: 'https://www.paulgraham.com/startupideas.html', g: ['essay', 'work'] },
+      { id: 'b-wbw-ai1', t: 'The AI Revolution: The Road to Superintelligence', b: 'The famous two-parter on where AI is going, with stick figures to soften the vertigo.', u: 'https://www.waitbutwhy.com/2015/01/artificial-intelligence-revolution-1.html', g: ['essay', 'ideas'] },
+      { id: 'b-ribbon-legibility', t: 'A Big Little Idea Called Legibility', b: 'Why states flatten forests and cities, and what gets lost in the grid.', u: 'https://ribbonfarm.com/2010/07/26/a-big-little-idea-called-legibility/', g: ['essay', 'ideas'] },
+      { id: 'b-fs-second', t: 'Second-Order Thinking: What Smart People Use to Outperform', b: 'Always ask and then what. First-order fixes, second-order wisdom.', u: 'https://fs.blog/second-order-thinking/', g: ['essay', 'ideas'] },
+      { id: 'b-clear-goals', t: 'Forget About Setting Goals. Focus on This Instead.', b: 'Winners and losers share goals. Systems are the difference.', u: 'https://jamesclear.com/goals-systems', g: ['essay', 'life'] },
+      { id: 'b-gwern-toolai', t: 'Why Tool AIs Want to Be Agent AIs', b: 'Can safe, obedient AI stay safe and obedient? Gwern says probably not.', u: 'https://gwern.net/tool-ai', g: ['essay', 'science'] },
+      { id: 'b-ssc-outgroup', t: 'I Can Tolerate Anything Except The Outgroup', b: 'The tribe you hate says everything about you. Uncomfortable, essential.', u: 'https://slatestarcodex.com/2014/09/30/i-can-tolerate-anything-except-the-outgroup/', g: ['essay', 'ideas'] },
+      { id: 'b-meadows-dance', t: 'Dancing With Systems', b: 'You cannot control a living system, but you can learn its rhythm. Fourteen moves.', u: 'https://donellameadows.org/archives/dancing-with-systems/', g: ['essay', 'nature'] },
+      { id: 'b-idle-humanface', t: 'The Internet With A Human Face', b: 'A 2014 talk that predicted the feed-driven web we got. Still stings.', u: 'https://idlewords.com/talks/internet_with_a_human_face.htm', g: ['essay', 'ideas'] }
     ],
     code: [
       { id: 'c-fcc', t: 'Learn to code, free, forever', b: 'The free curriculum that has launched thousands of dev careers. Start anywhere.', u: 'https://github.com/freeCodeCamp/freeCodeCamp', g: ['repo', 'learn'] },
@@ -128,7 +138,17 @@
       { id: 'c-pythontutor', t: 'Watch your code run', b: 'Step through execution line by line, visualized.', u: 'https://pythontutor.com/', g: ['tool', 'learn'] },
       { id: 'c-desmos', t: 'Graphing that sparks joy', b: 'The calculator that made math class fun again.', u: 'https://www.desmos.com/calculator', g: ['tool', 'learn'] },
       { id: 'c-astar', t: 'A* pathfinding, animated', b: 'An interactive tour of the algorithm behind game AI.', u: 'https://redblobgames.com/pathfinding/a-star/introduction.html', g: ['tool', 'learn'] },
-      { id: 'c-visualgo', t: 'Algorithms, animated', b: 'Data structures drawn live as they run.', u: 'https://visualgo.net/en', g: ['tool', 'learn'] }
+      { id: 'c-visualgo', t: 'Algorithms, animated', b: 'Data structures drawn live as they run.', u: 'https://visualgo.net/en', g: ['tool', 'learn'] },
+      { id: 'c-tsplay', t: 'TypeScript Playground', b: 'Type real TypeScript and watch it compile as you type. Errors included.', u: 'https://www.typescriptlang.org/play/', g: ['tool', 'learn'] },
+      { id: 'c-dartpad', t: 'DartPad, Dart in a tab', b: 'Write and run Dart and Flutter samples without installing a thing.', u: 'https://dartpad.dev/', g: ['tool', 'learn'] },
+      { id: 'c-kotlinplay', t: 'Kotlin Playground', b: 'Try Kotlin snippets in the browser and share them with one link.', u: 'https://play.kotlinlang.org/', g: ['tool', 'learn'] },
+      { id: 'c-p5editor', t: 'p5.js Web Editor', b: 'Sketch interactive art with code and see every frame instantly.', u: 'https://editor.p5js.org/', g: ['tool', 'learn'] },
+      { id: 'c-blockly', t: 'Blockly Games', b: 'Snap blocks together to steer mazes and turtles. Coding without typing.', u: 'https://blockly.games/', g: ['tool', 'learn'] },
+      { id: 'c-squoosh', t: 'Squoosh image squeeze', b: 'Drag in a photo, slide the quality, watch the bytes melt away.', u: 'https://squoosh.app/', g: ['tool'] },
+      { id: 'c-hoppscotch', t: 'Hoppscotch API tester', b: 'Fire off API requests from a tab. No downloads, no ceremony.', u: 'https://hoppscotch.io/', g: ['tool'] },
+      { id: 'c-diagrams', t: 'diagrams.net whiteboard', b: 'Flowcharts and diagrams that save to your cloud. Free forever.', u: 'https://app.diagrams.net/', g: ['tool'] },
+      { id: 'c-coolors', t: 'Coolors palette dice', b: 'Tap spacebar for a fresh palette until one sticks. Lock the keepers.', u: 'https://coolors.co/generate', g: ['tool'] },
+      { id: 'c-rayso', t: 'Ray.so code cards', b: 'Turn a snippet into a glowing screenshot worth framing. Paste, theme, export.', u: 'https://ray.so/', g: ['tool'] }
     ],
     play: [
       { id: 'p-password', t: 'The Password Game', b: 'The password rules keep changing. Comply.', u: 'https://neal.fun/password-game/', g: ['game'] },
@@ -170,7 +190,17 @@
       { id: 'p-kittens', t: 'Kittens Game, the slow burn', b: 'A village sim that becomes a space program. Weeks long.', u: 'https://kittensgame.com/web/', g: ['game'] },
       { id: 'p-candybox', t: 'Candy Box 2, an ASCII epic', b: 'Eat candy. Become legend. Trust the process.', u: 'https://candybox2.github.io/', g: ['game'] },
       { id: 'p-qwop', t: 'QWOP, the leg game', b: 'Four keys, two legs, zero dignity. Run, sort of.', u: 'https://www.foddy.net/Athletics.html', g: ['game'] },
-      { id: 'p-patatap', t: 'Type to make music', b: 'Every key is a sound and a shape. Loud is encouraged.', u: 'https://www.patatap.com/', g: ['game'] }
+      { id: 'p-patatap', t: 'Type to make music', b: 'Every key is a sound and a shape. Loud is encouraged.', u: 'https://www.patatap.com/', g: ['game'] },
+      { id: 'p-asteroid', t: 'Asteroid Launcher', b: 'Pick a rock, pick a city, and watch physics do the rest. For science. (Cloudflare sometimes blocks bots; browsers fine.)', u: 'https://neal.fun/asteroid-launcher/', g: ['game'] },
+      { id: 'p-gfeud', t: 'Google Feud', b: 'Guess how the autocomplete ends. The internet\u2019s id, one query at a time.', u: 'https://googlefeud.com/', g: ['game'] },
+      { id: 'p-checkbox', t: 'Checkbox Race', b: 'Check boxes against strangers at lighting speed. Glory is a progress bar.', u: 'https://checkboxrace.com/', g: ['game'] },
+      { id: 'p-tetris', t: 'Official Tetris, free', b: 'The real falling blocks, in a tab, with the real theme tune.', u: 'https://play.tetris.com/', g: ['game'] },
+      { id: 'p-waffle', t: 'Waffle word grid', b: 'Unscramble six words in fifteen swaps. Breakfast has rules now.', u: 'https://wafflegame.net/', g: ['game', 'daily'] },
+      { id: 'p-nerdle', t: 'Nerdle number wordle', b: 'Wordle, but the answer is math. Eight tiles, one equation.', u: 'https://nerdlegame.com/', g: ['game', 'daily'] },
+      { id: 'p-openguessr', t: 'OpenGuessr street drops', b: 'Street View plunks you somewhere. Name the country before the timer wins.', u: 'https://www.openguessr.com/', g: ['game'] },
+      { id: 'p-sandspiel', t: 'Sandspiel powder box', b: 'Pour sand, water, and fire into one toy universe. Then poke it.', u: 'https://sandspiel.club/', g: ['game'] },
+      { id: 'p-pacdoodle', t: 'Pac-Man doodle', b: 'Google\u2019s playable Pac-Man logo, still hungry after all these years.', u: 'https://www.google.com/logos/2010/pacman10-i.html', g: ['game'] },
+      { id: 'p-sudoku', t: 'Sudoku, the daily grid', b: 'Nine rows, nine columns, one rule. The quietest daily habit.', u: 'https://sudoku.com/', g: ['game', 'daily'] }
     ],
     learn: [
       { id: 'l-misconceptions', t: 'Things everyone gets wrong', b: 'Bulls don\u2019t hate red, lightning strikes twice, and 49 other corrections.', u: 'https://en.wikipedia.org/wiki/List_of_common_misconceptions', g: ['science'] },
@@ -212,7 +242,17 @@
       { id: 'l-crowds', t: 'Wisdom and madness of crowds', b: 'Networks make us smart or stupid. Try both.', u: 'https://ncase.me/crowds/', g: ['game'] },
       { id: 'l-ripple', t: 'Ripples, simulated live', b: 'A ripple tank you can poke. Waves on demand.', u: 'https://www.falstad.com/ripple/', g: ['science'] },
       { id: 'l-circuit', t: 'Build circuits in a browser', b: 'Drag parts, watch current flow. The classic simulator.', u: 'https://www.falstad.com/circuit/', g: ['science'] },
-      { id: 'l-truesize', t: 'Countries are lying to you', b: 'Drag nations around a true-size map. Mercator lies.', u: 'https://www.thetruesize.com/', g: ['science'] }
+      { id: 'l-truesize', t: 'Countries are lying to you', b: 'Drag nations around a true-size map. Mercator lies.', u: 'https://www.thetruesize.com/', g: ['science'] },
+      { id: 'l-phaistos', t: 'The Phaistos Disc', b: 'A 4,000-year-old clay disc stamped with symbols nobody can read. Source: Wikipedia.', u: 'https://en.wikipedia.org/wiki/Phaistos_Disc', g: ['history'] },
+      { id: 'l-beale', t: 'The Beale Ciphers', b: 'Three coded pages point to buried gold that may not exist. Source: Wikipedia.', u: 'https://en.wikipedia.org/wiki/Beale_ciphers', g: ['history'] },
+      { id: 'l-pioneer', t: 'The Pioneer Plaque', b: 'Humanity\u2019s business card, bolted to a probe leaving the solar system. Source: Wikipedia.', u: 'https://en.wikipedia.org/wiki/Pioneer_plaque', g: ['space'] },
+      { id: 'l-cicada', t: 'Cicada 3301', b: 'The internet\u2019s hardest puzzle recruited strangers for unknown ends. Source: Wikipedia.', u: 'https://en.wikipedia.org/wiki/Cicada_3301', g: ['mystery'] },
+      { id: 'l-milgram', t: 'The Milgram Experiment', b: 'Ordinary people shocked strangers on orders. Two-thirds went all the way. Source: Wikipedia.', u: 'https://en.wikipedia.org/wiki/Milgram_experiment', g: ['science'] },
+      { id: 'l-mothman', t: 'The Mothman of Point Pleasant', b: 'Red eyes over West Virginia, then a bridge fell. Coincidence? Source: Wikipedia.', u: 'https://en.wikipedia.org/wiki/Mothman', g: ['mystery'] },
+      { id: 'l-stanford', t: 'The Stanford Prison Experiment', b: 'Students turned guards and prisoners in days. The study that shamed psychology. Source: Wikipedia.', u: 'https://en.wikipedia.org/wiki/Stanford_prison_experiment', g: ['science'] },
+      { id: 'l-roswell', t: 'The Roswell Incident', b: 'A 1947 balloon crash became UFO mythology. The Air Force file is open. Source: Wikipedia.', u: 'https://en.wikipedia.org/wiki/Roswell_incident', g: ['history'] },
+      { id: 'l-nobel-einstein', t: 'Albert Einstein, Biographical', b: 'Patent clerk to physics legend, in the Nobel committee\u2019s own words. Source: NobelPrize.org.', u: 'https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/', g: ['science'] },
+      { id: 'l-nobel-curie', t: 'Marie Curie, Biographical', b: 'Two Nobels, one mobile X-ray fleet, zero fear of the lab. Source: NobelPrize.org.', u: 'https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/', g: ['science'] }
     ],
     media: [
       { id: 'm-rober-glitter', t: 'Revenge, engineered', b: 'A glitter bomb versus porch pirates, filmed in glorious slow motion.', u: 'https://www.youtube.com/watch?v=xoxhDk-hwuo', g: ['video', 'science'] },
@@ -250,7 +290,16 @@
       { id: 'm-osman-rain', t: 'A year of rain in two days', b: 'William\u2019s property floods. Engineering meets weather.', u: 'https://www.youtube.com/watch?v=6Eg8BGssmXY', g: ['video', 'comedy'] },
       { id: 'm-osman-knives', t: 'Hundreds of stolen knives', b: 'A box of confiscated blades arrives. Questions follow.', u: 'https://www.youtube.com/watch?v=QAetaGd7nxg', g: ['video', 'comedy'] },
       { id: 'm-track-dontstop', t: 'Don\u2019t Stop Me Now', b: 'Queen, 1978. The official song of momentum.', u: 'https://music.apple.com/us/album/dont-stop-me-now/6781079346?i=6781079518', g: ['music'] },
-      { id: 'm-track-sowhat', t: 'So What, in 32 bars', b: 'Miles Davis, 1959. The coolest nine minutes on record.', u: 'https://music.apple.com/us/album/so-what/268443092?i=268443097', g: ['music'] }
+      { id: 'm-track-sowhat', t: 'So What, in 32 bars', b: 'Miles Davis, 1959. The coolest nine minutes on record.', u: 'https://music.apple.com/us/album/so-what/268443092?i=268443097', g: ['music'] },
+      { id: 'm-veri-shade', t: 'Why 96,000,000 black balls?', b: 'Shade balls on a reservoir, explained. Stranger than it sounds.', u: 'https://www.youtube.com/watch?v=uxPdPpi5W4o', g: ['video', 'science'] },
+      { id: 'm-vsauce-banach', t: 'One sphere becomes two', b: 'The Banach-Tarski paradox: cut one ball, reassemble two. Math insists.', u: 'https://www.youtube.com/watch?v=s86-Z-CbaHA', g: ['video', 'science'] },
+      { id: 'm-sed-bike', t: 'The backwards bicycle', b: 'Eight months to unlearn riding a bike. Your brain will fight you.', u: 'https://www.youtube.com/watch?v=MFzDaBzBlL0', g: ['video', 'science'] },
+      { id: 'm-rober-toothpaste', t: 'The biggest elephant toothpaste', b: 'A volcano of foam in a backyard. Safety goggles on.', u: 'https://www.youtube.com/watch?v=Kou7ur5xt_4', g: ['video', 'science'] },
+      { id: 'm-smh-pool', t: 'The pool shark robot', b: 'An automatic cue versus bar strangers. The robot does not miss.', u: 'https://www.youtube.com/watch?v=vsTTXYxydOE', g: ['video', 'science'] },
+      { id: 'm-veri-roundest', t: 'The roundest object on Earth', b: 'A silicon sphere so smooth it helped redefine the kilogram.', u: 'https://www.youtube.com/watch?v=ZMByI4s-D-Y', g: ['video', 'science'] },
+      { id: 'm-marble-machine', t: 'Two thousand marbles, one song', b: 'Wintergatan\u2019s handmade music machine. Mesmerizing to watch.', u: 'https://www.youtube.com/watch?v=IvUU8joBb1Q', g: ['video', 'music'] },
+      { id: 'm-track-bohrap', t: 'Bohemian Rhapsody', b: 'Queen, 1975. Six minutes, five sections, zero skips.', u: 'https://music.apple.com/us/album/bohemian-rhapsody/6781080933?i=6781080934', g: ['music'] },
+      { id: 'm-soma-groove', t: 'Groove Salad, always on', b: 'SomaFM\u2019s chilled ambient beats. Commercial-free, forever streaming.', u: 'https://somafm.com/groovesalad/', g: ['music'] }
     ],
     weird: [
       { id: 'w-distracted', t: 'The boyfriend meme, documented', b: 'One stock photo, ten thousand arguments. The full origin and timeline.', u: 'https://knowyourmeme.com/memes/distracted-boyfriend', g: ['meme'] },
@@ -292,7 +341,17 @@
       { id: 'w-eel', t: 'Slap it with an eel', b: 'Move the mouse. The eel follows. Slap achieved.', u: 'https://www.eelslap.com/', g: ['toy'] },
       { id: 'w-koala', t: 'Koalas to the max', b: 'One circle, endless koalas. Drag to multiply.', u: 'https://www.koalastothemax.com/', g: ['toy'] },
       { id: 'w-useless', t: 'The Useless Web, portal edition', b: 'One button, one pointless site. The index of everything silly.', u: 'https://www.theuselessweb.com/', g: ['toy'] },
-      { id: 'w-longdoge', t: 'The long doge challenge', b: 'Scroll to stretch the doge. How long can you go?', u: 'https://www.longdogechallenge.com/', g: ['toy'] }
+      { id: 'w-longdoge', t: 'The long doge challenge', b: 'Scroll to stretch the doge. How long can you go?', u: 'https://www.longdogechallenge.com/', g: ['toy'] },
+      { id: 'w-pointer', t: 'Pointer Pointer finds your pointer', b: 'Move your mouse and a photo of a stranger points right at it. Creepy, accurate, oddly delightful.', u: 'https://pointerpointer.com', g: ['toy'] },
+      { id: 'w-bury', t: 'Bury me with my money', b: 'Type an amount and watch it get buried in cash math. A one-joke monument to priorities.', u: 'https://burymewithmymoney.com', g: ['toy'] },
+      { id: 'w-zoomquilt2', t: 'Zoomquilt 2 keeps zooming', b: 'The sequel to the infinite zoom, painted frame by endless frame. Falling in, forever.', u: 'https://zoomquilt2.com', g: ['toy'] },
+      { id: 'w-hey', t: 'HEEEEEEEEEY greets you loudly', b: 'One word, stretched across the whole screen, shouted with joy. That is the entire site.', u: 'https://heeeeeeeey.com/', g: ['toy'] },
+      { id: 'w-corgi', t: 'A pile of swimming corgis', b: 'Endless corgis paddling in place while chiptunes play. Resistance is not an option.', u: 'https://corgiorgy.com/', g: ['toy'] },
+      { id: 'w-gigachad', t: 'GigaChad, the jawline explained', b: 'One chin, a thousand edits. The documented rise of the internet\u2019s ultimate alpha.', u: 'https://knowyourmeme.com/memes/gigachad', g: ['meme'] },
+      { id: 'w-loss', t: 'Loss, the four-panel minimal', b: 'Four lines that broke a fandom and became a secret handshake. Minimalism\u2019s strangest win.', u: 'https://knowyourmeme.com/memes/loss', g: ['meme'] },
+      { id: 'w-trypap', t: 'The passive-aggressive password machine', b: 'Enter any password and get roasted for it. Honest feedback, zero mercy.', u: 'https://trypap.com/', g: ['toy'] },
+      { id: 'w-typatone', t: 'Typatone makes music of typing', b: 'Each letter you press plays its own note. Essays become ambient albums.', u: 'https://typatone.com/', g: ['toy'] },
+      { id: 'w-weavesilk', t: 'Weave Silk, symmetry toy', b: 'Drag and mirrored silk blooms under your cursor. Screensavers envy this.', u: 'https://weavesilk.com/', g: ['toy'] }
     ],
     dark: [
       { id: 'd-conf', t: 'Anatomy of a con', b: 'How confidence tricks work, step by step, so you can spot step one.', u: 'https://en.wikipedia.org/wiki/Confidence_trick', g: ['scam'] },
@@ -329,7 +388,17 @@
       { id: 'd-creepypasta', t: 'The creepypasta archive', b: 'The stories that built internet horror. Start anywhere.', u: 'https://www.creepypasta.com/', g: ['horror'] },
       { id: 'd-crimereads', t: 'CrimeReads\u2019 true-crime shelf', b: 'Journalism, essays, and noir from the crime-writing world.', u: 'https://www.crimereads.com/', g: ['crime'] },
       { id: 'd-mystribune', t: 'Mystery Tribune\u2019s files', b: 'Mystery fiction, interviews, and the genre\u2019s strange edges.', u: 'https://www.mysterytribune.com/', g: ['mystery'] },
-      { id: 'd-hauntedplaces', t: 'A directory of hauntings', b: 'Thousands of haunted places, mapped and rated by spookiness.', u: 'https://www.hauntedplaces.org/', g: ['mystery'] }
+      { id: 'd-shadowlands', t: 'The Shadowlands, haunted since 1994', b: 'Ghosts, hauntings, and strange creatures, catalogued by hand for three decades.', u: 'https://theshadowlands.net/', g: ['mystery'] },
+      { id: 'd-zodiac-vault', t: 'The FBI\u2019s Zodiac files, unredacted-ish', b: 'Read the actual case documents behind America\u2019s most famous unsolved cipher spree.', u: 'https://vault.fbi.gov/The%20Zodiac%20Killer', g: ['crime'] },
+      { id: 'd-bigfoot-fbi', t: 'The FBI investigated Bigfoot', b: 'One hair sample, one lab report, one very official file on the world\u2019s hairiest cold case.', u: 'https://vault.fbi.gov/bigfoot', g: ['mystery'] },
+      { id: 'd-ufo-fbi', t: 'Sixteen volumes of FBI UFO files', b: 'Decades of agents chasing lights in the sky, now declassified for your evening.', u: 'https://vault.fbi.gov/UFO', g: ['mystery'] },
+      { id: 'd-winchester', t: 'The mansion built for ghosts', b: 'Stairs to nowhere and doors to walls, built by an heiress who feared the spirits.', u: 'https://www.atlasobscura.com/places/winchester-mystery-house', g: ['mystery'] },
+      { id: 'd-transallegheny', t: 'The asylum that outgrew mercy', b: 'A grand Kirkbride hospital with a grim record. Tour it by day, shiver by night.', u: 'https://www.atlasobscura.com/places/trans-allegheny-lunatic-asylum', g: ['horror'] },
+      { id: 'd-eastern', t: 'The prison that invented solitary', b: 'Capone\u2019s cell had fine furniture. The rest had silence, stone, and ghosts.', u: 'https://www.atlasobscura.com/places/eastern-state-penitentiary', g: ['horror'] },
+      { id: 'd-alcatraz', t: 'The Rock\u2019s official record', b: 'Escape attempts, lifers, and a Native occupation. The Park Service tells the whole story.', u: 'https://www.nps.gov/alca/index.htm', g: ['history'] },
+      { id: 'd-charley-carrasco', t: 'Gone from Balmorhea since 2003', b: 'A teen vanished from Texas with a Bible. Her Charley Project file keeps the search alive.', u: 'https://charleyproject.org/case/monica-cassandra-carrasco', g: ['mystery'] },
+      { id: 'd-doe-1298', t: 'A John Doe off Fort Lauderdale', b: 'Found in 1979, named by no one yet. The Doe Network holds his physical record.', u: 'https://doenetwork.org/cases/1298umfl.html', g: ['mystery'] },
+      { id: 'd-cisa-phish', t: 'CISA\u2019s phishing spotter guide', b: 'How to recognize the hook before you bite, from the nation\u2019s cyber defense agency.', u: 'https://www.cisa.gov/audiences/individuals-and-families/recognize-and-report-phishing', g: ['safety'] }
     ],
     archive: [
       { id: 'a-prelinger', t: 'The Prelinger Archives', b: 'Thousands of ephemeral films: ads, school reels, home movies.', u: 'https://archive.org/details/prelinger', g: ['archive', 'film'] },
@@ -356,7 +425,22 @@
       { id: 'a-wolf3d', t: 'Wolfenstein 3D, the granddaddy FPS', b: 'The 1992 corridor shooter. Still fast, still fun.', u: 'https://archive.org/details/msdos_Wolfenstein_3D_1992', g: ['archive', 'game'] },
       { id: 'a-pacman', t: 'Pac-Man, DOS edition', b: 'The maze chase, preserved in amber and pixels.', u: 'https://archive.org/details/msdos_Pac-Man_1983', g: ['archive', 'game'] },
       { id: 'a-aldrin', t: 'Aldrin on the Moon', b: 'Apollo 11 photography: one small step, one giant scan.', u: 'https://archive.org/details/AS11-40-5903', g: ['archive', 'history'] },
-      { id: 'a-bluemarble', t: 'The Blue Marble', b: 'Apollo 17\u2019s full-Earth portrait. The most reproduced photo ever.', u: 'https://archive.org/details/VE-IMG-1597', g: ['archive', 'space'] }
+      { id: 'a-bluemarble', t: 'The Blue Marble', b: 'Apollo 17\u2019s full-Earth portrait. The most reproduced photo ever.', u: 'https://archive.org/details/VE-IMG-1597', g: ['archive', 'space'] },
+      { id: 'a-nosferatu', t: 'Nosferatu, the unauthorized vampire', b: 'Murnau\u2019s 1922 Dracula knockoff survived a court order to burn every print.', u: 'https://archive.org/details/nosferatu-1922_202611', g: ['archive', 'film'] },
+      { id: 'a-metropolis', t: 'Lang\u2019s towering Metropolis', b: 'Fritz Lang\u2019s 1927 city of workers and dreamers, free in full.', u: 'https://archive.org/details/metropolis-1927_202509', g: ['archive', 'film'] },
+      { id: 'a-charade63', t: 'Charade, Paris at full charm', b: 'Grant and Hepburn trade quips over corpses. The best Hitchcock film Hitchcock never made.', u: 'https://archive.org/details/charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie', g: ['archive', 'film'] },
+      { id: 'a-plan9', t: 'Plan 9 from Outer Space', b: 'Aliens, pie-tin saucers, and pure sincerity. The worst best movie ever, preserved forever.', u: 'https://archive.org/details/film-plan-9-from-outer-space', g: ['archive', 'film'] },
+      { id: 'a-cornell77', t: 'Cornell \u201977, the legendary Dead show', b: 'Barton Hall, May 8 1977. Many call it the greatest Grateful Dead concert ever taped.', u: 'https://archive.org/details/gd77-05-08.sbd.hicks.4982.sbeok.shnf', g: ['archive', 'music'] },
+      { id: 'a-wotw38', t: 'The broadcast that panicked America', b: 'Welles\u2019 1938 Martian invasion, exactly as it aired. Mars never sounded so close.', u: 'https://archive.org/details/OrsonWellesMrBruns', g: ['archive', 'stories'] },
+      { id: 'a-frankenstein', t: 'Frankenstein, the 1818 text', b: 'Shelley\u2019s modern Prometheus, free and complete. The monster deserves better.', u: 'https://www.gutenberg.org/ebooks/84', g: ['archive', 'books'] },
+      { id: 'a-holmes', t: 'Twelve cases of Sherlock Holmes', b: 'Scandals, leagues, and speckled bands. The complete first collection, on the house.', u: 'https://www.gutenberg.org/ebooks/1661', g: ['archive', 'books'] },
+      { id: 'a-warpeace', t: 'All of War and Peace', b: 'Tolstoy\u2019s doorstop epic: balls, battles, and one very long question about history.', u: 'https://www.gutenberg.org/ebooks/2600', g: ['archive', 'books'] },
+      { id: 'a-tomsawyer', t: 'Tom Sawyer\u2019s whole summer', b: 'Fences, caves, and midnight graveyards. Twain\u2019s Mississippi boyhood, complete.', u: 'https://www.gutenberg.org/ebooks/74', g: ['archive', 'books'] },
+      { id: 'a-twocities', t: 'A Tale of Two Cities', b: 'London, Paris, and the guillotine\u2019s shadow. Dickens at his most dramatic.', u: 'https://www.gutenberg.org/ebooks/98', g: ['archive', 'books'] },
+      { id: 'a-monalisa', t: 'The Mona Lisa, pixel by pixel', b: 'The ultra-high C2RMF scan on Commons. Zoom into every crack of that smile.', u: 'https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg', g: ['archive', 'history'] },
+      { id: 'a-bootprint', t: 'One small footprint, huge scan', b: 'Aldrin\u2019s bootprint in lunar dust, straight from NASA\u2019s own image library.', u: 'https://science.nasa.gov/resource/apollo-11-bootprint', g: ['archive', 'space'] },
+      { id: 'a-nighthawks', t: 'Nighthawks after midnight', b: 'Hopper\u2019s lonely diner in the Art Institute\u2019s collection. Pull up a stool.', u: 'https://www.artic.edu/artworks/111628/nighthawks', g: ['archive', 'history'] },
+      { id: 'a-nightwatch', t: 'Rembrandt\u2019s Night Watch up close', b: 'Twelve feet of civic guardsmen, gigapixel sharp, courtesy of the Rijksmuseum.', u: 'https://www.rijksmuseum.nl/en/collection/object/The-Night-Watch-Militia-Company-of-District-II-under-the-Command-of-Captain-Frans-Banninck-Cocq--3137deb45cd7765f9a76084a16c99544', g: ['archive', 'history'] }
     ]
   };
 
@@ -385,7 +469,13 @@
     { id: 'p-armyants', t: 'Two army ant colonies, one home', b: 'Nordic Ants merges colonies and films what happens.', u: 'https://www.youtube.com/watch?v=rma-Gl6FHMo' },
     { id: 'p-marblecard', t: 'A cardboard marble epic', b: 'Tubes, tape, and gravity. A DIY race worth watching.', u: 'https://www.youtube.com/watch?v=-GlLVOwh2-0' },
     { id: 'p-marblelego', t: 'LEGO marble hypnosis', b: 'A kinetic sculpture in bricks. Watch it loop forever.', u: 'https://www.youtube.com/watch?v=GOz9XYFifzA' },
-    { id: 'p-rusttools', t: 'Un-rusting vintage tools', b: 'A quiet restoration channel brings dead steel back.', u: 'https://www.youtube.com/watch?v=TRVfJ6Lq66o' }
+    { id: 'p-rusttools', t: 'Un-rusting vintage tools', b: 'A quiet restoration channel brings dead steel back.', u: 'https://www.youtube.com/watch?v=TRVfJ6Lq66o' },
+    { id: 'p-veri-shade', t: '96 million black balls', b: 'Shade balls on a reservoir, and why they are there.', u: 'https://www.youtube.com/watch?v=uxPdPpi5W4o' },
+    { id: 'p-vsauce-banach', t: 'The Banach-Tarski paradox', b: 'Cut one sphere, reassemble two. Infinity gets weird.', u: 'https://www.youtube.com/watch?v=s86-Z-CbaHA' },
+    { id: 'p-sed-bike', t: 'The backwards brain bicycle', b: 'Eight months to relearn riding. Brains are stubborn.', u: 'https://www.youtube.com/watch?v=MFzDaBzBlL0' },
+    { id: 'p-smh-pool', t: 'Automatic pool stick vs strangers', b: 'A robot cue that never misses takes on bar regulars.', u: 'https://www.youtube.com/watch?v=vsTTXYxydOE' },
+    { id: 'p-rober-devil', t: 'Devil\u2019s toothpaste, supersized', b: 'Mark Rober\u2019s fiery foam volcano goes very large.', u: 'https://www.youtube.com/watch?v=BHiWygziyso' },
+    { id: 'p-marble-machine', t: 'The marble music machine', b: 'Two thousand marbles play an instrument. Loop it.', u: 'https://www.youtube.com/watch?v=IvUU8joBb1Q' }
   ];
 
   /* Play Tier 2: itch randomizers + clickable seeds. */
