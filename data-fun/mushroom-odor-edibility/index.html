@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mushroom Smell Test &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Which mushroom traits actually split edible from poisonous — and is there one trait that nearly settles it on its own?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/mushroom-odor-edibility/" />
+  <meta property="og:title" content="Mushroom Smell Test &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Which mushroom traits actually split edible from poisonous — and is there one trait that nearly settles it on its own?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/mushroom-odor-edibility/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Mushroom Smell Test</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> Which mushroom traits actually split edible from poisonous — and is there one trait that nearly settles it on its own?</p>
+      <section class="dfd-chart" aria-label="Mushroom poisonous share by odor">
+        <h2>Poisonous share by odor</h2>
+        <p class="dfd-chart__sub">Each of the 9 odor values is one row, showing the share of its samples classed poisonous. Click a row to see its counts — or pick an odor or a trait below.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/19-mushroom-odor-edibility.png" alt="Dot chart of poisonous share by mushroom odor" width="2400" height="1350" />
+        </div>
+        <div id="dfd-main"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+        <div id="dfd-detail" aria-live="polite"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;Mushroom Classification&quot; (Kaggle) by UCI Machine Learning contains 8,124 hypothetical samples with 22 categorical traits (cap shape, odor, gill color, spore print color, habitat, and more) and one class: edible (4,208 samples) or poisonous (3,916). Per the dataset page, the samples correspond to 23 species of gilled mushrooms in the Agaricus and Lepiota families, drawn from The Audubon Society Field Guide to North American Mushrooms (1981). Species of unknown edibility and not recommended were combined into the poisonous class — so &quot;poisonous&quot; on this page always means poisonous-or-unknown.</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>Every sample was counted as-is; no rows were filtered. For the chart, samples were grouped by their odor value and the poisonous share of each group was computed. Separately, each of the 22 traits was scored for &quot;single-feature accuracy&quot;: for each value of that one trait, predict the majority class for that value, and count how often the prediction matches. The drilldown (<code>mushroom-odor-edibility.json</code>) carries the full breakdown — every trait, every value, with sample counts and poisonous shares — plus a second look at the odorless samples broken down by spore print color.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Odor is in a league of its own:</strong> predicting the class from odor alone is right 98.5% of the time. The next-best single traits are far behind — spore print color at 86.8% and gill color at 80.5%.</li>
+<li><strong>Six odors are never edible in this data:</strong> every sample smelling foul (2,160), spicy (576), fishy (576), pungent (256), creosote (192), or musty (36) is classed poisonous — 3,796 samples with zero exceptions.</li>
+<li><strong>Two odors are never poisonous:</strong> all 400 almond-smelling and all 400 anise-smelling samples are classed edible.</li>
+<li><strong>Only odorless mushrooms are ambiguous:</strong> they are the largest group (3,528 samples) and the only mixed one — 3,408 edible against 120 poisonous (3.4%). Even there, spore print color helps: the odorless poisonous samples are exactly the green-spored ones (72, all poisonous) plus 48 of the 624 white-spored ones.</li>
+<li><strong>Adding one more trait nearly closes the gap:</strong> odor plus spore print color together predict the class 99.4% of the time — but the remaining errors sit exactly where it matters, among odorless mushrooms that look safe.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>This is NOT foraging advice.</strong> The dataset page itself states there is no simple rule for determining the edibility of a mushroom. These are hypothetical samples describing 23 species from a 1981 field guide, not a survey of real mushrooms, and a pattern that holds in this file can fail on a species the file does not cover.</li>
+<li><strong>&quot;Poisonous&quot; includes unknown:</strong> species of unknown edibility and not recommended were merged into the poisonous class by the dataset&#x27;s creators, so the poisonous counts overstate confirmed toxicity by an amount the file does not break out.</li>
+<li><strong>Hypothetical, tidy samples:</strong> the samples are constructed descriptions, so traits line up more cleanly than messy real-world observations would. The 98.5% figure describes this dataset, not a field test.</li>
+<li><strong>Some traits carry no signal here:</strong> veil type has a single value (partial) across all 8,124 samples, so it cannot split anything in this file, whatever it may do in the field.</li>
+</ul>
+</section>
+<section class="dfd-credit" aria-label="Dataset credit">
+<h2>Credit</h2>
+<p>Credit: &quot;Mushroom Classification&quot; by UCI Machine Learning — Kaggle: <a href="https://www.kaggle.com/datasets/uciml/mushroom-classification">https://www.kaggle.com/datasets/uciml/mushroom-classification</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Upstream source: UCI Machine Learning Repository (dataset donated 1987); samples drawn from The Audubon Society Field Guide to North American Mushrooms (1981). Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+</section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/supernova-1987a-light-curve/">&larr; Supernova 1987A&#x27;s Light Curve</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+
+  function odorLabel(o) { return o.odor + ' — ' + o.samples + ' samples, ' + o.pct_poisonous + '% poisonous'; }
+
+  function showOdor(detail, data, o) {
+    DFD.panel(detail, 'Odor: ' + o.odor, [
+      ['Samples', DFD.fmt(o.samples)],
+      ['Poisonous (or unknown)', DFD.fmt(o.poisonous)],
+      ['Edible', DFD.fmt(o.edible)],
+      ['Poisonous share', o.pct_poisonous + '%']
+    ]);
+    if (o.odor === 'none') {
+      DFD.panelAppend(detail, 'Odorless by spore print color', data.odorless_mushrooms_by_spore_print_color.map(function (s) {
+        return [s.spore_print_color, DFD.fmt(s.samples) + ' samples · ' + DFD.fmt(s.poisonous) + ' poisonous (' + s.pct_poisonous + '%)'];
+      }));
+    }
+  }
+
+  function showFeature(detail, f) {
+    DFD.panel(detail, 'Trait: ' + f.feature, [
+      ['Single-feature accuracy', f.single_feature_majority_accuracy_pct + '%']
+    ]);
+    DFD.panelAppend(detail, 'Values', f.values.map(function (v) {
+      return [v.value, DFD.fmt(v.samples) + ' samples · ' + v.pct_poisonous + '% poisonous'];
+    }));
+  }
+
+  function showDefault(detail, data) {
+    DFD.panel(detail, '8,124 samples, one standout trait', [
+      ['Edible', DFD.fmt(data.summary.edible)],
+      ['Poisonous or unknown', DFD.fmt(data.summary.poisonous_or_unknown_not_recommended)],
+      ['Odor alone', '98.52% right (shown as 98.5%)'],
+      ['Odor + spore print color', '99.41% right (shown as 99.4%)']
+    ]);
+    DFD.panelAppend(detail, 'Notes', data.notes);
+  }
+
+  fetch('data.json').then(function (response) {
+    if (!response.ok) throw new Error('Data unavailable');
+    return response.json();
+  }).then(function (data) {
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var current = { list: data.by_odor, selected: -1 };
+
+    function draw() {
+      DFD.barH(main, current.list.map(function (o) {
+        return { label: o.odor, value: o.pct_poisonous, title: odorLabel(o) };
+      }), {
+        unit: '% poisonous', selected: current.selected,
+        onSelect: function (index) { pickOdor(current.list[index]); }
+      });
+    }
+
+    function syncSelects(odorValue, featureValue) {
+      odorSel.set(odorValue);
+      featureSel.set(featureValue);
+      main.querySelectorAll('.dfd-bar').forEach(function (bar, i) {
+        var selected = i === current.selected;
+        bar.classList.toggle('dfd-bar--sel', selected);
+        bar.setAttribute('aria-pressed', selected);
+      });
+    }
+
+    function pickOdor(o) {
+      var index = current.list.indexOf(o);
+      current.selected = index;
+      DFD.clear(detail);
+      showOdor(detail, data, o);
+      draw();
+      syncSelects(o.odor, '');
+    }
+
+    function pickFeature(name) {
+      var found = null;
+      data.by_feature.forEach(function (f) { if (f.feature === name) found = f; });
+      if (!found) return;
+      current = { list: data.by_odor, selected: -1 };
+      DFD.clear(detail);
+      showFeature(detail, found);
+      draw();
+      syncSelects('', name);
+    }
+
+    var odorSel = DFD.select(controls, 'Odor:', [{ value: '', text: 'Choose an odor…' }].concat(
+      data.by_odor.map(function (o) { return { value: o.odor, text: odorLabel(o) }; })
+    ), function (value) {
+      if (!value) return;
+      data.by_odor.forEach(function (o) { if (o.odor === value) pickOdor(o); });
+    }, 'dfd-sel');
+    var featureSel = DFD.select(controls, 'Trait:', [{ value: '', text: 'Choose a trait…' }].concat(
+      data.by_feature.map(function (f) { return { value: f.feature, text: f.feature + ' — ' + f.single_feature_majority_accuracy_pct + '%' }; })
+    ), function (value) { if (value) pickFeature(value); }, 'dfd-feature');
+    DFD.reset(controls, 'Show the odor chart', function () {
+      current = { list: data.by_odor, selected: -1 };
+      DFD.clear(detail);
+      showDefault(detail, data);
+      draw();
+      syncSelects('', '');
+    });
+    showDefault(detail, data);
+    draw();
+    document.getElementById('dfd-poster').hidden = true;
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>
