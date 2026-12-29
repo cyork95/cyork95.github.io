@@ -17,6 +17,30 @@
   <link rel="apple-touch-icon" href="/stumble/icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="../styles.css" />
+  <style>
+    /* Suggest form: page-local controls in the YorkDevelops standard. */
+    #st-suggest-form { margin-top: 1rem; }
+    .st-field { display: block; margin: 0 0 1rem; }
+    .st-field > span { display: block; margin-bottom: 0.35rem; color: var(--text-secondary); }
+    .st-field input[type="url"], .st-field input[type="text"],
+    .st-field textarea, .st-field select {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.75rem;
+      font: inherit;
+    }
+    .st-field textarea { min-height: 6rem; resize: vertical; }
+    .st-field input:focus, .st-field textarea:focus, .st-field select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    #st-suggest-status { margin: 0.75rem 0 0; }
+    #st-suggest-status[data-tone="error"] { font-weight: bold; }
+  </style>
   <script src="/js/site-chrome.js"></script>
   <script src="/js/main.js"></script>
 </head>
@@ -31,21 +55,112 @@
         <p class="st-eyebrow">Stumble &middot; Community</p>
         <h1>Suggest a Stumble</h1>
         <p class="st-lede">Found something worth falling into? Send it over &mdash; the best suggestions get dealt into the decks.</p>
-        <div class="st-actions">
-          <a class="st-btn st-btn--big" href="mailto:suggest@yorkdevelops.com?subject=Stumble%20suggestion&amp;body=Link%3A%0A%0AWhy%20it%27s%20great%3A%0A%0AChannel%20guess%20%28optional%29%3A">Email your suggestion</a>
+        <div id="st-suggest-wrap">
+          <form id="st-suggest-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="a54c9b0f-40a9-4a31-96ae-e1cb52dc67af" />
+            <input type="hidden" name="subject" value="Stumble suggestion" />
+            <input type="hidden" name="from_name" value="Stumble Suggest page" />
+            <input type="hidden" name="redirect" value="https://yorkdevelops.com/stumble/suggest/?sent=1" />
+            <input type="checkbox" name="botcheck" id="st-sg-bot" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="st-field" for="st-sg-link">
+              <span>Link <small>(required)</small></span>
+              <input type="url" id="st-sg-link" name="link" required placeholder="https://…" />
+            </label>
+            <label class="st-field" for="st-sg-why">
+              <span>Why it&rsquo;s great <small>(required)</small></span>
+              <textarea id="st-sg-why" name="message" required rows="4" placeholder="A line or two…"></textarea>
+            </label>
+            <label class="st-field" for="st-sg-channel">
+              <span>Channel guess</span>
+              <select id="st-sg-channel" name="channel">
+                <option selected>Not sure</option>
+                <option>Surprise Me</option>
+                <option>Good Blogs</option>
+                <option>Good Code</option>
+                <option>Play Something</option>
+                <option>Learn Something</option>
+                <option>Good Media</option>
+                <option>Weird Web</option>
+                <option>Dark Corners</option>
+                <option>The Archive</option>
+                <option>Good Food</option>
+                <option>The Cosmos</option>
+                <option>Good Words</option>
+              </select>
+            </label>
+            <label class="st-field" for="st-sg-name">
+              <span>Your name for credit <small>(optional)</small></span>
+              <input type="text" id="st-sg-name" name="name" autocomplete="name" placeholder="How to credit you" />
+            </label>
+            <button class="st-btn st-btn--big" type="submit" id="st-sg-send">Send the suggestion</button>
+            <p class="st-status" id="st-suggest-status" role="status"></p>
+          </form>
         </div>
+        <script>
+        (function () {
+          'use strict';
+          function $(id) { return document.getElementById(id); }
+          function showThanks() {
+            var wrap = $('st-suggest-wrap');
+            if (wrap) {
+              wrap.innerHTML = '<p class="st-lede">Thank you \u2014 it\u2019s in the pile. ' +
+                'If it joins the decks, it\u2019ll carry a community-pick credit.</p>';
+            }
+          }
+          function showError() {
+            var s = $('st-suggest-status');
+            if (s) {
+              s.setAttribute('data-tone', 'error');
+              s.textContent = 'Hmm \u2014 that didn\u2019t send. Try again, ' +
+                'or mail suggest@yorkdevelops.com directly.';
+            }
+            var btn = $('st-sg-send');
+            if (btn) btn.disabled = false;
+          }
+          try {
+            if (/(^|[?&])sent=1($|&)/.test(location.search)) { showThanks(); return; }
+          } catch (e) { /* file:// or old browser: stay on the form */ }
+          var form = $('st-suggest-form');
+          if (!form) return;
+          form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var btn = $('st-sg-send');
+            if (btn) btn.disabled = true;
+            var s = $('st-suggest-status');
+            if (s) { s.removeAttribute('data-tone'); s.textContent = 'Sending\u2026'; }
+            var payload = {
+              access_key: 'a54c9b0f-40a9-4a31-96ae-e1cb52dc67af',
+              subject: 'Stumble suggestion',
+              from_name: 'Stumble Suggest page',
+              link: $('st-sg-link').value.trim(),
+              message: $('st-sg-why').value.trim(),
+              channel: $('st-sg-channel').value,
+              name: $('st-sg-name').value.trim(),
+              botcheck: $('st-sg-bot').checked
+            };
+            fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(payload)
+            }).then(function (res) { return res.json(); }).then(function (data) {
+              if (data && data.success) { showThanks(); }
+              else { showError(); }
+            }).catch(function () { showError(); });
+          });
+        })();
+        </script>
       </section>
 
       <section class="st-deck" aria-label="What makes a good suggestion">
         <h2>What makes a good one</h2>
         <p>A good suggestion is short: a link, and a line or two about why it&rsquo;s great. If you know which channel it belongs in &mdash; Good Blogs, Weird Web, wherever &mdash; say so. If not, Cody will figure it out.</p>
-        <p>Mail goes to <strong>suggest@yorkdevelops.com</strong> &mdash; that address is public by design, so here it is in plain text too, for anyone whose mail button misbehaves.</p>
+        <p>Prefer your own mail app? Write to <strong>suggest@yorkdevelops.com</strong> &mdash; that address is public by design, so here it is in plain text for anyone whose form misbehaves.</p>
       </section>
 
       <section class="st-deck" aria-label="What happens next">
         <h2>What happens next</h2>
         <p>Every suggestion is read by a person. There&rsquo;s no guarantee yours joins the decks &mdash; but if it does, the card credits it as a community pick.</p>
-        <p>This site collects nothing: the button just opens your own mail app, addressed and half-written. Nothing is sent until you hit send.</p>
+        <p>This site stores nothing itself &mdash; the form is carried by Web3Forms, and what you send lands in the suggest inbox.</p>
       </section>
 
       <a class="st-back" href="/stumble/">&larr; All channels</a>
