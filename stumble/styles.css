@@ -67,6 +67,7 @@ body[data-stumble-page] {
 [data-channel-icon="taste"] { --st-channel-tint: #D8A27A; }
 [data-channel-icon="cosmos"] { --st-channel-tint: #8E9BD1; }
 [data-channel-icon="words"] { --st-channel-tint: #9CC3A5; }
+[data-channel-icon="themes"] { --st-channel-tint: #7ED7C6; }
 
 .st-eyebrow[data-channel-icon],
 .st-channel-icon {
@@ -467,6 +468,16 @@ a.st-btn:hover {
 
 .st-card__credit a {
   color: var(--accent);
+}
+
+.st-card__tags {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.st-card__tags span {
+  margin-right: 0.5rem;
 }
 
 .st-card img {
