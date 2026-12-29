@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WoW Forever Tracker — York Develops</title>
+  <meta name="description" content="Character roster tracker for the WoW Forever company: levels, specs, and professions, updated from published exports.">
+  <meta name="author" content="Cody York">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yorkdevelops.com/wow-forever-tracker/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yorkdevelops.com/wow-forever-tracker/">
+  <meta property="og:title" content="WoW Forever Tracker — York Develops">
+  <meta property="og:description" content="Levels, specs, and professions for the Forever company roster.">
+  <meta property="og:site_name" content="York Develops">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <style>
+    .tracker-controls {
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: end;
+      margin: 0 0 20px;
+    }
+    .tracker-controls .field { display: flex; flex-direction: column; gap: 6px; }
+    .tracker-controls label { font-size: .8rem; color: var(--text-secondary); }
+    .tracker-controls input, .tracker-controls select {
+      background: var(--bg-secondary, #1C2128);
+      color: var(--text-primary, #E6EDF3);
+      border: 1px solid var(--border, #30363D);
+      border-radius: 6px; padding: 8px 10px; font-size: .95rem;
+      font-family: inherit;
+    }
+    .tracker-controls input { min-width: 220px; }
+    .tracker-count { color: var(--text-secondary); font-size: .9rem; margin-left: auto; align-self: center; }
+    .tracker-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px; padding-bottom: 80px;
+    }
+    .tracker-card {
+      background: #1C2128; border: 1px solid #30363D; border-radius: 8px;
+      padding: 16px; color: #E6EDF3;
+    }
+    .tracker-card__top { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+    .tracker-card__name { font-size: 1.05rem; margin: 0; }
+    .tracker-card__level {
+      margin-left: auto; font-size: .85rem; color: #00D4AA;
+      border: 1px solid #00D4AA; border-radius: 20px; padding: 1px 10px;
+      white-space: nowrap;
+    }
+    .tracker-card__meta { font-size: .85rem; color: #9AA4B2; margin-bottom: 8px; }
+    .class-chip {
+      display: inline-block; font-size: .75rem; font-weight: bold;
+      border-radius: 4px; padding: 1px 8px; margin-right: 6px;
+      background: rgba(255,255,255,.08); border: 1px solid currentColor;
+    }
+    .tracker-card__spec { font-size: .85rem; color: #E6EDF3; margin: 0 0 8px; }
+    .tracker-card__profs { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+    .tracker-card__profs li { font-size: .82rem; color: #9AA4B2; }
+    .tracker-card__profs li b { color: #F59E0B; font-weight: normal; }
+    .tracker-note { color: #9AA4B2; font-size: .85rem; }
+  </style>
+</head>
+<body>
+
+  <div id="site-nav"></div>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// projects / wow-forever-tracker</p>
+          <h1 class="page-header__title">WoW Forever Tracker</h1>
+          <p class="page-header__desc" id="guildLine">The company roster: levels, specs, and professions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container container--wide">
+      <div class="tracker-controls" role="search">
+        <div class="field">
+          <label for="q">Search</label>
+          <input id="q" type="search" placeholder="Name, race, class, or spec…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="classFilter">Class</label>
+          <select id="classFilter">
+            <option value="">All classes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort</label>
+          <select id="sort">
+            <option value="level-desc">Level: high to low</option>
+            <option value="level-asc">Level: low to high</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+        <p class="tracker-count" id="count" role="status"></p>
+      </div>
+
+      <div class="tracker-grid" id="grid"></div>
+      <p class="tracker-note" id="stale"></p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+  (function () {
+    'use strict';
+    var CLASS_COLORS = {
+      Druid: '#FF7D0A', Hunter: '#ABD473', Mage: '#69CCF0', Paladin: '#F58CBA',
+      Priest: '#E8E8E8', Rogue: '#FFF569', Shaman: '#0070DE', Warlock: '#9482C9',
+      Warrior: '#C79C6E'
+    };
+    var grid = document.getElementById('grid');
+    var q = document.getElementById('q');
+    var classFilter = document.getElementById('classFilter');
+    var sort = document.getElementById('sort');
+    var count = document.getElementById('count');
+    var roster = [];
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function profLine(p) {
+      if (p.current == null) return esc(p.name) + ' <b>— rank not in latest export</b>';
+      return esc(p.name) + ' <b>' + p.current + ' / ' + p.max + '</b>';
+    }
+    function card(c) {
+      var color = CLASS_COLORS[c.className] || '#E6EDF3';
+      var profs = (c.professions && c.professions.length)
+        ? '<ul class="tracker-card__profs">' +
+          c.professions.map(function (p) { return '<li>' + profLine(p) + '</li>'; }).join('') +
+          '</ul>'
+        : '<p class="tracker-note">No primary professions recorded.</p>';
+      return '<article class="tracker-card">' +
+        '<div class="tracker-card__top"><h2 class="tracker-card__name">' + esc(c.name) + '</h2>' +
+        '<span class="tracker-card__level">Level ' + c.level + '</span></div>' +
+        '<div class="tracker-card__meta"><span class="class-chip" style="color:' + color + '">' +
+        esc(c.className) + '</span>' + esc(c.race) + '</div>' +
+        (c.spec ? '<p class="tracker-card__spec">' + esc(c.spec) + '</p>' : '') +
+        profs + '</article>';
+    }
+    function render() {
+      var term = q.value.trim().toLowerCase();
+      var cls = classFilter.value;
+      var list = roster.filter(function (c) {
+        if (cls && c.className !== cls) return false;
+        if (!term) return true;
+        return (c.name + ' ' + c.race + ' ' + c.className + ' ' + (c.spec || '')).toLowerCase().indexOf(term) >= 0;
+      });
+      if (sort.value === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      else if (sort.value === 'level-asc') list.sort(function (a, b) { return a.level - b.level || a.name.localeCompare(b.name); });
+      else list.sort(function (a, b) { return b.level - a.level || a.name.localeCompare(b.name); });
+      grid.innerHTML = list.map(card).join('');
+      count.textContent = list.length + ' of ' + roster.length + ' shown';
+    }
+    fetch('./roster.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        roster = data.characters || [];
+        if (data.guild) {
+          document.getElementById('guildLine').textContent =
+            data.guild + ' — the company roster: levels, specs, and professions.';
+        }
+        var classes = [];
+        roster.forEach(function (c) { if (classes.indexOf(c.className) < 0) classes.push(c.className); });
+        classes.sort().forEach(function (c) {
+          var o = document.createElement('option');
+          o.value = c; o.textContent = c;
+          classFilter.appendChild(o);
+        });
+        if (data.generatedAt) {
+          document.getElementById('stale').textContent =
+            'Roster export dated ' + data.generatedAt + '. Ranks marked “not in latest export” had no match — never guessed.';
+        }
+        render();
+      })
+      .catch(function () {
+        grid.innerHTML = '<p class="tracker-note">The roster failed to load. The export may be missing — try again shortly.</p>';
+      });
+    q.addEventListener('input', render);
+    classFilter.addEventListener('change', render);
+    sort.addEventListener('change', render);
+  })();
+  </script>
+
+</body>
+</html>

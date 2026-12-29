@@ -176,6 +176,12 @@
   </url>
 
   <url>
+    <loc>https://yorkdevelops.com/wow-forever-tracker/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://yorkdevelops.com/clankers/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
