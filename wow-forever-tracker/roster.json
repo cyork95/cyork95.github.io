@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T13:32:22",
+  "sources": [
+    "wow-forever-command-center/data/characters.public.json",
+    "wow-forever-command-center/data/characters.json",
+    "wow-forever-command-center/data/guild.json (guild line only)"
+  ],
+  "guild": "Lament of the Fallen",
+  "characters": [
+    {
+      "id": "ferinis",
+      "name": "Ferinis Starhollow",
+      "level": 12,
+      "race": "Night Elf",
+      "className": "Hunter",
+      "spec": "",
+      "professions": [
+        {
+          "name": "Mining",
+          "current": 14,
+          "max": 75
+        },
+        {
+          "name": "Enchanting",
+          "current": 1,
+          "max": 75
+        }
+      ]
+    },
+    {
+      "id": "justus",
+      "name": "Justus Blackwell",
+      "level": 1,
+      "race": "Human",
+      "className": "Paladin",
+      "spec": "",
+      "professions": []
+    },
+    {
+      "id": "mortimer",
+      "name": "Mortimer Blackwell",
+      "level": 1,
+      "race": "Human",
+      "className": "Rogue",
+      "spec": "",
+      "professions": []
+    },
+    {
+      "id": "orinis",
+      "name": "Orinis Starhollow",
+      "level": 28,
+      "race": "High Order Skyborne",
+      "className": "Hunter",
+      "spec": "",
+      "professions": [
+        {
+          "name": "Mining",
+          "current": 89,
+          "max": 150
+        },
+        {
+          "name": "Herbalism",
+          "current": 82,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "id": "skyrinis",
+      "name": "Skyrinis Starhollow",
+      "level": 14,
+      "race": "High Order Skyborne",
+      "className": "Druid",
+      "spec": "Adventurer 9/25/17 [main — solo Journey] · Healkin 31/0/20 [dual]",
+      "professions": [
+        {
+          "name": "Mining",
+          "current": 65,
+          "max": 150
+        },
+        {
+          "name": "Herbalism",
+          "current": 66,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "id": "sylvinis",
+      "name": "Sylvinis Starhollow",
+      "level": 8,
+      "race": "Night Elf",
+      "className": "Priest",
+      "spec": "",
+      "professions": [
+        {
+          "name": "Leatherworking",
+          "current": 1,
+          "max": 75
+        },
+        {
+          "name": "Tailoring",
+          "current": 1,
+          "max": 75
+        }
+      ]
+    },
+    {
+      "id": "varinis",
+      "name": "Varinis Starhollow",
+      "level": 1,
+      "race": "Night Elf",
+      "className": "Warrior",
+      "spec": "",
+      "professions": []
+    },
+    {
+      "id": "zephinis",
+      "name": "Zephinis Starhollow",
+      "level": 15,
+      "race": "High Order Skyborne",
+      "className": "Mage",
+      "spec": "Frost 3/0/48 [main — Journey · duo with Ren Xorr] · Frostfire 0/19/32 [dual — dungeons]",
+      "professions": [
+        {
+          "name": "Mining"
+        },
+        {
+          "name": "Engineering",
+          "current": 75,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "id": "sorinis",
+      "name": "Sorinis Starhollow",
+      "level": 52,
+      "race": "Night Elf",
+      "className": "Druid",
+      "spec": "Restoration 19/0/32 [RAID — healer] · Balance 38/0/13 [RAID-flex dual]",
+      "professions": [
+        {
+          "name": "Skinning",
+          "current": 283,
+          "max": 300
+        },
+        {
+          "name": "Leatherworking",
+          "current": 143,
+          "max": 150
+        }
+      ]
+    },
+    {
+      "id": "malavus",
+      "name": "Malavus Blackwell",
+      "level": 7,
+      "race": "Human",
+      "className": "Warlock",
+      "spec": "Affliction 40/11/0 [RAID — DPS] · Demonology [dual — pet build]",
+      "professions": [
+        {
+          "name": "Enchanting"
+        },
+        {
+          "name": "Tailoring"
+        }
+      ]
+    },
+    {
+      "id": "thorin",
+      "name": "Thorin Caskmend",
+      "level": 16,
+      "race": "Dwarf",
+      "className": "Shaman",
+      "spec": "Restoration 0/10/41 [RAID — healer] · Enhancement 3/37/11 [dual]",
+      "professions": [
+        {
+          "name": "Herbalism",
+          "current": 86,
+          "max": 150
+        },
+        {
+          "name": "Alchemy",
+          "current": 83,
+          "max": 150
+        }
+      ]
+    }
+  ]
+}
