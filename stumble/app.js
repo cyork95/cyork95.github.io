@@ -2046,6 +2046,23 @@ var T1 = {
         });
       });
     }
+    var dailyStage = $('#st-daily-card');
+    if (dailyStage) {
+      var iso = dailyISO();
+      var dateEl = $('#st-daily-date');
+      if (dateEl) dateEl.textContent = dailyTitle(iso);
+      var today = dailyPick(iso);
+      var chEl = $('#st-daily-ch');
+      if (today) {
+        if (chEl) {
+          chEl.innerHTML = 'More from <a href="/stumble/' + esc(today.ch) + '/">' +
+            esc(channelName(today.ch)) + '</a> &rarr;';
+        }
+        renderCard(dailyStage, today);
+      } else {
+        dailyStage.innerHTML = '<p class="st-status">The deck is empty somewhere. Try again?</p>';
+      }
+    }
     var preview = $('#st-likes-list');
     if (preview) {
       var likes = loadLikes().slice(0, 3);
@@ -2060,6 +2077,53 @@ var T1 = {
       }
     }
   }
+
+  /* ---------- stumble of the day: one stocked card per local date ---------- */
+  var WEEKDAYS_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function dailyISO(d) {
+    d = d || new Date();
+    function z(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  }
+
+  function dailyTitle(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return iso;
+    var dt = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return WEEKDAYS_FULL[dt.getDay()] + ', ' + MONTHS_FULL[parseInt(p[1], 10) - 1] + ' ' + parseInt(p[2], 10);
+  }
+
+  function hashString(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) {
+      h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function dailyPool() {
+    var out = [];
+    CHANNELS.forEach(function (c) {
+      (DECKS[c.id] || []).forEach(function (raw) {
+        out.push({ id: raw.id, ch: c.id, t: raw.t, b: raw.b, u: raw.u });
+      });
+    });
+    return out;
+  }
+
+  function dailyPick(iso) {
+    var pool = dailyPool();
+    if (!pool.length) return null;
+    return pool[hashString(String(iso)) % pool.length];
+  }
+
+  window.STUMBLE_DAILY = {
+    dailyISO: dailyISO, dailyTitle: dailyTitle,
+    hashString: hashString, dailyPool: dailyPool, dailyPick: dailyPick
+  };
 
   /* ---------- likes page ---------- */
   function initLikes() {

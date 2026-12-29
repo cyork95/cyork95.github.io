@@ -17,6 +17,25 @@
   <link rel="apple-touch-icon" href="/stumble/icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Stumble of the Day: hub-local panel, mirrors the .st-likes-preview pattern. */
+    .st-daily {
+      margin-top: 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.4rem;
+    }
+    .st-daily h2 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .st-daily__date { color: var(--text-secondary); margin: 0.25rem 0 0; }
+    .st-daily__card { margin-top: 0.75rem; }
+    .st-daily__more { margin: 0.75rem 0 0; }
+    .st-daily__note { color: var(--text-secondary); font-size: 0.9rem; margin: 0.75rem 0 0; }
+  </style>
   <script src="/js/site-chrome.js"></script>
   <script src="/js/main.js"></script>
 </head>
@@ -39,6 +58,15 @@
           <p class="st-next__placeholder">Your next find lands here &mdash; press Surprise Me.</p>
         </div>
         <p class="st-next__more"><a href="/stumble/surprise/">More surprises on the Surprise channel &rarr;</a></p>
+      </section>
+
+      <section class="st-daily" aria-label="Stumble of the Day">
+        <h2>Stumble of the Day</h2>
+        <p class="st-daily__date" id="st-daily-date"></p>
+        <div class="st-daily__card" id="st-daily-card" aria-live="polite"></div>
+        <p class="st-daily__more" id="st-daily-ch"></p>
+        <p class="st-daily__note">One card a day, picked by the date &mdash; every browser deals the same one.</p>
+        <noscript><p class="st-daily__note">Today's pick needs JavaScript &mdash; it's dealt in your browser, not on a server.</p></noscript>
       </section>
 
       <section aria-label="Channels">
