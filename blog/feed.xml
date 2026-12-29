@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Two lanes: what got conquered, and how the day went. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>The Honest Number</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=the-honest-number</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=the-honest-number</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Stumble's Growth Round 2 had one rule — no quota. It landed on 485 cards across 12 channels, and the crooked number is the point.</description>
+      <category>day</category>
+    </item>
+    <item>
       <title>Loose Ends #2</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=loose-ends-002</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=loose-ends-002</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=moving-beyond-b-tree-write-heavy-lsm-trees</guid>
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
       <description>An architectural exploration of why traditional B-Tree databases struggle under write-heavy workloads and how Log-Structured Merge-Trees (LSM-Trees) solve this through MemTables, SSTables, compaction, and Bloom filters.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>Unified Framework for Crawl Budget Management and Indexation Governance: Resolving Robots.txt Exclusion Anomalies</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=unified-framework-crawl-budget-management-indexation-governance-robots-txt</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=unified-framework-crawl-budget-management-indexation-governance-robots-txt</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
-      <description>A comprehensive guide to managing crawl budgets, indexation anomalies (such as 'Indexed, though blocked by robots.txt'), platform constraints, link obfuscation, and edge-caching conflicts.</description>
       <category>conquered</category>
     </item>
   </channel>
