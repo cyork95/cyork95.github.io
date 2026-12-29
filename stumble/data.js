@@ -56,6 +56,39 @@
       t1: 'Random poem', t2: 'Wordplay' }
   ];
 
+  /* Themes: tag-driven views over the existing decks. A card belongs to a
+     theme when ANY of its `g` tags is in the theme's tag set. No cards,
+     decks, or tags live here — themes are views, not content. Counts below
+     were true on Dec 28, 2026 (64/4, 78/3, 58/7, 83/5, 43/2, 41/2, 62/2,
+     40/2); the pages hardcode their numbers like the hub's
+     noscript list does, so recount when the decks grow. */
+  var THEMES = [
+    { id: 'game-night', name: 'Game Night', tags: ['game'],
+      tile: 'Games, toys, and clickable nonsense from four decks.',
+      lede: 'Controllers, cookies, and clickable nonsense — everything here wants a click.' },
+    { id: 'reading-room', name: 'The Reading Room', tags: ['books', 'essay', 'stories'],
+      tile: 'Essays, books, and stories worth your tea.',
+      lede: 'Long reads and good books. Settle in; these run long.' },
+    { id: 'history-holes', name: 'History Holes', tags: ['history'],
+      tile: 'Seven decks of the past, dealt at random.',
+      lede: 'Fall in somewhere in the past. Mind the dust.' },
+    { id: 'big-science', name: 'Big Science', tags: ['science', 'nature'],
+      tile: 'Science and nature, with citations.',
+      lede: 'Peer at the universe through five decks of evidence.' },
+    { id: 'deep-space', name: 'Deep Space', tags: ['space'],
+      tile: 'Launches, planets, and the void between.',
+      lede: 'Look up. Way, way up.' },
+    { id: 'spooky-season', name: 'Spooky Season', tags: ['horror', 'mystery', 'crime', 'scam'],
+      tile: 'Horror, mystery, and cons, handled with care.',
+      lede: 'Handle with care — and maybe leave a light on.' },
+    { id: 'screen-time', name: 'Screen Time', tags: ['video', 'film', 'comedy', 'music'],
+      tile: 'Videos, films, and music worth your evening.',
+      lede: 'Press play. No doomscrolling, just the good stuff.' },
+    { id: 'laugh-track', name: 'Laugh Track', tags: ['comedy', 'meme'],
+      tile: 'Comedy and memes, zero homework.',
+      lede: 'Memes and music for when the day needs subtitles.' }
+  ];
+
   /* Decks: original titles + blurbs, verified URLs. */
   var DECKS = {
     blogs: [
@@ -671,5 +704,5 @@
     { id: 'k-fnaf', t: 'A random Fazbear file', b: 'The pizzeria deals you a random page.', u: 'https://freddy-fazbears-pizza.fandom.com/wiki/Special:Random', g: ['horror'] }
   ];
 
-  window.STUMBLE = { CHANNELS: CHANNELS, DECKS: DECKS, WORDS: WORDS, POOL: POOL, SEEDS: SEEDS, GARNISH: GARNISH, DARK_LINKS: DARK_LINKS };
+  window.STUMBLE = { CHANNELS: CHANNELS, THEMES: THEMES, DECKS: DECKS, WORDS: WORDS, POOL: POOL, SEEDS: SEEDS, GARNISH: GARNISH, DARK_LINKS: DARK_LINKS };
 })();

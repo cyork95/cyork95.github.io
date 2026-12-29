@@ -5,6 +5,7 @@
 
   var DATA = window.STUMBLE || {};
   var CHANNELS = DATA.CHANNELS || [];
+  var THEMES = DATA.THEMES || [];
   var DECKS = DATA.DECKS || {};
   var POOL = DATA.POOL || [];
   var SEEDS = DATA.SEEDS || [];
@@ -1900,6 +1901,102 @@ var T1 = {
     }
   }
 
+  /* ---------- themed stumbles: tag-driven views over the existing decks ----------
+     A card belongs to a theme when ANY of its `g` tags is in the theme's tag
+     set. Unlike the channel pages (which deal random with replacement), a
+     theme page drains a shuffled copy of its union with no repeats, then
+     reshuffles when the shelf runs out. Same card ids and channels as the
+     decks, so saves land in the same localStorage list the Likes page reads. */
+  var themeQueues = {};
+
+  function themeById(slug) {
+    for (var i = 0; i < THEMES.length; i++) {
+      if (THEMES[i].id === slug) return THEMES[i];
+    }
+    return null;
+  }
+
+  function themeUnion(theme) {
+    var out = [];
+    Object.keys(DECKS).forEach(function (ch) {
+      (DECKS[ch] || []).forEach(function (c) {
+        var tags = c.g || [];
+        var hit = tags.some(function (t) { return theme.tags.indexOf(t) >= 0; });
+        if (hit) out.push({ id: c.id, ch: ch, t: c.t, b: c.b, u: c.u, g: tags });
+      });
+    });
+    return out;
+  }
+
+  function themeDraw(theme) {
+    var q = themeQueues[theme.id];
+    if (!q || !q.length) q = themeQueues[theme.id] = shuffle(themeUnion(theme));
+    if (!q.length) throw new Error('empty theme');
+    return garnish(q.pop());
+  }
+
+  function renderThemeCard(stage, card) {
+    renderCard(stage, card);
+    var article = stage.querySelector('article');
+    var row = article && article.querySelector('.st-card__row');
+    if (!article || !row) return;
+    var extra = document.createElement('div');
+    var tags = card.g || [];
+    var html = '';
+    if (tags.length) {
+      html += '<p class="st-card__tags">' + tags.map(function (t) {
+        return '<span>#' + esc(t) + '</span>';
+      }).join(' ') + '</p>';
+    }
+    html += '<p class="st-card__credit">From <a href="/stumble/' + esc(card.ch) +
+      '/">' + esc(channelName(card.ch)) + '</a> deck.</p>';
+    extra.innerHTML = html;
+    article.insertBefore(extra, row);
+  }
+
+  function initTheme(slug) {
+    var theme = themeById(slug);
+    var stage = $('#st-stage');
+    var status = $('#st-status');
+    var btn = $('#st-go');
+    var deckRoot = $('#st-deck-list');
+    function setStatus(msg) { if (status) status.textContent = msg; }
+
+    function serve() {
+      if (!theme) return Promise.reject(new Error('unknown theme'));
+      try { return Promise.resolve(themeDraw(theme)); }
+      catch (e) { return Promise.reject(e); }
+    }
+
+    function stumble() {
+      if (!stage || drawPending(stage)) return;
+      setStatus('Dealing from the theme\u2026');
+      waitForDraw(stage, serve(), true).then(function (card) {
+        setStatus('');
+        renderThemeCard(stage, card);
+      }).catch(function () {
+        setStatus('The shelf is empty somewhere. Try again?');
+        stage.innerHTML = '';
+      });
+    }
+
+    if (btn) btn.addEventListener('click', stumble);
+
+    if (stage && theme) {
+      try {
+        renderThemeCard(stage, themeDraw(theme));
+      } catch (e) {
+        setStatus('The shelf is empty somewhere. Try again?');
+      }
+    }
+
+    if (deckRoot && theme) {
+      renderDeckList(deckRoot, shuffle(themeUnion(theme)).slice(0, 5), true);
+      var openBtn = $('#st-open-deck');
+      if (openBtn) openBtn.setAttribute('href', '/stumble/browse/');
+    }
+  }
+
   /* ---------- home ---------- */
   function initHome() {
     var tiles = $('#st-tiles');
@@ -1918,6 +2015,9 @@ var T1 = {
           '<h2>' + channelIcon(c.id) + esc(c.name) + '</h2><p>' + esc(c.tile) + '</p>' +
           '<span class="st-tile__count" aria-hidden="true">' + badge + '</span></a></li>';
       }).join('');
+      tiles.innerHTML += '<li><a class="st-tile" href="/stumble/themes/">' +
+        '<h2>' + channelIcon('themes') + 'Themes</h2><p>Eight rabbit holes with a theme: game nights, deep space, spooky season.</p>' +
+        '<span class="st-tile__count" aria-hidden="true">8 themes</span></a></li>';
       var savedN = loadLikes().length;
       tiles.innerHTML += '<li><a class="st-tile" href="/stumble/likes/">' +
         '<h2>Saved</h2><p>' + (savedN === 0
@@ -2130,7 +2230,8 @@ var T1 = {
     archive: '<path d="M4 8v12h16V8M3 4h18v4H3zm6 8h6"/>',
     taste: '<path d="M4 16h16M5 16a7 7 0 0 1 14 0M12 6V4m-2 4h4"/>',
     cosmos: '<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/>',
-    words: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Zm0 0v14"/>'
+    words: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Zm0 0v14"/>',
+    themes: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'
   };
 
   function channelIcon(ch) {
@@ -2147,6 +2248,7 @@ var T1 = {
     if (page === 'home') initHome();
     else if (page === 'likes') initLikes();
     else if (page === 'browse') initBrowse();
+    else if (page.indexOf('theme-') === 0) initTheme(page.slice(6));
     else {
       var eyebrow = $('.st-hero .st-eyebrow');
       if (eyebrow && CHANNEL_GLYPHS[page]) {
