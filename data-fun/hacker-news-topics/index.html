@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hacker News Topics &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="What did Hacker News talk about in 2015–16 — and which topics were actually rising?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/hacker-news-topics/" />
+  <meta property="og:title" content="Hacker News Topics &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="What did Hacker News talk about in 2015–16 — and which topics were actually rising?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/hacker-news-topics/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Hacker News Topics</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> What did Hacker News talk about in 2015–16 — and which topics were actually rising?</p>
+      <section class="dfd-chart" aria-label="Title-keyword share by month">
+        <h2>Title-keyword share by month</h2>
+        <p class="dfd-chart__sub">Seven keywords across 11 full months (Oct 2015–Aug 2016), showing each month&#x27;s share of post titles. Click a bar to see a keyword&#x27;s trend — or pick a keyword, month, or post type below.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/20-hacker-news-topics.png" alt="Heatmap of Hacker News title-keyword share by month" width="2400" height="1350" />
+        </div>
+        <div id="dfd-main"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+        <div id="dfd-detail" aria-live="polite"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;Hacker News Posts&quot; (Kaggle) by Hacker News contains 293,119 posts from 6 September 2015 to 26 September 2016, each with a title, link, points, comment count, author, and timestamp (Eastern Time). Author names were not used or charted in this analysis — titles and engagement counts only, in aggregate.</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>The chart is a heatmap of title-keyword share by month. It uses only the 11 complete calendar months in the file — October 2015 through August 2016, 255,959 posts — because September 2015 and September 2016 are partial months in the file. For each month and each of seven keywords, the share is the percentage of that month&#x27;s post titles containing the keyword, matched case-insensitively with word boundaries on the title only (so &quot;trust&quot; does not count as Rust, and a title can count for more than one keyword). The drilldown (<code>hacker-news-topics.json</code>) carries the full monthly counts and shares per keyword, each keyword&#x27;s overall engagement (mean/median points and comments, share reaching 50+ points), and a second breakdown by post type (Ask HN, Show HN, Tell HN, and everything else) computed over all 293,119 posts.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Machine learning more than doubled:</strong> titles mentioning &quot;machine learning&quot; rose from 0.24% of posts in October 2015 to 0.54% in August 2016 — a 2.25× rise, the clearest trend in the grid. Every month from March 2016 onward sits at 0.41% or higher.</li>
+<li><strong>The big topics barely moved:</strong> &quot;data&quot; stayed the most-mentioned keyword throughout (1.93–2.48% of titles) and &quot;startup(s)&quot; stayed second (1.54–2.15%), with no clear trend in either — the conversation&#x27;s centre of gravity was stable while machine learning grew underneath it.</li>
+<li><strong>Rust was rare but rewarded:</strong> only 619 titles in the whole file mention Rust as a word, yet they averaged 48.23 points and 18.44 comments — more than triple the overall averages (15.03 points, and 24.23% of Rust posts reached 50+ points against 7.11% of all posts).</li>
+<li><strong>Python quietly climbed:</strong> from 0.65% of titles in October 2015 to 0.91% in August 2016, while SQL stayed the rarest keyword on the grid (0.12–0.23%, no trend).</li>
+<li><strong>Asking beats linking for conversation:</strong> Ask HN posts (9,122) averaged 10.41 comments with a median of 2 — against a median of 0 comments for all other post types — and only 24.37% of Ask HN posts got zero comments, versus 72.57% of posts overall.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Titles only:</strong> a keyword in a title is a rough proxy for a post&#x27;s topic — posts about machine learning that don&#x27;t say so in the title are missed, and a title can mention a keyword in passing.</li>
+<li><strong>One year, a decade ago:</strong> this is a single 12-month window ending September 2016. It shows the shape of the rise in that window, not Hacker News today.</li>
+<li><strong>Points and comments are as-recorded in the file:</strong> they are a snapshot from the dataset&#x27;s creation, not live Hacker News totals, and older posts in the window had more time to accumulate them.</li>
+<li><strong>Partial months excluded from the chart:</strong> September 2015 (from the 6th) and September 2016 (to the 26th) are in the file but out of the heatmap, so monthly shares compare like with like.</li>
+</ul>
+</section>
+<section class="dfd-credit" aria-label="Dataset credit">
+<h2>Credit</h2>
+<p>Credit: &quot;Hacker News Posts&quot; by Hacker News — Kaggle: <a href="https://www.kaggle.com/datasets/hacker-news/hacker-news-posts">https://www.kaggle.com/datasets/hacker-news/hacker-news-posts</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+</section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/mushroom-odor-edibility/">&larr; Mushroom Smell Test</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+
+  function kwLabel(k) { return k.keyword + ' — ' + k.share_pct_last_full_month + '% in Aug 2016'; }
+
+  function findKw(data, name) {
+    var found = null;
+    data.keywords.forEach(function (k) { if (k.keyword === name) found = k; });
+    return found;
+  }
+
+  function findType(data, name) {
+    var found = null;
+    data.by_post_type.forEach(function (t) { if (t.post_type === name) found = t; });
+    return found;
+  }
+
+  function showKeyword(detail, data, k) {
+    DFD.panel(detail, 'Keyword: ' + k.keyword, [
+      ['Posts in full months', DFD.fmt(k.posts_in_full_months)],
+      ['Posts in whole file', DFD.fmt(k.posts_total_all_months_in_file)],
+      ['Mean points', DFD.fmt(k.mean_points)],
+      ['Median points', DFD.fmt(k.median_points)],
+      ['Mean comments', DFD.fmt(k.mean_comments)],
+      ['Share reaching 50+ points', k.pct_posts_with_50plus_points + '%'],
+      ['Share, Oct 2015 → Aug 2016', k.share_pct_first_full_month + '% → ' + k.share_pct_last_full_month + '%']
+    ]);
+    DFD.panelAppend(detail, 'Monthly share (% of titles)', data.month_labels.map(function (m, i) {
+      return [m, k.monthly_share_pct[i] + '% (' + DFD.fmt(k.monthly_counts[i]) + ' posts)'];
+    }));
+  }
+
+  function showMonth(detail, data, i) {
+    DFD.panel(detail, data.month_labels[i] + ' — ' + DFD.fmt(data.monthly_post_counts[i]) + ' posts',
+      data.keywords.map(function (k) {
+        return [k.keyword, k.monthly_share_pct[i] + '% (' + DFD.fmt(k.monthly_counts[i]) + ' posts)'];
+      }));
+  }
+
+  function showType(detail, t) {
+    DFD.panel(detail, 'Post type: ' + t.post_type, [
+      ['Posts', DFD.fmt(t.posts) + ' (' + t.share_pct + '%)'],
+      ['Mean points', DFD.fmt(t.mean_points)],
+      ['Median points', DFD.fmt(t.median_points)],
+      ['Mean comments', DFD.fmt(t.mean_comments)],
+      ['Median comments', DFD.fmt(t.median_comments)],
+      ['Zero comments', t.pct_with_zero_comments + '%']
+    ]);
+  }
+
+  function showDefault(detail, data) {
+    var ask = findType(data, 'Ask HN');
+    var rust = findKw(data, 'Rust');
+    var ml = findKw(data, 'Machine learning');
+    DFD.panel(detail, '293,119 posts, 11 full months', [
+      ['Overall mean points', DFD.fmt(data.summary.overall_mean_points)],
+      ['Ask HN', DFD.fmt(ask.posts) + ' posts · ' + DFD.fmt(ask.mean_comments) + ' mean comments'],
+      ['Machine learning, Oct 15 → Aug 16', ml.share_pct_first_full_month + '% → ' + ml.share_pct_last_full_month + '%'],
+      ['Rust titles', DFD.fmt(rust.posts_total_all_months_in_file) + ' · ' + DFD.fmt(rust.mean_points) + ' mean points']
+    ]);
+    DFD.note(detail, data.basis);
+  }
+
+  fetch('data.json').then(function (response) {
+    if (!response.ok) throw new Error('Data unavailable');
+    return response.json();
+  }).then(function (data) {
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var current = { selected: -1 };
+
+    function draw() {
+      DFD.barH(main, data.keywords.map(function (k) {
+        return { label: k.keyword, value: k.share_pct_last_full_month, title: kwLabel(k) };
+      }), {
+        unit: '% of titles', selected: current.selected,
+        onSelect: function (index) { pickKeyword(data.keywords[index]); }
+      });
+    }
+
+    function syncSelects(keywordValue, monthValue, typeValue) {
+      kwSel.set(keywordValue);
+      monthSel.set(monthValue);
+      typeSel.set(typeValue);
+      main.querySelectorAll('.dfd-bar').forEach(function (bar, i) {
+        var selected = i === current.selected;
+        bar.classList.toggle('dfd-bar--sel', selected);
+        bar.setAttribute('aria-pressed', selected);
+      });
+    }
+
+    function pickKeyword(k) {
+      current.selected = data.keywords.indexOf(k);
+      DFD.clear(detail);
+      showKeyword(detail, data, k);
+      draw();
+      syncSelects(k.keyword, '', '');
+    }
+
+    function pickMonth(i) {
+      current.selected = -1;
+      DFD.clear(detail);
+      showMonth(detail, data, i);
+      draw();
+      syncSelects('', String(i), '');
+    }
+
+    function pickType(name) {
+      var found = findType(data, name);
+      if (!found) return;
+      current.selected = -1;
+      DFD.clear(detail);
+      showType(detail, found);
+      draw();
+      syncSelects('', '', name);
+    }
+
+    var kwSel = DFD.select(controls, 'Keyword:', [{ value: '', text: 'Choose a keyword…' }].concat(
+      data.keywords.map(function (k) { return { value: k.keyword, text: kwLabel(k) }; })
+    ), function (value) {
+      if (!value) return;
+      var found = findKw(data, value);
+      if (found) pickKeyword(found);
+    }, 'dfd-sel');
+    var monthSel = DFD.select(controls, 'Month:', [{ value: '', text: 'Choose a month…' }].concat(
+      data.month_labels.map(function (m, i) { return { value: String(i), text: m + ' — ' + DFD.fmt(data.monthly_post_counts[i]) + ' posts' }; })
+    ), function (value) {
+      if (value === '') return;
+      pickMonth(Number(value));
+    }, 'dfd-month');
+    var typeSel = DFD.select(controls, 'Post type:', [{ value: '', text: 'Choose a post type…' }].concat(
+      data.by_post_type.map(function (t) { return { value: t.post_type, text: t.post_type + ' — ' + DFD.fmt(t.posts) + ' posts' }; })
+    ), function (value) { if (value) pickType(value); }, 'dfd-type');
+    DFD.reset(controls, 'Show the keyword chart', function () {
+      current = { selected: -1 };
+      DFD.clear(detail);
+      showDefault(detail, data);
+      draw();
+      syncSelects('', '', '');
+    });
+    showDefault(detail, data);
+    draw();
+    document.getElementById('dfd-poster').hidden = true;
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>
