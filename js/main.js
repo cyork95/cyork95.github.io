@@ -141,7 +141,7 @@
     if (segment === 'creations' || segment === 'clankers' || segment === 'data-fun') return 'creations';
     if (two === 'projects/dossier' || two === 'projects/tornado-tracker') return 'projects';
     if (segment === 'projects' || segment === 'countdowns' || segment === 'butler-routes' ||
-        segment === 'page' || segment === 'tos-ai-sim' || segment === 'wow-forever-tracker') return 'projects';
+        segment === 'page' || segment === 'tos-ai-sim' || segment === 'wow-forever-tracker' || segment === 'salems-trials') return 'projects';
     if (segment === 'blog' || segment === 'prompt-kitchen') return 'blog';
     return '';
   }

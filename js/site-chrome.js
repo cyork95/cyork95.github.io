@@ -28,7 +28,7 @@
     '<li><a href="/projects/tornado-tracker/">Tornado Tracker</a></li>' +
     '<li><a href="/butler-routes/">Butler Routes</a></li>' +
     '<li><a href="/page/">Page</a></li>' +
-    '<li><a href="/tos-ai-sim/">Town of Salem AI Sim</a></li>' +
+    '<li><a href="/salems-trials/">Salem\'s Trials</a></li>' +
     '<li><a href="/wow-forever-tracker/">WoW Forever Tracker</a></li>' +
     '</ul>' +
     '</li>' +
@@ -74,7 +74,7 @@
     '<li><a href="/projects/tornado-tracker/">Tornado Tracker</a></li>' +
     '<li><a href="/butler-routes/">Butler Routes</a></li>' +
     '<li><a href="/page/">Page</a></li>' +
-    '<li><a href="/tos-ai-sim/">Town of Salem AI Sim</a></li>' +
+    '<li><a href="/salems-trials/">Salem\'s Trials</a></li>' +
     '<li><a href="/wow-forever-tracker/">WoW Forever Tracker</a></li>' +
     '</ul>' +
     '</li>' +
