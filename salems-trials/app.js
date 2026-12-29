@@ -260,7 +260,6 @@ function estimateCost(size, castIds) {
 
 /* ---------------- scripted stand-ins (no key: free, deterministic) ---------------- */
 function standIn(pick, gs, p, legal, kind) {
-  var r = gs.rand();
   function rnd(list) { return list[Math.floor(gs.rand() * list.length) % list.length]; }
   if (pick) return pick;
   if (kind === 'night') {
@@ -269,7 +268,7 @@ function standIn(pick, gs, p, legal, kind) {
       var q = gs.players[s];
       return q.faction !== p.faction && !(p.faction === 'town' && q.faction === 'neutral' && (q.role === 'Jester' || q.role === 'Survivor' || q.role === 'Executioner'));
     });
-    var pool = foes.length && r() < 0.75 ? foes : legal;
+    var pool = foes.length && gs.rand() < 0.75 ? foes : legal;
     return { target: rnd(pool) };
   }
   if (kind === 'speech') {
@@ -284,7 +283,7 @@ function standIn(pick, gs, p, legal, kind) {
   }
   if (kind === 'accuse') return { accuse: rnd(legal) };
   if (kind === 'defense') return { text: 'Good souls, I am but a humble ' + p.role + ', wrongly taken. Spare me and I shall serve thee.' };
-  if (kind === 'vote') return { vote: r() < 0.55 ? 'guilty' : 'innocent' };
+  if (kind === 'vote') return { vote: gs.rand() < 0.55 ? 'guilty' : 'innocent' };
   if (kind === 'will') return { will: p.name + ', ' + p.role + '. ' + 'I kept my counsel and did my duty.' };
   if (kind === 'deathnote') return { note: 'The night provides.' };
   return {};
