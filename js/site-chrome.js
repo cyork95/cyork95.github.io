@@ -29,7 +29,6 @@
     '<li><a href="/butler-routes/">Butler Routes</a></li>' +
     '<li><a href="/page/">Page</a></li>' +
     '<li><a href="/tos-ai-sim/">Town of Salem AI Sim</a></li>' +
-    '<li><a href="/wow-anniversary-tracker/">WoW Tracker</a></li>' +
     '</ul>' +
     '</li>' +
     '<li class="nav__dropdown" data-group="creations">' +
@@ -75,7 +74,6 @@
     '<li><a href="/butler-routes/">Butler Routes</a></li>' +
     '<li><a href="/page/">Page</a></li>' +
     '<li><a href="/tos-ai-sim/">Town of Salem AI Sim</a></li>' +
-    '<li><a href="/wow-anniversary-tracker/">WoW Tracker</a></li>' +
     '</ul>' +
     '</li>' +
     '<li class="nav__mobile-group"><span class="nav__mobile-label">Creations</span>' +
