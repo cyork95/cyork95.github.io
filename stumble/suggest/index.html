@@ -56,7 +56,7 @@
         <h1>Suggest a Stumble</h1>
         <p class="st-lede">Found something worth falling into? Send it over &mdash; the best suggestions get dealt into the decks.</p>
         <div id="st-suggest-wrap">
-          <form id="st-suggest-form" action="https://api.web3forms.com/submit" method="POST">
+          <form id="st-suggest-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
             <input type="hidden" name="access_key" value="a54c9b0f-40a9-4a31-96ae-e1cb52dc67af" />
             <input type="hidden" name="subject" value="Stumble suggestion" />
             <input type="hidden" name="from_name" value="Stumble Suggest page" />
@@ -64,7 +64,7 @@
             <input type="checkbox" name="botcheck" id="st-sg-bot" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <label class="st-field" for="st-sg-link">
               <span>Link <small>(required)</small></span>
-              <input type="url" id="st-sg-link" name="link" required placeholder="https://…" />
+              <input type="text" id="st-sg-link" name="link" required inputmode="url" autocomplete="url" placeholder="https://…" />
             </label>
             <label class="st-field" for="st-sg-why">
               <span>Why it&rsquo;s great <small>(required)</small></span>
@@ -117,6 +117,21 @@
             var btn = $('st-sg-send');
             if (btn) btn.disabled = false;
           }
+          function showFieldError(message, fieldId) {
+            var s = $('st-suggest-status');
+            if (s) {
+              s.setAttribute('data-tone', 'error');
+              s.textContent = message;
+            }
+            var btn = $('st-sg-send');
+            if (btn) btn.disabled = false;
+            var field = fieldId ? $(fieldId) : null;
+            if (field && field.focus) { try { field.focus(); } catch (e) {} }
+          }
+          function withScheme(link) {
+            if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(link)) return link;
+            return 'https://' + link;
+          }
           try {
             if (/(^|[?&])sent=1($|&)/.test(location.search)) { showThanks(); return; }
           } catch (e) { /* file:// or old browser: stay on the form */ }
@@ -128,12 +143,27 @@
             if (btn) btn.disabled = true;
             var s = $('st-suggest-status');
             if (s) { s.removeAttribute('data-tone'); s.textContent = 'Sending\u2026'; }
+            var link = $('st-sg-link').value.trim();
+            var why = $('st-sg-why').value.trim();
+            if (!link) {
+              showFieldError('The link\u2019s the whole point \u2014 paste the page you want to suggest.', 'st-sg-link');
+              return;
+            }
+            if (link.indexOf('.') === -1) {
+              showFieldError('That doesn\u2019t look like a web address yet \u2014 something like example.com/page.', 'st-sg-link');
+              return;
+            }
+            if (!why) {
+              showFieldError('A line about why it\u2019s great helps Cody place it.', 'st-sg-why');
+              return;
+            }
+            link = withScheme(link);
             var payload = {
               access_key: 'a54c9b0f-40a9-4a31-96ae-e1cb52dc67af',
               subject: 'Stumble suggestion',
               from_name: 'Stumble Suggest page',
-              link: $('st-sg-link').value.trim(),
-              message: $('st-sg-why').value.trim(),
+              link: link,
+              message: why,
               channel: $('st-sg-channel').value,
               name: $('st-sg-name').value.trim(),
               botcheck: $('st-sg-bot').checked
