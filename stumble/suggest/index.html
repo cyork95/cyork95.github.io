@@ -34,8 +34,9 @@
       font: inherit;
     }
     .st-field textarea { min-height: 6rem; resize: vertical; }
-    .st-field input:focus, .st-field textarea:focus, .st-field select:focus {
-      outline: none;
+    .st-field input:focus-visible, .st-field textarea:focus-visible, .st-field select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
       border-color: var(--accent);
     }
     #st-suggest-status { margin: 0.75rem 0 0; }
@@ -50,7 +51,7 @@
 
   <main id="st-main">
     <div class="st-wrap">
-      <a class="st-card__open" href="/stumble/">&larr; Stumble home</a>
+      <a class="st-back st-back--top" href="/stumble/">&larr; Stumble home</a>
       <section class="st-hero">
         <p class="st-eyebrow">Stumble &middot; Community</p>
         <h1>Suggest a Stumble</h1>
@@ -193,7 +194,7 @@
         <p>This site stores nothing itself &mdash; the form is carried by Web3Forms, and what you send lands in the suggest inbox.</p>
       </section>
 
-      <a class="st-back" href="/stumble/">&larr; All channels</a>
+      <a class="st-back" href="/stumble/">&larr; Stumble home</a>
     </div>
   </main>
 
