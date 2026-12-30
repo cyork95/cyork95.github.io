@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Type Strength &amp; Speed &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Which Pokémon primary type is strongest on average — and does strength come with speed?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/pokemon-type-strength-speed/" />
+  <meta property="og:title" content="Pokémon Type Strength &amp; Speed &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Which Pokémon primary type is strongest on average — and does strength come with speed?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/pokemon-type-strength-speed/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Pokémon Type Strength &amp; Speed</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> Which Pokémon primary type is strongest on average — and does strength come with speed?</p>
+      <section class="dfd-chart" aria-label="Mean Speed vs mean Base Stat Total by primary type">
+        <h2>Mean Speed vs mean Base Stat Total by primary type</h2>
+        <p class="dfd-chart__sub">One bubble per primary type across 1,010 species (first row per Dex number). Click a bubble to see a type&#x27;s stats — or pick a type or generation below.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/21-pokemon-type-strength-speed.png" alt="Scatter of mean Speed vs mean Base Stat Total by Pokémon primary type" width="2400" height="1350" />
+        </div>
+        <div id="dfd-main"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+        <div id="dfd-detail" aria-live="polite"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;Pokemon Stats Generations 1-9&quot; (Kaggle) by Josh Korngiebel contains names, primary and secondary types, and base stats (HP, Attack, Defense, Special Attack, Special Defense, Speed, and their sum, BST) for Pokémon from generations 1 through 9, sourced from pokemondb. The file as downloaded has 1,194 rows covering 1,010 distinct Dex numbers (#1–#1010); the dataset page says 1,008 Pokémon — the file is what was used, and the difference is noted here.</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>The chart is a scatter: one bubble per primary type (the file&#x27;s Type 1), with mean Speed on the x-axis, mean Base Stat Total (BST) on the y-axis, and bubble size showing how many species have that primary type. To avoid counting a species twice, only the first row for each Dex number is used — 1,010 species. The other 184 rows are alternate forms (Mega Evolutions and named formes sharing a Dex number) and are excluded. The drilldown (<code>pokemon-type-strength-speed.json</code>) carries the full per-type table (species count, mean and median BST, all six mean base stats, dual-type share, and each type&#x27;s strongest species), a breakdown by generation (generation inferred from Dex-number ranges), and the ten highest-BST species in the basis.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Dragon is strongest on average:</strong> 37 Dragon-primary species average a BST of 490.2 — the highest of any type, and 115.6 points ahead of Bug, the weakest type at 374.6 across 83 species.</li>
+<li><strong>Strength is not speed:</strong> Electric is the fastest type on average (mean Speed 85.2) but sits mid-pack for BST (433.7), while Steel is second-strongest (468.0) and second-slowest (55.2), with by far the highest mean Defense (110.9). Rock is the slowest type overall (53.4).</li>
+<li><strong>Water is everywhere, Flying is rare as a primary type:</strong> Water is the most common primary type (134 species, mean BST 418.9), ahead of Normal (117) and Grass (98); only 9 species have Flying as their primary type — most Flying Pokémon carry it as a secondary type instead.</li>
+<li><strong>Later generations run stronger:</strong> mean BST by Dex-range generation rises from 407.6 in Generation 1 and 403.7 in Generation 3 to 449.4 in Generation 7 and 445.9 in Generation 9, whose species are also the fastest on average (74.6).</li>
+<li><strong>The single strongest species is not a Dragon:</strong> Arceus (Normal, BST 720) tops the list, followed by Eternatus (Poison/Dragon, 690); eight species sit at 680, spread across Normal, Poison, Fairy, Dragon, Psychic, Dark, and Steel primaries in the top ten.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Averages hide evolution stages:</strong> a type&#x27;s mean BST mixes first-stage and fully evolved species, so a type with many unevolved species (like Bug) is pulled down — this is a picture of the whole roster, not of final forms only.</li>
+<li><strong>First form per Dex number:</strong> alternate forms are excluded by taking the first row per Dex number; for the 38 species whose first listed row is a named forme (e.g. Deoxys&#x27;s &quot;Normal Forme&quot;), that forme&#x27;s stats are the ones counted, and its Base Name is used in the top-species list.</li>
+<li><strong>Primary type only:</strong> secondary types affect a Pokémon&#x27;s real strengths and weaknesses but are only summarised here as each primary type&#x27;s dual-type share; no type-effectiveness (against-*) data is in this file.</li>
+<li><strong>Coverage stops at Dex #1010:</strong> although the title says Generations 1–9, the file&#x27;s Dex numbers end at 1010, so the last Generation 9 species are not included.</li>
+</ul>
+</section>
+<section class="dfd-credit" aria-label="Dataset credit">
+<h2>Credit</h2>
+<p>Credit: &quot;Pokemon Stats Generations 1-9&quot; by Josh Korngiebel — Kaggle: <a href="https://www.kaggle.com/datasets/jkorn28/pokemon-stats-gens-1-9">https://www.kaggle.com/datasets/jkorn28/pokemon-stats-gens-1-9</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Upstream source: pokemondb, as the dataset page states. Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+</section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/hacker-news-topics/">&larr; Hacker News Topics</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+
+  function typeLabel(t) { return t.primary_type + ' — BST ' + t.mean_bst + ', Speed ' + t.mean_speed; }
+
+  function findType(data, name) {
+    var found = null;
+    data.by_primary_type.forEach(function (t) { if (t.primary_type === name) found = t; });
+    return found;
+  }
+
+  function findGen(data, n) {
+    var found = null;
+    data.by_generation.forEach(function (g) { if (g.generation === n) found = g; });
+    return found;
+  }
+
+  function showType(detail, data, t) {
+    DFD.panel(detail, 'Primary type: ' + t.primary_type, [
+      ['Species', DFD.fmt(t.species)],
+      ['Mean BST', DFD.fmt(t.mean_bst)],
+      ['Median BST', DFD.fmt(t.median_bst)],
+      ['Mean HP / Attack / Defense', DFD.fmt(t.mean_hp) + ' / ' + DFD.fmt(t.mean_attack) + ' / ' + DFD.fmt(t.mean_defense)],
+      ['Mean Sp. Atk / Sp. Def / Speed', DFD.fmt(t.mean_sp_attack) + ' / ' + DFD.fmt(t.mean_sp_defense) + ' / ' + DFD.fmt(t.mean_speed)],
+      ['Dual-type share', t.pct_dual_type + '%'],
+      ['Strongest species', t.strongest_species + ' (BST ' + DFD.fmt(t.strongest_bst) + ')']
+    ]);
+    DFD.note(detail, data.basis);
+  }
+
+  function showGen(detail, data, g) {
+    DFD.panel(detail, 'Generation ' + g.generation + ' — ' + DFD.fmt(g.species) + ' species', [
+      ['Mean BST', DFD.fmt(g.mean_bst)],
+      ['Median BST', DFD.fmt(g.median_bst)],
+      ['Mean Speed', DFD.fmt(g.mean_speed)]
+    ]);
+    DFD.panelAppend(detail, 'Top species by BST in this basis', data.top_species_by_bst.slice(0, 5).map(function (s) {
+      return [s.name + ' (#' + s.dex_no + ', ' + s.primary_type + ')', 'BST ' + DFD.fmt(s.bst)];
+    }));
+    DFD.note(detail, data.basis);
+  }
+
+  function showDefault(detail, data) {
+    var dragon = findType(data, 'Dragon');
+    var electric = findType(data, 'Electric');
+    var steel = findType(data, 'Steel');
+    DFD.panel(detail, '1,010 species, 18 primary types', [
+      ['Overall mean BST', DFD.fmt(data.summary.overall_mean_bst)],
+      ['Overall median BST', DFD.fmt(data.summary.overall_median_bst)],
+      ['Strongest type', 'Dragon — ' + DFD.fmt(dragon.mean_bst) + ' mean BST (' + DFD.fmt(dragon.species) + ' species)'],
+      ['Fastest type', 'Electric — ' + DFD.fmt(electric.mean_speed) + ' mean Speed'],
+      ['Best defended', 'Steel — ' + DFD.fmt(steel.mean_defense) + ' mean Defense']
+    ]);
+    DFD.note(detail, data.basis);
+  }
+
+  fetch('data.json').then(function (response) {
+    if (!response.ok) throw new Error('Data unavailable');
+    return response.json();
+  }).then(function (data) {
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var current = { selected: -1 };
+
+    function draw() {
+      DFD.scatter(main, data.by_primary_type.map(function (t) {
+        return {
+          x: t.mean_speed, y: t.mean_bst,
+          label: t.primary_type + ', ' + DFD.fmt(t.species) + ' species',
+          sub: 'Mean BST ' + t.mean_bst + ' · mean Speed ' + t.mean_speed
+        };
+      }), {
+        xLabel: 'Mean Speed', yLabel: 'Mean BST', selected: current.selected,
+        onPick: function (index) { pickType(data.by_primary_type[index]); }
+      });
+    }
+
+    function syncSelects(typeValue, genValue) {
+      typeSel.set(typeValue);
+      genSel.set(genValue);
+      main.querySelectorAll('.dfd-pt').forEach(function (pt, i) {
+        var selected = i === current.selected;
+        pt.classList.toggle('dfd-pt--sel', selected);
+        pt.setAttribute('aria-pressed', selected);
+      });
+    }
+
+    function pickType(t) {
+      current.selected = data.by_primary_type.indexOf(t);
+      showType(detail, data, t);
+      draw();
+      syncSelects(t.primary_type, '');
+    }
+
+    function pickGen(n) {
+      var found = findGen(data, n);
+      if (!found) return;
+      current.selected = -1;
+      showGen(detail, data, found);
+      draw();
+      syncSelects('', String(n));
+    }
+
+    var typeSel = DFD.select(controls, 'Type:', [{ value: '', text: 'Choose a type…' }].concat(
+      data.by_primary_type.map(function (t) { return { value: t.primary_type, text: typeLabel(t) }; })
+    ), function (value) {
+      if (!value) return;
+      var found = findType(data, value);
+      if (found) pickType(found);
+    }, 'dfd-sel');
+    var genSel = DFD.select(controls, 'Generation:', [{ value: '', text: 'Choose a generation…' }].concat(
+      data.by_generation.map(function (g) { return { value: String(g.generation), text: 'Gen ' + g.generation + ' — ' + DFD.fmt(g.species) + ' species' }; })
+    ), function (value) {
+      if (value === '') return;
+      pickGen(Number(value));
+    }, 'dfd-gen');
+    DFD.reset(controls, 'Show the type chart', function () {
+      current = { selected: -1 };
+      showDefault(detail, data);
+      draw();
+      syncSelects('', '');
+    });
+    showDefault(detail, data);
+    draw();
+    document.getElementById('dfd-poster').hidden = true;
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+{
+  "basis": "One row per species: the first row for each Dex No in pokemon.csv (1,010 species, Dex #1-#1010). The file has 1,194 rows; the other 184 rows are alternate forms (Mega Evolutions and named formes for the same Dex number) and are excluded so no species is counted twice. Primary type is the file's Type 1; a dash in Type 2 means single-type. BST is the file's Base Stat Total. Generation is inferred from Dex number ranges (1-151 Gen 1, 152-251 Gen 2, 252-386 Gen 3, 387-493 Gen 4, 494-649 Gen 5, 650-721 Gen 6, 722-809 Gen 7, 810-905 Gen 8, 906-1010 Gen 9). The dataset page says 1,008 Pokemon; the file as downloaded contains 1,010 distinct Dex numbers, and the file is what was used.",
+  "summary": {
+    "species": 1010,
+    "overall_mean_bst": 426.1,
+    "overall_median_bst": 450.0
+  },
+  "by_primary_type": [
+    {
+      "primary_type": "Dragon",
+      "species": 37,
+      "mean_bst": 490.2,
+      "median_bst": 490.0,
+      "mean_hp": 79.6,
+      "mean_attack": 99.0,
+      "mean_defense": 75.2,
+      "mean_sp_attack": 78.5,
+      "mean_sp_defense": 77.7,
+      "mean_speed": 80.2,
+      "pct_dual_type": 64.9,
+      "strongest_species": "Rayquaza",
+      "strongest_bst": 680
+    },
+    {
+      "primary_type": "Steel",
+      "species": 34,
+      "mean_bst": 468.0,
+      "median_bst": 490.0,
+      "mean_hp": 70.6,
+      "mean_attack": 88.0,
+      "mean_defense": 110.9,
+      "mean_sp_attack": 68.7,
+      "mean_sp_defense": 74.7,
+      "mean_speed": 55.2,
+      "pct_dual_type": 70.6,
+      "strongest_species": "Dialga",
+      "strongest_bst": 680
+    },
+    {
+      "primary_type": "Dark",
+      "species": 45,
+      "mean_bst": 454.7,
+      "median_bst": 488.0,
+      "mean_hp": 75.8,
+      "mean_attack": 88.0,
+      "mean_defense": 71.6,
+      "mean_sp_attack": 72.9,
+      "mean_sp_defense": 70.8,
+      "mean_speed": 75.6,
+      "pct_dual_type": 71.1,
+      "strongest_species": "Yveltal",
+      "strongest_bst": 680
+    },
+    {
+      "primary_type": "Psychic",
+      "species": 60,
+      "mean_bst": 446.7,
+      "median_bst": 470.0,
+      "mean_hp": 71.8,
+      "mean_attack": 63.0,
+      "mean_defense": 67.0,
+      "mean_sp_attack": 90.7,
+      "mean_sp_defense": 82.1,
+      "mean_speed": 72.1,
+      "pct_dual_type": 35.0,
+      "strongest_species": "Mewtwo",
+      "strongest_bst": 680
+    },
+    {
+      "primary_type": "Fire",
+      "species": 65,
+      "mean_bst": 444.0,
+      "median_bst": 470.0,
+      "mean_hp": 69.3,
+      "mean_attack": 82.1,
+      "mean_defense": 66.0,
+      "mean_sp_attack": 83.6,
+      "mean_sp_defense": 69.2,
+      "mean_speed": 73.8,
+      "pct_dual_type": 44.6,
+      "strongest_species": "Ho-oh",
+      "strongest_bst": 680
+    },
+    {
+      "primary_type": "Fighting",
+      "species": 40,
+      "mean_bst": 441.6,
+      "median_bst": 465.0,
+      "mean_hp": 76.1,
+      "mean_attack": 102.7,
+      "mean_defense": 72.3,
+      "mean_sp_attack": 53.2,
+      "mean_sp_defense": 67.3,
+      "mean_speed": 70.0,
+      "pct_dual_type": 30.0,
+      "strongest_species": "Koraidon",
+      "strongest_bst": 670
+    },
+    {
+      "primary_type": "Rock",
+      "species": 57,
+      "mean_bst": 438.5,
+      "median_bst": 460.0,
+      "mean_hp": 67.9,
+      "mean_attack": 85.9,
+      "mean_defense": 98.4,
+      "mean_sp_attack": 60.4,
+      "mean_sp_defense": 72.5,
+      "mean_speed": 53.4,
+      "pct_dual_type": 70.2,
+      "strongest_species": "Tyranitar",
+      "strongest_bst": 600
+    },
+    {
+      "primary_type": "Ice",
+      "species": 31,
+      "mean_bst": 436.4,
+      "median_bst": 475.0,
+      "mean_hp": 75.7,
+      "mean_attack": 74.4,
+      "mean_defense": 73.8,
+      "mean_sp_attack": 75.8,
+      "mean_sp_defense": 75.0,
+      "mean_speed": 61.6,
+      "pct_dual_type": 48.4,
+      "strongest_species": "Articuno",
+      "strongest_bst": 580
+    },
+    {
+      "primary_type": "Fairy",
+      "species": 29,
+      "mean_bst": 436.1,
+      "median_bst": 462.0,
+      "mean_hp": 71.4,
+      "mean_attack": 66.8,
+      "mean_defense": 71.0,
+      "mean_sp_attack": 76.1,
+      "mean_sp_defense": 85.8,
+      "mean_speed": 65.0,
+      "pct_dual_type": 27.6,
+      "strongest_species": "Xerneas",
+      "strongest_bst": 680
+    },
+    {
+      "primary_type": "Flying",
+      "species": 9,
+      "mean_bst": 436.1,
+      "median_bst": 485.0,
+      "mean_hp": 70.0,
+      "mean_attack": 79.9,
+      "mean_defense": 66.0,
+      "mean_sp_attack": 68.4,
+      "mean_sp_defense": 68.8,
+      "mean_speed": 83.0,
+      "pct_dual_type": 66.7,
+      "strongest_species": "Tornadus",
+      "strongest_bst": 580
+    },
+    {
+      "primary_type": "Ground",
+      "species": 40,
+      "mean_bst": 434.6,
+      "median_bst": 460.5,
+      "mean_hp": 74.5,
+      "mean_attack": 93.4,
+      "mean_defense": 85.9,
+      "mean_sp_attack": 52.5,
+      "mean_sp_defense": 65.7,
+      "mean_speed": 62.6,
+      "pct_dual_type": 57.5,
+      "strongest_species": "Groudon",
+      "strongest_bst": 670
+    },
+    {
+      "primary_type": "Electric",
+      "species": 58,
+      "mean_bst": 433.7,
+      "median_bst": 452.5,
+      "mean_hp": 63.7,
+      "mean_attack": 73.0,
+      "mean_defense": 61.6,
+      "mean_sp_attack": 83.9,
+      "mean_sp_defense": 66.2,
+      "mean_speed": 85.2,
+      "pct_dual_type": 39.7,
+      "strongest_species": "Miraidon",
+      "strongest_bst": 670
+    },
+    {
+      "primary_type": "Ghost",
+      "species": 35,
+      "mean_bst": 431.2,
+      "median_bst": 474.0,
+      "mean_hp": 61.8,
+      "mean_attack": 68.6,
+      "mean_defense": 75.5,
+      "mean_sp_attack": 84.1,
+      "mean_sp_defense": 80.8,
+      "mean_speed": 60.3,
+      "pct_dual_type": 54.3,
+      "strongest_species": "Giratina",
+      "strongest_bst": 680
+    },
+    {
+      "primary_type": "Water",
+      "species": 134,
+      "mean_bst": 418.9,
+      "median_bst": 440.0,
+      "mean_hp": 70.9,
+      "mean_attack": 72.3,
+      "mean_defense": 70.3,
+      "mean_sp_attack": 70.8,
+      "mean_sp_defense": 68.3,
+      "mean_speed": 66.3,
+      "pct_dual_type": 44.8,
+      "strongest_species": "Palkia",
+      "strongest_bst": 680
+    },
+    {
+      "primary_type": "Poison",
+      "species": 38,
+      "mean_bst": 411.6,
+      "median_bst": 439.0,
+      "mean_hp": 68.7,
+      "mean_attack": 73.4,
+      "mean_defense": 69.4,
+      "mean_sp_attack": 65.3,
+      "mean_sp_defense": 66.8,
+      "mean_speed": 68.0,
+      "pct_dual_type": 57.9,
+      "strongest_species": "Eternatus",
+      "strongest_bst": 690
+    },
+    {
+      "primary_type": "Grass",
+      "species": 98,
+      "mean_bst": 409.8,
+      "median_bst": 416.5,
+      "mean_hp": 65.3,
+      "mean_attack": 74.2,
+      "mean_defense": 69.9,
+      "mean_sp_attack": 72.2,
+      "mean_sp_defense": 68.9,
+      "mean_speed": 59.4,
+      "pct_dual_type": 53.1,
+      "strongest_species": "Shaymin",
+      "strongest_bst": 600
+    },
+    {
+      "primary_type": "Normal",
+      "species": 117,
+      "mean_bst": 399.4,
+      "median_bst": 417.0,
+      "mean_hp": 77.4,
+      "mean_attack": 74.5,
+      "mean_defense": 59.6,
+      "mean_sp_attack": 56.9,
+      "mean_sp_defense": 63.0,
+      "mean_speed": 68.1,
+      "pct_dual_type": 36.8,
+      "strongest_species": "Arceus",
+      "strongest_bst": 720
+    },
+    {
+      "primary_type": "Bug",
+      "species": 83,
+      "mean_bst": 374.6,
+      "median_bst": 395.0,
+      "mean_hp": 56.5,
+      "mean_attack": 67.6,
+      "mean_defense": 69.6,
+      "mean_sp_attack": 56.4,
+      "mean_sp_defense": 63.3,
+      "mean_speed": 61.3,
+      "pct_dual_type": 72.3,
+      "strongest_species": "Genesect",
+      "strongest_bst": 600
+    }
+  ],
+  "by_generation": [
+    {
+      "generation": 1,
+      "species": 151,
+      "mean_bst": 407.6,
+      "median_bst": 405.0,
+      "mean_speed": 69.1
+    },
+    {
+      "generation": 2,
+      "species": 100,
+      "mean_bst": 407.2,
+      "median_bst": 415.0,
+      "mean_speed": 61.4
+    },
+    {
+      "generation": 3,
+      "species": 135,
+      "mean_bst": 403.7,
+      "median_bst": 410.0,
+      "mean_speed": 61.6
+    },
+    {
+      "generation": 4,
+      "species": 107,
+      "mean_bst": 445.6,
+      "median_bst": 480.0,
+      "mean_speed": 69.5
+    },
+    {
+      "generation": 5,
+      "species": 156,
+      "mean_bst": 425.8,
+      "median_bst": 445.5,
+      "mean_speed": 66.6
+    },
+    {
+      "generation": 6,
+      "species": 72,
+      "mean_bst": 429.3,
+      "median_bst": 450.0,
+      "mean_speed": 65.7
+    },
+    {
+      "generation": 7,
+      "species": 88,
+      "mean_bst": 449.4,
+      "median_bst": 480.0,
+      "mean_speed": 65.4
+    },
+    {
+      "generation": 8,
+      "species": 96,
+      "mean_bst": 439.2,
+      "median_bst": 481.5,
+      "mean_speed": 68.9
+    },
+    {
+      "generation": 9,
+      "species": 105,
+      "mean_bst": 445.9,
+      "median_bst": 481.0,
+      "mean_speed": 74.6
+    }
+  ],
+  "top_species_by_bst": [
+    {
+      "name": "Arceus",
+      "dex_no": 493,
+      "primary_type": "Normal",
+      "secondary_type": null,
+      "bst": 720
+    },
+    {
+      "name": "Eternatus",
+      "dex_no": 890,
+      "primary_type": "Poison",
+      "secondary_type": "Dragon",
+      "bst": 690
+    },
+    {
+      "name": "Xerneas",
+      "dex_no": 716,
+      "primary_type": "Fairy",
+      "secondary_type": null,
+      "bst": 680
+    },
+    {
+      "name": "Reshiram",
+      "dex_no": 643,
+      "primary_type": "Dragon",
+      "secondary_type": "Fire",
+      "bst": 680
+    },
+    {
+      "name": "Lunala",
+      "dex_no": 792,
+      "primary_type": "Psychic",
+      "secondary_type": "Ghost",
+      "bst": 680
+    },
+    {
+      "name": "Yveltal",
+      "dex_no": 717,
+      "primary_type": "Dark",
+      "secondary_type": "Flying",
+      "bst": 680
+    },
+    {
+      "name": "Rayquaza",
+      "dex_no": 384,
+      "primary_type": "Dragon",
+      "secondary_type": "Flying",
+      "bst": 680
+    },
+    {
+      "name": "Mewtwo",
+      "dex_no": 150,
+      "primary_type": "Psychic",
+      "secondary_type": null,
+      "bst": 680
+    },
+    {
+      "name": "Zekrom",
+      "dex_no": 644,
+      "primary_type": "Dragon",
+      "secondary_type": "Electric",
+      "bst": 680
+    },
+    {
+      "name": "Dialga",
+      "dex_no": 483,
+      "primary_type": "Steel",
+      "secondary_type": "Dragon",
+      "bst": 680
+    }
+  ]
+}
