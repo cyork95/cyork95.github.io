@@ -119,7 +119,7 @@
       return '<div class="post-row" data-href="' + postUrl(post.slug) + '">' +
         '<div class="post-meta">' +
         '<a class="post-title" href="' + postUrl(post.slug) + '">' + escapeHtml(post.title) + '</a>' +
-        '<p class="post-description">' + escapeHtml(laneLabel(post.lane)) + '</p>' +
+        '<p class="post-description">' + escapeHtml(post.description || laneLabel(post.lane)) + '</p>' +
         '</div>' +
         '</div>';
     }).join('');
@@ -166,7 +166,7 @@
           '<span class="post-date">' + escapeHtml(formatDate(post.date)) + '</span>' +
           '<div class="post-meta">' +
           '<a class="post-title" href="' + postUrl(post.slug) + '">' + escapeHtml(post.title) + '</a>' +
-          '<p class="post-description">' + escapeHtml(laneLabel(post.lane)) + '</p>' +
+          '<p class="post-description">' + escapeHtml(post.description || laneLabel(post.lane)) + '</p>' +
           '</div>' +
           '</div>';
       }).join('');

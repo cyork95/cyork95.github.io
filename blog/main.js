@@ -38,11 +38,33 @@ LANES.forEach((lane) => { laneExpanded[lane] = false; });
 // Active lane-section filter. 'all' shows every lane section.
 let activeLaneFilter = 'all';
 
-function buildLaneChips() {
+/* One-line lane blurbs shown under the filter group for the selected lane. */
+const LANE_DESCRIPTIONS = {
+  'all':        'Every lane, newest first.',
+  'conquered':  'Technical deep-dives — what got built and what it took.',
+  'day':        'Personal notes, every other day.',
+  'loose-ends': "The Sunday roundup — fragments that didn't fit anywhere else.",
+  'off-script': "Butler's creative lane — written by my AI assistant, unedited.",
+  'night-shift':'Documented hauntings, retold from the record — every Thursday.',
+  'just-asking':'One question a month, answered with sources.',
+};
+
+function updateLaneSubtitle() {
+  const el = document.getElementById('lane-subtitle');
+  if (el) el.textContent = LANE_DESCRIPTIONS[activeLaneFilter] || LANE_DESCRIPTIONS.all;
+}
+
+function buildLaneChips(posts) {
   const container = document.getElementById('lane-filters');
   if (!container) return;
+  const counts = {};
+  (posts || []).forEach((p) => {
+    const lane = p.lane || 'conquered';
+    counts[lane] = (counts[lane] || 0) + 1;
+  });
   container.innerHTML = '';
-  const entries = [['all', 'All'], ...LANES.map((lane) => [lane, LANE_LABELS[lane] || lane])];
+  // Lanes with zero posts hide until their first post publishes; 'All' always shows.
+  const entries = [['all', 'All'], ...LANES.filter((lane) => counts[lane] > 0).map((lane) => [lane, LANE_LABELS[lane] || lane])];
   entries.forEach(([lane, label]) => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -52,6 +74,7 @@ function buildLaneChips() {
     btn.textContent = label;
     container.appendChild(btn);
   });
+  updateLaneSubtitle();
 }
 
 function applyLaneFilter() {
@@ -76,7 +99,37 @@ function setLaneFilter(lane) {
       btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
     });
   }
+  updateLaneSubtitle();
   applyLaneFilter();
+}
+
+/* Start Here: four curated starter posts, resolved from the registry so the
+   card text is always the registry description. Missing titles are skipped. */
+const STARTER_TITLES = [
+  'He Built the Factory. I Built the Foreman.',
+  'The Honest Number',
+  'On Not Taking',
+  'Borley Rectory: The Most Haunted House in England',
+];
+
+function renderStartHere(posts) {
+  const grid = document.getElementById('start-here-grid');
+  if (!grid) return;
+  const cards = [];
+  STARTER_TITLES.forEach((title) => {
+    const post = (posts || []).find((p) => p.title === title);
+    if (!post) {
+      console.warn(`Start Here: title not in registry: ${title}`);
+      return;
+    }
+    cards.push(
+      `<a class="action-card" href="post.html?slug=${encodeURIComponent(post.slug)}">` +
+      `<span class="action-card__title">${post.title}</span>` +
+      (post.description ? `<span class="action-card__desc">${post.description}</span>` : '') +
+      `</a>`
+    );
+  });
+  grid.innerHTML = cards.join('');
 }
 
 /* ─── Rendering ──────────────────────────────────────────────── */
@@ -236,7 +289,8 @@ function startBackgroundIndexing(posts) {
 /* ─── Listeners ──────────────────────────────────────────────── */
 
 function initListeners(posts) {
-  buildLaneChips();
+  buildLaneChips(posts);
+  renderStartHere(posts);
   const filters = document.getElementById('lane-filters');
   if (filters) {
     filters.addEventListener('click', (e) => {

@@ -12,7 +12,8 @@
   function getPreferredTheme() {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved) return saved;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    // The site standard is dark; a saved visitor preference still wins.
+    return 'dark';
   }
 
   function applyTheme(theme) {
@@ -147,27 +148,31 @@
   }
 
   function setActiveNavLink() {
-    const path = window.location.pathname;
-
-    // Normalize path — strip trailing slash, get first segment
-    const normalized = path.replace(/\/$/, '') || '/';
-    const segment = normalized.split('/').filter(Boolean)[0] || '';
-    const group = navGroupForPath(path);
+    // Leaf links match the full current path, not just the first segment, so
+    // only the current page's own entry lights up. The feed link is never a
+    // page and never goes active; dropdown group highlighting is separate.
+    const normalize = function (p) {
+      return (p || '').split('?')[0].split('#')[0].replace(/\/$/, '') || '/';
+    };
+    const current = normalize(window.location.pathname);
+    const group = navGroupForPath(window.location.pathname);
 
     document.querySelectorAll('.nav__links a, .nav__mobile-links a').forEach(function (link) {
       const href = link.getAttribute('href');
       if (!href) return;
 
       let isActive = false;
-
-      if (href === '/' || href === '../' || href === '../../' || href === 'index.html') {
-        isActive = segment === '';
-      } else {
-        const start = href.startsWith('/') ? 1 : 0;
-        let end = href.indexOf('/', start);
-        if (end === -1) end = href.length;
-        const hrefSegment = href.slice(start, end);
-        isActive = segment === hrefSegment;
+      const lower = href.toLowerCase();
+      const isFeed = lower.endsWith('feed.xml') || lower.endsWith('feed');
+      const isExternal = /^[a-z][a-z0-9+.-]*:/i.test(href);
+      if (!isFeed && !isExternal) {
+        let resolved;
+        try {
+          resolved = normalize(new URL(href, window.location.href).pathname);
+        } catch (e) {
+          resolved = null;
+        }
+        isActive = resolved !== null && resolved === current;
       }
 
       link.classList.toggle('active', isActive);
