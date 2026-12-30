@@ -150,6 +150,14 @@ function renderQuizResult(body, rec) {
         <a class="btn btn--amber" href="${quizEscape(rec.url)}" target="_blank" rel="noopener">Try ${quizEscape(rec.name)} →</a>
         <button class="btn btn--outline" type="button" id="quiz-retake">Retake quiz</button>
       </div>
+      <div class="pk-quiz-result__kitchen">
+        <p class="pk-quiz-result__also-label">Keep cooking</p>
+        <div class="pk-quiz-result__actions">
+          <a class="btn btn--outline" href="recipes.html">Browse the Recipe Book</a>
+          <a class="btn btn--outline" href="cookbooks.html">Explore Cookbooks</a>
+          <a class="btn btn--outline" href="lessons.html">Start the Lessons</a>
+        </div>
+      </div>
     </div>`;
   document.getElementById('quiz-retake').addEventListener('click', () => {
     quizAnswers = [];

@@ -17,9 +17,39 @@ function renderError(message) {
   document.title = 'Recipe Not Found — The Prompt Kitchen';
 }
 
-function renderRecipe(meta, body) {
+/* Related Recipes: same category first (featured-first over registry
+   order), backfilled with featured recipes from other categories.
+   Never includes the current recipe; empty result omits the section. */
+function relatedRecipes(all, meta) {
+  const others = all.filter((r) => r.slug !== meta.slug);
+  const sameCat = others
+    .filter((r) => r.category === meta.category)
+    .sort((a, b) => Number(b.featured || false) - Number(a.featured || false));
+  const picked = sameCat.slice(0, 4);
+  if (picked.length < 4) {
+    const fill = others.filter((r) => r.featured && r.category !== meta.category);
+    for (const r of fill) {
+      if (picked.length >= 4) break;
+      picked.push(r);
+    }
+  }
+  return picked;
+}
+
+function renderRecipe(meta, body, all) {
   const article = document.getElementById('recipe-article');
   if (!article) return;
+
+  const related = Array.isArray(all) ? relatedRecipes(all, meta) : [];
+  const relatedHtml = related.length
+    ? `<section class="pk-related" aria-labelledby="related-heading">
+        <div class="section-header">
+          <p class="section-label">Keep cooking</p>
+          <h2 class="section-title" id="related-heading">Related Recipes</h2>
+        </div>
+        <div class="pk-card-grid">${related.map(recipeCard).join('')}</div>
+      </section>`
+    : '';
 
   document.title = `${meta.title} — The Prompt Kitchen`;
   const desc = document.querySelector('meta[name="description"]');
@@ -64,6 +94,7 @@ function renderRecipe(meta, body) {
         title="${saved ? 'Remove from My Kitchen' : 'Save to My Kitchen'}">${saved ? '❤️ Saved!' : '🤍 Save'}</button>
     </div>
     <div class="pk-prose" id="recipe-body"></div>
+    ${relatedHtml}
     <p style="margin-top:2.5rem"><a href="recipes.html" class="pk-back-link">← Back to Recipe Book</a></p>`;
 
   document.getElementById('recipe-body').innerHTML = marked.parse(body);
@@ -79,6 +110,9 @@ function renderRecipe(meta, body) {
       btn.classList.toggle('voted', voted);
     });
   });
+
+  // Heart buttons on the Related cards (same wiring as the Recipe Book)
+  initHeartButtons();
 
   // Favorite toggle
   const saveBtn = document.getElementById('save-btn');
@@ -116,7 +150,7 @@ if (!slug) {
           if (!res.ok) throw new Error('404');
           return res.text();
         })
-        .then((raw) => renderRecipe(meta, stripFrontmatter(raw)));
+        .then((raw) => renderRecipe(meta, stripFrontmatter(raw), recipes));
     })
     .catch((err) => {
       if (err.message === '404') {

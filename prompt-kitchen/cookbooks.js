@@ -22,6 +22,7 @@ fetch('data/cookbooks.json')
           <span class="pk-book-card__cta">Browse recipes →</span>
         </a>`;
     }).join('');
+    initBackToTop();
   })
   .catch((err) => {
     const grid = document.getElementById('cookbooks-grid');
