@@ -161,6 +161,90 @@ function addCopyButtons(container) {
   });
 }
 
+/* ─── Recipe browse card (shared) ────────────────────────────
+   Single definition of the browse card, used by the Recipe Book
+   and by Related Recipes on recipe pages, so the markup and the
+   heart-button wiring stay identical in both places. */
+
+function recipeCard(recipe) {
+  const slug = encodeURIComponent(recipe.slug);
+  const tags = (recipe.tags || []).slice(0, 3)
+    .map((t) => `<span class="pk-recipe-card__tag">${escapeHTML(t)}</span>`)
+    .join('');
+  return `
+    <a class="pk-recipe-card" href="recipe.html?slug=${slug}"
+      data-category="${escapeHTML(recipe.category || '')}"
+      data-difficulty="${escapeHTML(recipe.difficulty || '')}"
+      data-title="${escapeHTML((recipe.title || '').toLowerCase())}"
+      data-tags="${escapeHTML((recipe.tags || []).join(' ').toLowerCase())}"
+      data-teaser="${escapeHTML((recipe.teaser || '').toLowerCase())}">
+      <div class="pk-recipe-card__meta">
+        <span class="pk-recipe-card__category">${escapeHTML(recipe.category)}</span>
+        <span class="pk-recipe-card__difficulty">${escapeHTML(difficultyLabel(recipe.difficulty))}</span>
+      </div>
+      <h3>${recipe.community ? '<span title="Community Recipe">👵</span>' : ''}${escapeHTML(recipe.title)}</h3>
+      <p class="pk-recipe-card__teaser">${escapeHTML(recipe.teaser)}</p>
+      ${tags ? `<div class="pk-recipe-card__tags">${tags}</div>` : ''}
+      <div class="pk-recipe-card__footer">
+        <span class="pk-recipe-card__read">Read recipe →</span>
+        <button class="pk-heart-btn" type="button"
+          data-recipe-id="${escapeHTML(recipe.slug)}"
+          data-recipe-title="${escapeHTML(recipe.title)}"
+          data-recipe-category="${escapeHTML(recipe.category || '')}"
+          data-recipe-url="recipe.html?slug=${slug}"
+          aria-label="Save ${escapeHTML(recipe.title)}">🤍</button>
+      </div>
+    </a>`;
+}
+
+function initHeartButtons() {
+  document.querySelectorAll('.pk-heart-btn').forEach((btn) => {
+    const id = btn.dataset.recipeId;
+    btn.textContent = isFavorite(id) ? '❤️' : '🤍';
+    btn.setAttribute('aria-label', `${isFavorite(id) ? 'Unsave' : 'Save'} ${btn.dataset.recipeTitle}`);
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const saved = toggleFavorite(id, {
+        title: btn.dataset.recipeTitle,
+        category: btn.dataset.recipeCategory,
+        url: btn.dataset.recipeUrl,
+      });
+      btn.textContent = saved ? '❤️' : '🤍';
+      btn.setAttribute('aria-label', `${saved ? 'Unsave' : 'Save'} ${btn.dataset.recipeTitle}`);
+    });
+  });
+}
+
+/* ─── Back to top (shared) ───────────────────────────────────
+   One floating button, appended once per page. Hidden until the
+   visitor has scrolled roughly two viewport heights, then fixed
+   at the bottom-right. Smooth scrolls home unless the visitor
+   prefers reduced motion. */
+
+function initBackToTop() {
+  if (!document.body || document.querySelector('.pk-back-to-top')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'pk-back-to-top';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.textContent = '↑ Back to top';
+  btn.hidden = true;
+  const threshold = () => window.innerHeight * 2;
+  const update = () => {
+    btn.hidden = window.scrollY < threshold();
+  };
+  btn.addEventListener('click', () => {
+    const reduce = window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  document.body.appendChild(btn);
+  update();
+}
+
 /* Toggle one emoji vote. Returns true when the emoji is now voted. */
 function toggleVote(recipeId, emoji) {
   const votes = getMyVotes(recipeId);

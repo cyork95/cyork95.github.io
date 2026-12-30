@@ -9,36 +9,7 @@ let activeCategory = 'All';
 let activeDifficulty = 'All';
 let searchQuery = '';
 
-function recipeCard(recipe) {
-  const slug = encodeURIComponent(recipe.slug);
-  const tags = (recipe.tags || []).slice(0, 3)
-    .map((t) => `<span class="pk-recipe-card__tag">${escapeHTML(t)}</span>`)
-    .join('');
-  return `
-    <a class="pk-recipe-card" href="recipe.html?slug=${slug}"
-       data-category="${escapeHTML(recipe.category || '')}"
-       data-difficulty="${escapeHTML(recipe.difficulty || '')}"
-       data-title="${escapeHTML((recipe.title || '').toLowerCase())}"
-       data-tags="${escapeHTML((recipe.tags || []).join(' ').toLowerCase())}"
-       data-teaser="${escapeHTML((recipe.teaser || '').toLowerCase())}">
-      <div class="pk-recipe-card__meta">
-        <span class="pk-recipe-card__category">${escapeHTML(recipe.category)}</span>
-        <span class="pk-recipe-card__difficulty">${escapeHTML(difficultyLabel(recipe.difficulty))}</span>
-      </div>
-      <h3>${recipe.community ? '<span title="Community Recipe">👵</span>' : ''}${escapeHTML(recipe.title)}</h3>
-      <p class="pk-recipe-card__teaser">${escapeHTML(recipe.teaser)}</p>
-      ${tags ? `<div class="pk-recipe-card__tags">${tags}</div>` : ''}
-      <div class="pk-recipe-card__footer">
-        <span class="pk-recipe-card__read">Read recipe →</span>
-        <button class="pk-heart-btn" type="button"
-          data-recipe-id="${escapeHTML(recipe.slug)}"
-          data-recipe-title="${escapeHTML(recipe.title)}"
-          data-recipe-category="${escapeHTML(recipe.category || '')}"
-          data-recipe-url="recipe.html?slug=${slug}"
-          aria-label="Save ${escapeHTML(recipe.title)}">🤍</button>
-      </div>
-    </a>`;
-}
+/* recipeCard + initHeartButtons live in pk.js (shared with recipe pages). */
 
 function filterRecipes() {
   const grid = document.getElementById('recipe-grid');
@@ -126,25 +97,6 @@ function buildPills(categories) {
   return pills;
 }
 
-function initHeartButtons() {
-  document.querySelectorAll('.pk-heart-btn').forEach((btn) => {
-    const id = btn.dataset.recipeId;
-    btn.textContent = isFavorite(id) ? '❤️' : '🤍';
-    btn.setAttribute('aria-label', `${isFavorite(id) ? 'Unsave' : 'Save'} ${btn.dataset.recipeTitle}`);
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const saved = toggleFavorite(id, {
-        title: btn.dataset.recipeTitle,
-        category: btn.dataset.recipeCategory,
-        url: btn.dataset.recipeUrl,
-      });
-      btn.textContent = saved ? '❤️' : '🤍';
-      btn.setAttribute('aria-label', `${saved ? 'Unsave' : 'Save'} ${btn.dataset.recipeTitle}`);
-    });
-  });
-}
-
 fetch('data/recipes.json')
   .then((res) => {
     if (!res.ok) throw new Error(`Failed to load registry: ${res.status}`);
@@ -184,6 +136,7 @@ fetch('data/recipes.json')
 
     initHeartButtons();
     filterRecipes();
+    initBackToTop();
   })
   .catch((err) => {
     const grid = document.getElementById('recipe-grid');
