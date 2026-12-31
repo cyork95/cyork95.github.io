@@ -857,7 +857,13 @@ main {
 
 .lane-chip:hover {
   color: var(--text-primary);
-  border-color: var(--text-secondary);
+  border-color: var(--accent);
+}
+
+.lane-subtitle {
+  margin: -1rem 0 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
 }
 
 .lane-chip.is-selected {

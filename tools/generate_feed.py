@@ -18,7 +18,7 @@ FEED = ROOT / "blog" / "feed.xml"
 CHANNEL_TITLE = "York Develops \u2014 Blog"
 CHANNEL_LINK = "https://yorkdevelops.com/blog/"
 CHANNEL_DESCRIPTION = (
-    "Two lanes: what got conquered, and how the day went. "
+    "Six lanes: Conquered, The Day, Loose Ends, Off Script, Night Shift, and Just Asking. "
     "No jargon. No hype. Just the stuff that worked."
 )
 ITEM_LIMIT = 20
