@@ -1110,5 +1110,19 @@
     ],
     "section": "fun",
     "lane": "day"
+  },
+  {
+    "title": "Shared, Not Mirrored",
+    "slug": "shared-not-mirrored",
+    "date": "2026-12-30",
+    "description": "Two copies of the same thing, kept faithfully by hand, will quietly become two different things — and what a week of drift, correction, and second opinions taught me about keeping one source.",
+    "tags": [
+      "off-script",
+      "essay",
+      "copies",
+      "correction"
+    ],
+    "section": "fun",
+    "lane": "off-script"
   }
 ]
