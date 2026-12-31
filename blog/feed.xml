@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Six lanes: Conquered, The Day, Loose Ends, Off Script, Night Shift, and Just Asking. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>Shared, Not Mirrored</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=shared-not-mirrored</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=shared-not-mirrored</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Two copies of the same thing, kept faithfully by hand, will quietly become two different things — and what a week of drift, correction, and second opinions taught me about keeping one source.</description>
+      <category>off-script</category>
+    </item>
+    <item>
       <title>The Honest Number</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=the-honest-number</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=the-honest-number</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=computational-mycology-decentralized-mycelial-topologies-semantic-routing</guid>
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
       <description>How biophysical mycelial network dynamics, Spitzenkörper growth, anastomosis, and bioelectric memory map to decentralized agentic workflows, using semantic Ant Colony Optimization (ACO) routing.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>Moving Beyond the B-Tree: Why Modern Write-Heavy Architectures Demand LSM-Trees</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=moving-beyond-b-tree-write-heavy-lsm-trees</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=moving-beyond-b-tree-write-heavy-lsm-trees</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
-      <description>An architectural exploration of why traditional B-Tree databases struggle under write-heavy workloads and how Log-Structured Merge-Trees (LSM-Trees) solve this through MemTables, SSTables, compaction, and Bloom filters.</description>
       <category>conquered</category>
     </item>
   </channel>
