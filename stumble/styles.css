@@ -1,6 +1,12 @@
 /* Stumble styles. Shared chrome from /css/style.css; all color/type/radii
    from the shared design tokens (dark default + light theme). No external
    assets. Prefix: st-. */
+
+/* Stumble-local radius step between --radius-sm (4px) and --radius-lg (12px).
+   The shared tokens define no --radius-md, so Stumble defines its own. */
+:root {
+  --radius-md: 8px;
+}
 .st-sr-only {
   position: absolute;
   width: 1px;
@@ -97,6 +103,13 @@ body[data-stumble-page] {
   font-size: 1rem;
   max-width: 60ch;
   margin: 0 0 0.35rem;
+}
+
+/* Hub hero tagline: same voice, stepped up — heading font, larger, brighter. */
+.st-lede--tagline {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--text-primary);
 }
 
 .st-fineprint {
@@ -254,7 +267,7 @@ a.st-btn:hover {
   top: -0.7rem;
   right: 0.9rem;
   transform: rotate(3deg);
-  background: #F59E0B;
+  background: var(--amber);
   color: #0D1117;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -690,6 +703,16 @@ a.st-btn:hover {
   color: var(--accent);
 }
 
+/* Top-of-page variant: same treatment, no top margin, keeps the 44px target. */
+.st-back--top {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.25rem;
+}
+
 @media (min-width: 1000px) {
   .st-wrap--wide .st-tiles {
     grid-template-columns: repeat(3, 1fr);
@@ -705,12 +728,9 @@ a.st-btn:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Nine tiles: the final row's single tile spans full width, deliberately. */
-  .st-tiles > li:last-child {
-    grid-column: span 2;
-  }
 }
 
+@media (max-width: 560px) {
   .st-card iframe {
     height: 220px;
   }
