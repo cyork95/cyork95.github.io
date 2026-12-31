@@ -43,6 +43,16 @@
     return LANE_LABELS[lane] || lane || 'Conquered';
   }
 
+  /* The June 2026 Conquered batch ("The Papers"), same runtime rule as the index. */
+  function isPapersBatch(post) {
+    var lane = post.lane || 'conquered';
+    return lane === 'conquered' && (post.date || '').slice(0, 7) === '2026-06';
+  }
+
+  function papersTag(post) {
+    return isPapersBatch(post) ? ' <span class="papers-tag">Papers · Jun 2026</span>' : '';
+  }
+
   function postUrl(slug) {
     return '../post.html?slug=' + encodeURIComponent(slug);
   }
@@ -119,7 +129,7 @@
       return '<div class="post-row" data-href="' + postUrl(post.slug) + '">' +
         '<div class="post-meta">' +
         '<a class="post-title" href="' + postUrl(post.slug) + '">' + escapeHtml(post.title) + '</a>' +
-        '<p class="post-description">' + escapeHtml(post.description || laneLabel(post.lane)) + '</p>' +
+        '<p class="post-description">' + escapeHtml(post.description || laneLabel(post.lane)) + papersTag(post) + '</p>' +
         '</div>' +
         '</div>';
     }).join('');
@@ -166,7 +176,7 @@
           '<span class="post-date">' + escapeHtml(formatDate(post.date)) + '</span>' +
           '<div class="post-meta">' +
           '<a class="post-title" href="' + postUrl(post.slug) + '">' + escapeHtml(post.title) + '</a>' +
-          '<p class="post-description">' + escapeHtml(post.description || laneLabel(post.lane)) + '</p>' +
+          '<p class="post-description">' + escapeHtml(post.description || laneLabel(post.lane)) + papersTag(post) + '</p>' +
           '</div>' +
           '</div>';
       }).join('');

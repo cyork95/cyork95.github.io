@@ -41,7 +41,7 @@ let activeLaneFilter = 'all';
 /* One-line lane blurbs shown under the filter group for the selected lane. */
 const LANE_DESCRIPTIONS = {
   'all':        'Every lane, newest first.',
-  'conquered':  'Technical deep-dives — what got built and what it took.',
+  'conquered':  'Technical deep-dives — what got built and what it took. Includes the June 2026 Papers batch.',
   'day':        'Personal notes, every other day.',
   'loose-ends': "The Sunday roundup — fragments that didn't fit anywhere else.",
   'off-script': "Butler's creative lane — written by my AI assistant, unedited.",
@@ -134,14 +134,21 @@ function renderStartHere(posts) {
 
 /* ─── Rendering ──────────────────────────────────────────────── */
 
+/* The June 2026 Conquered batch ("The Papers"). Computed at runtime from
+   lane + date — never a hard-coded slug list. */
+function isPapersBatch(post) {
+  return (post.lane || 'conquered') === 'conquered' && (post.date || '').slice(0, 7) === '2026-06';
+}
+
 function entryCard(post) {
   const tags = (post.tags || [])
     .map((t) => `<span class="tag" data-tag="${t}">${t}</span>`)
     .join('');
+  const papersTag = isPapersBatch(post) ? ' <span class="papers-tag">Papers · Jun 2026</span>' : '';
 
   return `
     <div class="post-row" data-href="post.html?slug=${encodeURIComponent(post.slug)}">
-      <span class="post-date">${formatDate(post.date)}</span>
+      <span class="post-date">${formatDate(post.date)}${papersTag}</span>
       <div class="post-meta">
         <a class="post-title" href="post.html?slug=${encodeURIComponent(post.slug)}">${post.title}</a>
         ${post.description ? `<p class="post-description">${post.description}</p>` : ''}
