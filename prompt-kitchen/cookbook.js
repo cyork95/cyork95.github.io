@@ -46,7 +46,7 @@ function renderCookbook(book) {
       <div class="pk-book-hero__pills">${pills}${countPill}</div>
     </header>
     ${jumpList}
-    <div id="chapters"><p class="pk-loading">Loading chapters…</p></div>
+    <div id="chapters"><div class="pk-skeleton-article" aria-hidden="true"></div></div>
     <p style="margin-top:2.5rem"><a href="cookbooks.html" class="pk-back-link">← All Cookbooks</a></p>`;
 
   // Fetch + render each chapter body in registry order
@@ -69,6 +69,8 @@ function renderCookbook(book) {
           <h2 id="${escapeHTML(c.slug)}">${escapeHTML(c.title)}</h2>
           <div class="pk-prose">${c.html}</div>
         </section>`).join('');
+      addCopyButtons(container);
+      wrapProseTables(container);
     })
     .catch((err) => {
       container.innerHTML = '<p class="pk-empty-state">Could not load chapters. Make sure you are running this from a local server.</p>';

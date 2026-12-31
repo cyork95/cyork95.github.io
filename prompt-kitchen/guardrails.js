@@ -34,6 +34,8 @@ function loadBody(slug, target) {
     })
     .then((raw) => {
       target.innerHTML = marked.parse(stripFrontmatter(raw));
+      addCopyButtons(target);
+      wrapProseTables(target);
     })
     .catch((err) => {
       target.innerHTML = '<p class="pk-empty-state">Could not load this guardrail.</p>';

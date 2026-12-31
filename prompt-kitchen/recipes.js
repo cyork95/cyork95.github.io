@@ -74,6 +74,19 @@ function buildDifficultyPills() {
   return pills;
 }
 
+/* Mobile category collapse: below 640px the pill row starts collapsed
+   behind the "Filter by category" toggle; desktop is always expanded. */
+function initCategoryToggle() {
+  const row = document.getElementById('category-row');
+  const toggle = document.getElementById('filter-toggle');
+  if (!row || !toggle) return;
+  toggle.addEventListener('click', () => {
+    if (window.matchMedia('(min-width: 640px)').matches) return;
+    const open = row.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+}
+
 function buildPills(categories) {
   const container = document.getElementById('filter-pills');
   if (!container) return [];
@@ -112,6 +125,7 @@ fetch('data/recipes.json')
 
     const pills = buildPills(['All', ...new Set(allRecipes.map((r) => r.category))]);
     const diffPills = buildDifficultyPills();
+    initCategoryToggle();
 
     const searchInput = document.getElementById('recipe-search');
     if (searchInput) {

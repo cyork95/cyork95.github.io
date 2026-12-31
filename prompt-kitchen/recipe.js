@@ -99,6 +99,7 @@ function renderRecipe(meta, body, all) {
 
   document.getElementById('recipe-body').innerHTML = marked.parse(body);
   addCopyButtons(document.getElementById('recipe-body'));
+  wrapProseTables(document.getElementById('recipe-body'));
 
   // Votes: pressed state reflects getMyVotes, toggling writes pk-votes-<slug>
   const myVotes = getMyVotes(slug);

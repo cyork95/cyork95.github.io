@@ -4,6 +4,11 @@
    nothing here can collide with the career stylesheet.
 ------------------------------------------------------------------- */
 
+/* Small-text accent: dark-theme accent is bright enough everywhere;
+   the light theme needs a darkened teal to reach WCAG AA 4.5:1. */
+:root { --accent-text: var(--accent); }
+[data-theme="light"] { --accent-text: #007A61; }
+
 /* ─── Page hero ────────────────────────────────────────────────── */
 
 .pk-page-hero { margin-bottom: 2.5rem; }
@@ -104,7 +109,7 @@
 .pk-section-card__cta {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ─── Gallery (home) ───────────────────────────────────────────── */
@@ -183,7 +188,7 @@
 }
 
 .pk-filter-pill.active {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
   background-color: var(--accent-dim);
 }
@@ -250,7 +255,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pk-recipe-card__difficulty {
@@ -286,7 +291,7 @@
   padding: 0.15rem 0.5rem;
   border-radius: 99px;
   background-color: var(--accent-dim);
-  color: var(--accent);
+  color: var(--accent-text);
   border: 1px solid rgba(0, 212, 170, 0.2);
 }
 
@@ -300,7 +305,7 @@
 .pk-recipe-card__read {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pk-heart-btn {
@@ -406,7 +411,7 @@
 .pk-vote-btn:hover { color: var(--text-primary); border-color: var(--text-secondary); }
 
 .pk-vote-btn.voted {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
   background-color: var(--accent-dim);
 }
@@ -419,7 +424,7 @@
   border-radius: 99px;
   border: 1px solid var(--accent);
   background: none;
-  color: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
   transition: background-color var(--transition), color var(--transition);
 }
@@ -458,13 +463,13 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--pk-book, var(--accent));
+  color: var(--pk-book, var(--accent-text));
   margin: 0;
 }
 
 .pk-book-card__desc { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin: 0; flex: 1; }
 .pk-book-card__meta { font-size: 0.78rem; color: var(--text-secondary); }
-.pk-book-card__cta { font-size: 0.875rem; font-weight: 600; color: var(--pk-book, var(--accent)); }
+.pk-book-card__cta { font-size: 0.875rem; font-weight: 600; color: var(--pk-book, var(--accent-text)); }
 
 /* ─── Cookbook page ────────────────────────────────────────────── */
 
@@ -544,7 +549,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--pk-item-color, var(--accent));
+  color: var(--pk-item-color, var(--accent-text));
 }
 
 .pk-detail-card h3 { font-family: var(--font-heading); font-size: 1.05rem; margin: 0; }
@@ -558,7 +563,7 @@
   padding: 0.1rem 0.5rem;
   border-radius: 99px;
   background-color: var(--accent-dim);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pk-platform-badges { display: flex; flex-wrap: wrap; gap: 0.375rem; }
@@ -625,7 +630,7 @@
   color: var(--text-primary);
 }
 .pk-reading-card:hover { border-color: var(--accent); }
-.pk-reading-card__tag { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); }
+.pk-reading-card__tag { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent-text); }
 .pk-reading-card__title { font-size: 0.9rem; font-weight: 700; line-height: 1.4; }
 .pk-reading-card__source { font-size: 0.72rem; color: var(--text-secondary); }
 .pk-reading-card__desc { font-size: 0.82rem; color: var(--text-secondary); margin: 0; line-height: 1.6; }
@@ -642,7 +647,7 @@
 .pk-context-section h3 { font-family: var(--font-heading); font-size: 1.15rem; margin: 1.5rem 0 0.75rem; }
 .pk-context-section p { color: var(--text-secondary); line-height: 1.7; margin: 0 0 1rem; }
 .pk-context-section p:last-child { margin-bottom: 0; }
-.pk-context-section a { color: var(--accent); font-weight: 600; }
+.pk-context-section a { color: var(--accent-text); font-weight: 600; }
 
 .pk-ingredients { display: flex; flex-direction: column; gap: 0.75rem; }
 .pk-ingredient-card {
@@ -669,7 +674,7 @@
 .pk-compare__good { background-color: var(--bg-card); }
 .pk-compare__quote { color: var(--text-secondary); font-style: italic; }
 .pk-compare__note { font-size: 0.78rem; color: var(--text-secondary); font-style: italic; margin: 0.75rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); }
-.pk-chain-step-label { display: block; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin: 1rem 0 0.5rem; }
+.pk-chain-step-label { display: block; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent-text); margin: 1rem 0 0.5rem; }
 
 .pk-tip {
   background-color: var(--accent-dim);
@@ -683,7 +688,7 @@
 
 .pk-checklist { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
 .pk-checklist li { display: flex; gap: 0.75rem; font-size: 0.9rem; color: var(--text-secondary); }
-.pk-checklist li::before { content: '\25A1'; color: var(--accent); font-size: 1rem; flex-shrink: 0; }
+.pk-checklist li::before { content: '\2713'; color: var(--accent); font-size: 1rem; font-weight: 700; flex-shrink: 0; }
 
 .pk-followups { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; margin: 1rem 0 1.25rem; }
 .pk-followup-card {
@@ -696,7 +701,7 @@
   gap: 0.4rem;
 }
 .pk-followup-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-secondary); }
-.pk-followup-prompt { font-size: 0.82rem; font-family: var(--font-mono); color: var(--accent); line-height: 1.4; }
+.pk-followup-prompt { font-size: 0.82rem; font-family: var(--font-mono); color: var(--accent-text); line-height: 1.4; }
 
 .pk-chain-callout {
   display: flex;
@@ -736,7 +741,7 @@
 .pk-sidebar-card { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
 .pk-sidebar-card h3 { font-family: var(--font-heading); font-size: 1rem; margin: 0 0 0.5rem; }
 .pk-sidebar-card p { font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 0.75rem; line-height: 1.5; }
-.pk-sidebar-link { font-size: 0.875rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+.pk-sidebar-link { font-size: 0.875rem; font-weight: 600; color: var(--accent-text); text-decoration: none; }
 .pk-sidebar-link:hover { text-decoration: underline; }
 
 /* ─── Rendered markdown (.pk-prose) ────────────────────────────── */
@@ -767,7 +772,7 @@
 .pk-prose strong { font-weight: 600; color: var(--text-primary); }
 .pk-prose em { color: var(--text-secondary); }
 
-.pk-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.pk-prose a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .pk-prose a:hover { color: var(--accent-hover); }
 
 .pk-prose blockquote {
@@ -818,15 +823,20 @@
   word-break: break-word;
 }
 
-/* Copy button on fenced prompt blocks */
+/* Shared Copy button on every prompt surface (recipes, cookbook chapters,
+   pantry ingredients, meal-prep system prompts, guardrail prompt blocks) */
 .pk-copy-btn {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem 0.75rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background-color: var(--bg-card);
@@ -836,10 +846,13 @@
   transition: opacity var(--transition), color var(--transition), border-color var(--transition);
 }
 
+/* Anchor for a body-level Copy button (prompt views with no <pre>) */
+.pk-copy-scope { position: relative; }
+
 .pk-copy-btn:hover,
 .pk-copy-btn:focus-visible {
   opacity: 1;
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 
@@ -877,7 +890,7 @@
   margin-bottom: 2rem;
   transition: color var(--transition);
 }
-.pk-back-link:hover { color: var(--accent); }
+.pk-back-link:hover { color: var(--accent-text); }
 
 /* ─── Lessons page ─────────────────────────────────────────────── */
 
@@ -1006,9 +1019,17 @@
 .pk-quiz-result { text-align: center; }
 
 .pk-quiz-result__emoji {
-  font-size: 3rem;
+  width: 5rem;
+  height: 5rem;
+  margin: 0 auto 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
   line-height: 1;
-  margin-bottom: 0.5rem;
+  background-color: var(--bg-card);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
 }
 
 .pk-quiz-result__emoji:empty { display: none; }
@@ -1066,6 +1087,23 @@
 
 .pk-quiz-result__kitchen { margin-top: 1.25rem; }
 
+/* Keep-cooking links: stacked on phones, one even row on desktop. */
+.pk-quiz-result__kitchen .pk-quiz-result__actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+@media (min-width: 640px) {
+  .pk-quiz-result__kitchen .pk-quiz-result__actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+}
+
+/* Sparse grids: a lone card spans the full row. */
+.pk-detail-grid > :only-child,
+.pk-sections > :only-child { grid-column: 1 / -1; }
+
 /* ─── Back to top ───────────────────────────────────────────────
    Floating pill on the long browse pages. Hidden until the
    visitor scrolls ~2 viewports (see initBackToTop in pk.js). */
@@ -1110,7 +1148,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   margin: 0 0 0.75rem;
 }
 
@@ -1125,7 +1163,7 @@
 }
 
 .pk-lesson-nav__link {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   font-weight: 600;
 }
@@ -1142,4 +1180,101 @@
   line-height: 1.7;
   max-width: 65ch;
   margin: 0 0 1rem;
+}
+
+/* ─── Quiet loading placeholders ───────────────────────────────
+   Skeleton blocks in existing card styling. No visible text: pages
+   paint these until the registries arrive, so static content below
+   the loading region holds its position. */
+
+.pk-skeleton-grid {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.pk-skeleton-block {
+  min-height: 11rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg-card);
+  animation: pk-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.pk-skeleton-article {
+  min-height: 55vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg-card);
+  animation: pk-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pk-skeleton-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-skeleton-block,
+  .pk-skeleton-article { animation: none; opacity: 0.6; }
+}
+
+/* Guardrails: hold room for the five shelf sections so the static
+   Further Reading section below does not move when cards arrive.
+   Reserves match the rendered content height (desktop/mobile). */
+#guardrail-groups { min-height: 2258px; }
+@media (max-width: 900px) {
+  #guardrail-groups { min-height: 2489px; }
+}
+
+/* Results count: keep one reserved line so the grid below holds still. */
+.pk-results-count { min-height: 1.25em; }
+
+/* ─── Recipe Book category filter: visible label + mobile collapse ─ */
+
+.pk-category-row { margin-bottom: 1rem; }
+.pk-category-row .pk-filter-pills { margin-bottom: 0; }
+
+/* Desktop: the toggle reads as a plain label matching Difficulty. */
+.pk-filter-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 0.6rem;
+  cursor: default;
+  font: inherit;
+}
+
+@media (max-width: 639px) {
+  /* Mobile: the label becomes a tappable toggle; pills collapse behind it. */
+  .pk-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 0.45rem 0.9rem;
+    margin-bottom: 0;
+    color: var(--text-secondary);
+  }
+  .pk-filter-toggle::after { content: '\25BE'; font-size: 0.7rem; }
+  .pk-category-row.open .pk-filter-toggle::after { content: '\25B4'; }
+  .pk-category-row .pk-filter-pills { display: none; margin-top: 0.6rem; }
+  .pk-category-row.open .pk-filter-pills { display: flex; }
+
+  /* Cookbook chapters jump-list: single column on phones. */
+  .pk-jump-list ol { columns: 1; }
+}
+
+/* ─── Prose tables scroll sideways on narrow screens ────────────
+   JS (wrapProseTables) wraps each rendered prose table in a scroll
+   container; the table keeps its natural width so wide tables scroll
+   instead of squeezing, while narrow tables still fill the column. */
+.pk-table-scroll { overflow-x: auto; margin: 1.5rem 0; }
+.pk-table-scroll table {
+  margin: 0;
+  width: max-content;
+  min-width: 100%;
 }
