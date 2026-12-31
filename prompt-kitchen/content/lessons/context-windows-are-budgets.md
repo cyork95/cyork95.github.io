@@ -13,7 +13,7 @@ So budget like it matters, because it does:
 - **Put the crown jewels at the edges.** The instruction you absolutely cannot lose goes at the start or restated in one line at the very end — not in paragraph nine.
 - **Know when to start a fresh tab.** A conversation that has dragged its whole history through twenty turns is spending most of its window re-reading itself. Restarting with a tight summary is often cheaper *and* better. (That's Lesson 6.)
 
-### Before / after
+## Before / after
 
 ❌ **The whole pantry, dumped**
 
@@ -27,7 +27,7 @@ Somewhere in the middle of those 3,000 lines is the actual error. The model skim
 
 Count the spend: the error itself, the environment, the one recent change, the relevant code — and nothing else. Every token is aimed at the decision the model has to make, so the answer is too.
 
-### Try it
+## Try it
 
 Take your longest recent prompt and estimate its size — word count × 1.3 is close enough for tokens. Now cut a third of it using Lesson 4's test, and move your single most important instruction to the very end, restated in one plain line.
 

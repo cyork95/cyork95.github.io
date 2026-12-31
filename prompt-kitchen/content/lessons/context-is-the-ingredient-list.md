@@ -12,7 +12,7 @@ Context is the ingredient list you lay on the counter before cooking starts. Not
 
 Lay those out and the same model, with the same skills, suddenly cooks like it knows your kitchen — because now it does.
 
-### Before / after
+## Before / after
 
 ❌ **No ingredients**
 
@@ -26,7 +26,7 @@ What comes back is polite, professional, and invented: a made-up reason, a guess
 
 Every clause is an ingredient: who it's for, the real dates, the real reason, the tone, the two facts that must survive, the length. There's almost nothing left to guess — so almost nothing gets invented.
 
-### Try it
+## Try it
 
 Take the last prompt you actually sent an AI this week and re-read it as a stranger. List every fact you assumed it knew — then circle the ones that were only in your head. Add just those, re-run the prompt, and compare the two answers side by side.
 

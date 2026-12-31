@@ -8,7 +8,7 @@ There's a second benefit: an example sets both the ceiling and the floor. It sho
 
 The working rule: **whenever you catch yourself stacking a third adjective, stop and find an example instead.**
 
-### Before / after
+## Before / after
 
 ❌ **Telling**
 
@@ -26,7 +26,7 @@ Five adjectives, zero information. The model will produce the average of every p
 
 The example carries the tone, the rhythm, and the shape. The prompt only has to supply what's *different* — which turns out to be three facts. That's the whole job.
 
-### Try it
+## Try it
 
 Find a prompt where you've been piling up adjectives — "make it more X, a bit Y, kind of Z." Delete the adjectives. Paste in one example of output you genuinely liked (yours, a colleague's, anyone's), add one line — "match this style; change only the topic" — and re-run.
 

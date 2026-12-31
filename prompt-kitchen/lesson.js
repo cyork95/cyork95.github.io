@@ -47,6 +47,7 @@ function renderLesson(entry, body, index, lessons) {
 
   document.getElementById('lesson-body').innerHTML = marked.parse(body);
   addCopyButtons(document.getElementById('lesson-body'));
+  wrapProseTables(document.getElementById('lesson-body'));
 }
 
 fetch('data/lessons.json')

@@ -10,7 +10,7 @@ A real cook practices *mise en place*: only what the dish needs, within reach, n
 
 The test for every paragraph you're about to paste: **what decision does this change?** If a chunk of context wouldn't change any decision the model makes, it isn't an ingredient. It's counter clutter.
 
-### Before / after
+## Before / after
 
 ❌ **Everything on the counter**
 
@@ -24,7 +24,7 @@ The update comes back leading with the March date — stated confidently, becaus
 
 Six lines, all of them live. The dates were reconciled *before* the model ever saw them — that reconciliation is your job, not its. The settled vendor debate and the foreign formatting example never made it to the counter, so they never made it into the update.
 
-### Try it
+## Try it
 
 Open a long prompt you reuse, or one of your pantry blocks. Go through it with one question per sentence: *is this still true, and does it still change the answer?*
 

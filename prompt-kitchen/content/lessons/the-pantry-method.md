@@ -13,7 +13,7 @@ Good blocks share four traits:
 
 This site keeps a head start for you: **The Pantry** stocks ready-made blocks — role frames, context setters, format shapers — across six shelves. Steal those, then write the ones only you can write: yours.
 
-### Before / after
+## Before / after
 
 ❌ **Cooking from memory, every Friday**
 
@@ -27,7 +27,7 @@ This site keeps a head start for you: **The Pantry** stocks ready-made blocks �
 
 The first prompt is a new act of memory every week, and its quality depends on your Friday-afternoon brain. The second is the same block every week, with only the news changing. The output gets consistent — because the input finally is.
 
-### Try it
+## Try it
 
 Write your first block today: five lines maximum — who you are, what you're usually working on, who it's for, and what good output looks like for you. Save it somewhere you'll actually grab it: a notes app, a text expander, a doc called "pantry."
 

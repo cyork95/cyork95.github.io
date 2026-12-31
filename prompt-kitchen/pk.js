@@ -118,47 +118,85 @@ function copySourceText(pre) {
   return clone.innerText !== undefined ? clone.innerText : clone.textContent;
 }
 
+/* Shared Copy-button factory: one .pk-copy-btn wired to the async
+   Clipboard API with a textarea + execCommand fallback. */
+function makeCopyButton(getText) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'pk-copy-btn';
+  btn.textContent = 'Copy';
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const text = getText();
+    const markCopied = () => {
+      btn.textContent = 'Copied \u2713';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+    };
+    const fallbackCopy = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (!ok) throw new Error('execCommand returned false');
+        markCopied();
+      } catch (_) {
+        btn.textContent = 'Copy';
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markCopied, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+  return btn;
+}
+
 function addCopyButtons(container) {
   if (!container || !container.querySelectorAll) return;
   container.querySelectorAll('pre').forEach((pre) => {
     if (pre.querySelector('.pk-copy-btn')) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'pk-copy-btn';
-    btn.textContent = 'Copy';
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const text = copySourceText(pre);
-      const markCopied = () => {
-        btn.textContent = 'Copied \u2713';
-        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
-      };
-      const fallbackCopy = () => {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          if (!ok) throw new Error('execCommand returned false');
-          markCopied();
-        } catch (_) {
-          btn.textContent = 'Copy';
-        }
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(markCopied, fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    });
-    pre.appendChild(btn);
+    pre.appendChild(makeCopyButton(() => copySourceText(pre)));
   });
+}
+
+/* Body-level Copy button for prompt views whose rendered body holds
+   no <pre> (e.g. Meal Prep system prompts): one Copy button for the
+   whole body text. No-op when a button or a <pre> is already present
+   (the <pre> case is handled by addCopyButtons instead). */
+/* Wrap rendered prose tables in a horizontal scroll container so
+   wide tables scroll sideways on phones instead of squeezing. */
+function wrapProseTables(container) {
+  if (!container || !container.querySelectorAll) return;
+  container.querySelectorAll('table').forEach((table) => {
+    if (table.parentElement && table.parentElement.classList.contains('pk-table-scroll')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'pk-table-scroll';
+    table.replaceWith(wrap);
+    wrap.appendChild(table);
+  });
+}
+
+function addBodyCopyButton(container) {
+  if (!container || !container.querySelectorAll) return;
+  if (container.querySelector('.pk-copy-btn')) return;
+  if (container.querySelector('pre')) {
+    addCopyButtons(container);
+    return;
+  }
+  container.classList.add('pk-copy-scope');
+  container.appendChild(makeCopyButton(() => {
+    const clone = container.cloneNode(true);
+    clone.querySelectorAll('.pk-copy-btn').forEach((b) => b.remove());
+    return clone.innerText !== undefined ? clone.innerText : clone.textContent;
+  }));
 }
 
 /* ─── Recipe browse card (shared) ────────────────────────────

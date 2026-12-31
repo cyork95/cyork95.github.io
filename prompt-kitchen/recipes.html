@@ -43,8 +43,11 @@
         />
       </div>
 
-      <!-- ─── Filter pills (built by recipes.js) ──────────────────── -->
-      <div class="pk-filter-pills" id="filter-pills" role="group" aria-label="Filter by category"></div>
+      <!-- ─── Category filter (pills built by recipes.js) ─────────── -->
+      <div class="pk-category-row" id="category-row">
+        <button type="button" class="pk-filter-label pk-filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-pills">Filter by category</button>
+        <div class="pk-filter-pills" id="filter-pills" role="group" aria-label="Filter by category"></div>
+      </div>
 
       <!-- ─── Difficulty filter (built by recipes.js) ─────────────── -->
       <div class="pk-difficulty-row">
@@ -53,11 +56,16 @@
       </div>
 
       <!-- ─── Results count ──────────────────────────────────────── -->
-      <p class="pk-results-count" id="results-count" aria-live="polite">142 recipes</p>
+      <p class="pk-results-count" id="results-count" aria-live="polite"></p>
 
       <!-- ─── Card grid ──────────────────────────────────────────── -->
       <div class="pk-card-grid" id="recipe-grid">
-        <p class="pk-loading">Loading recipes…</p>
+        <div class="pk-skeleton-grid" aria-hidden="true">
+          <div class="pk-skeleton-block"></div>
+          <div class="pk-skeleton-block"></div>
+          <div class="pk-skeleton-block"></div>
+          <div class="pk-skeleton-block"></div>
+        </div>
       </div>
 
       <!-- ─── Empty state ────────────────────────────────────────── -->

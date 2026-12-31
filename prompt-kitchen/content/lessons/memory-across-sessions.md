@@ -10,7 +10,7 @@ Carrying context between sessions is your job, and there are three honest ways t
 
 **Tool memory, verified.** If your tool has a memory feature, check what it actually stored — most tools have a way to view it. Correct what's wrong, delete what you don't want kept, and know where the off switch is. Don't put secrets into a memory you haven't checked. And never accept "yes, I remember" as evidence: the model will claim to remember things it plainly doesn't. Evidence is using the facts correctly, not claiming them.
 
-### Before / after
+## Before / after
 
 ❌ **Trusting the blank slate**
 
@@ -26,7 +26,7 @@ The model cheerfully "continues" — inventing a plan that sounds like yours, wi
 
 The recap goes in first, and the first thing asked is a check: *repeat the decisions back*. If the model can't, the note — not the model — is what needs fixing, and you find out before any real work starts.
 
-### Try it
+## Try it
 
 End your next long chat by asking for a ten-line handoff note: decisions, open questions, next steps. Next time you open a fresh chat, paste it first and ask the model to repeat the three most important facts back before you continue.
 
