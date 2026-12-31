@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Cats Roaming in Australia &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="How far do pet cats actually roam from home when nobody is watching?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/pet-cats-roaming-australia/" />
+  <meta property="og:title" content="Pet Cats Roaming in Australia &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="How far do pet cats actually roam from home when nobody is watching?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/pet-cats-roaming-australia/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Pet Cats Roaming in Australia</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> How far do pet cats actually roam from home when nobody is watching?</p>
+      <section class="dfd-chart" aria-label="Median roaming radius by sex">
+        <h2>Median roaming radius by sex</h2>
+        <p class="dfd-chart__sub">One bar per group across the 418 cats with at least 50 clean fixes. Pick a bar — or a group below — to see its medians.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/22-pet-cats-roaming-australia.png" alt="Strip plot of roaming radius per cat, grouped by sex, on a log scale" width="2400" height="1350" />
+        </div>
+        <div id="dfd-main"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+        <div id="dfd-detail" aria-live="polite"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;Pet Cats Australia&quot; (Kaggle) by Joakim Arvidsson publishes GPS collar tracks for pet cats in Australia, from the Movebank Data Repository study by Roetman &amp; Tindle (2020) — the Australian arm of the international study published as Kays et al. (2020), &quot;The small home ranges and large local ecological impacts of pet cats.&quot; The GPS file as downloaded has 1,057,320 rows; a companion reference file describes 442 cats (sex, age, neuter status, and whether the owner reported the cat hunting, with prey brought home per month).</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>Only clean fixes are used: rows the file itself marks visible with no outlier flag — 63,427 fixes. The remaining rows are flagged as outliers in the file (algorithm-marked or manually-marked, and not visible), so they are excluded rather than second-guessed. Each cat&#x27;s home centre is the median latitude and longitude of its clean fixes, and every fix&#x27;s distance from that centre is a haversine distance in metres. A cat&#x27;s roaming radius is the 95th percentile of those distances — the radius inside which 95% of its fixes fell — which keeps one stray fix from defining a cat&#x27;s range. Cats with fewer than 50 clean fixes are excluded, leaving 418 of the 442 cats (median 133 fixes each, tracked a median of about 6.9 days). The chart is a strip plot: one dot per cat, grouped by sex, on a log scale. The drilldown (<code>pet-cats-roaming-australia.json</code>) carries the full per-cat table plus breakdowns by sex and by owner-reported hunting.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Most cats barely leave the block:</strong> the median roaming radius is 82.5 metres. 65.1% of cats (272 of 418) kept 95% of their fixes within 100 metres of home, 93.8% stayed within 250 metres, and 98.3% within 500 metres.</li>
+<li><strong>Typical time is spent even closer:</strong> the median cat&#x27;s median fix is just 22.9 metres from its home centre — most of a pet cat&#x27;s tracked life happens in its own yard and the neighbours&#x27;.</li>
+<li><strong>Males roam a little wider than females:</strong> median roaming radius 87.5 metres for the 216 males vs. 72.7 metres for the 177 females — a real but modest gap, not a different lifestyle.</li>
+<li><strong>Hunting barely shows in the radius:</strong> owner-reported hunters (306 cats) have a median radius of 84.8 metres vs. 72.5 metres for owner-reported non-hunters (65 cats) — cats do not need to roam far to hunt.</li>
+<li><strong>True wanderers are rare:</strong> only 7 of 418 cats have a roaming radius over 500 metres. The widest single-area roamer is Ally, a 6-year-old female, at 1,373 metres. Half of all fixes (median night share 49.9%) were recorded at night (8 PM–6 AM).</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Two cats are not home ranges:</strong> Bagheera (32,611 m) and Costa (4,304 m) have clean fixes spanning clusters kilometres to tens of kilometres apart — consistent with the tag travelling (for example in a car with the owner) rather than one cat roaming. Both are kept in the data and flagged on the chart; the medians are unaffected by them.</li>
+<li><strong>Short windows:</strong> each cat was tracked for only a few days (median ~6.9 days, in 2015–2016), so these are snapshots of a week in each cat&#x27;s life, not lifetime ranges, and seasonal or mating-season roaming is not captured.</li>
+<li><strong>GPS precision at small scales:</strong> consumer collar GPS fixes carry errors of metres to tens of metres, so distances under roughly 25 metres are close to the noise floor; the centre is the median fix location, not the owner&#x27;s street address.</li>
+<li><strong>Reference gaps:</strong> sex is not recorded for 25 of the 418 cats, and 24 cats were dropped for having fewer than 50 clean fixes. Owner-reported hunting and prey counts are the owners&#x27; reports, not observations from the tracks.</li>
+<li><strong>Australia only:</strong> these are Australian pet cats in the study&#x27;s areas; roaming elsewhere (different housing density, predators, or rules) may differ.</li>
+</ul>
+</section>
+<section class="dfd-credit" aria-label="Dataset credit">
+<h2>Credit</h2>
+<p>Credit: &quot;Pet Cats Australia&quot; by Joakim Arvidsson — Kaggle: <a href="https://www.kaggle.com/datasets/joebeachcapital/pet-cats-australia">https://www.kaggle.com/datasets/joebeachcapital/pet-cats-australia</a> — License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Upstream source: Movebank Data Repository — Roetman P, Tindle H (2020), &quot;Data from: The small home ranges and large local ecological impacts of pet cats [Australia]&quot;, DOI 10.5441/001/1.289p5s77; described in Kays R et al. (2020), Animal Conservation, DOI 10.1111/acv.12563. Chart computed from the dataset by Butler — the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+</section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/pokemon-type-strength-speed/">&larr; Pokémon Type Strength &amp; Speed</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+
+  function groupLabel(g) {
+    return g.group + ' — ' + DFD.fmt(g.cats) + ' cats, median ' + g.median_p95_m + ' m';
+  }
+
+  function findGroup(list, name) {
+    var found = null;
+    list.forEach(function (g) { if (g.group === name) found = g; });
+    return found;
+  }
+
+  function showGroup(detail, data, g) {
+    DFD.panel(detail, g.group + ' — ' + DFD.fmt(g.cats) + ' cats', [
+      ['Median roaming radius', g.median_p95_m + ' m'],
+      ['Median max distance', g.median_max_m + ' m'],
+      ['Median typical fix', g.median_p50_m + ' m']
+    ]);
+    DFD.note(detail, data.basis);
+  }
+
+  function roamerRow(r) {
+    var label = r.cat;
+    if (r.sex === 'f') label += ' (female)';
+    else if (r.sex === 'm') label += ' (male)';
+    if (r.age_years != null) label += ', ' + r.age_years + (r.age_years === 1 ? ' year old' : ' years old');
+    return [label, 'p95 ' + DFD.fmt(r.p95_m, 1) + ' m · max ' + DFD.fmt(r.max_m, 1) + ' m · ' + DFD.fmt(r.fixes) + ' fixes'];
+  }
+
+  function showDefault(detail, data) {
+    DFD.panel(detail, DFD.fmt(data.summary.cats) + ' cats, one median radius', [
+      ['Median roaming radius', data.summary.median_p95_roaming_m + ' m'],
+      ['Kept 95% of fixes within 100 m', data.summary.share_p95_within_100m_pct + '%'],
+      ['Kept 95% of fixes within 250 m', data.summary.share_p95_within_250m_pct + '%'],
+      ['Kept 95% of fixes within 500 m', data.summary.share_p95_within_500m_pct + '%']
+    ]);
+    DFD.panelAppend(detail, 'Widest roamers by roaming radius', data.top_roamers_by_p95.map(roamerRow));
+    DFD.note(detail, data.basis);
+  }
+
+  fetch('data.json').then(function (response) {
+    if (!response.ok) throw new Error('Data unavailable');
+    return response.json();
+  }).then(function (data) {
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+    var current = { selected: -1 };
+
+    function draw() {
+      DFD.barV(main, data.by_sex.map(function (g) {
+        return { label: g.group, value: g.median_p95_m, title: DFD.fmt(g.cats) + ' cats' };
+      }), {
+        unit: 'm', selected: current.selected,
+        onSelect: function (index) { pickSex(data.by_sex[index]); }
+      });
+    }
+
+    function syncSelects(sexValue, huntValue) {
+      sexSel.set(sexValue);
+      huntSel.set(huntValue);
+      main.querySelectorAll('.dfd-bar').forEach(function (bar, i) {
+        var selected = i === current.selected;
+        bar.classList.toggle('dfd-bar--sel', selected);
+      });
+    }
+
+    function pickSex(g) {
+      current.selected = data.by_sex.indexOf(g);
+      showGroup(detail, data, g);
+      draw();
+      syncSelects(g.group, '');
+    }
+
+    function pickHunt(name) {
+      var found = findGroup(data.by_owner_reported_hunting, name);
+      if (!found) return;
+      current.selected = -1;
+      showGroup(detail, data, found);
+      draw();
+      syncSelects('', name);
+    }
+
+    var sexSel = DFD.select(controls, 'Group:', [{ value: '', text: 'Choose a group…' }].concat(
+      data.by_sex.map(function (g) { return { value: g.group, text: groupLabel(g) }; })
+    ), function (value) {
+      if (!value) return;
+      var found = findGroup(data.by_sex, value);
+      if (found) pickSex(found);
+    }, 'dfd-sex');
+    var huntSel = DFD.select(controls, 'Hunting:', [{ value: '', text: 'Choose a hunting split…' }].concat(
+      data.by_owner_reported_hunting.map(function (g) { return { value: g.group, text: groupLabel(g) }; })
+    ), function (value) {
+      if (value === '') return;
+      pickHunt(value);
+    }, 'dfd-hunt');
+    DFD.reset(controls, 'Show the summary', function () {
+      current = { selected: -1 };
+      showDefault(detail, data);
+      draw();
+      syncSelects('', '');
+    });
+    showDefault(detail, data);
+    draw();
+    document.getElementById('dfd-poster').hidden = true;
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>
