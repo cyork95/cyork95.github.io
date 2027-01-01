@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix TV Share &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="Is Netflix becoming a TV service? In its own catalogue, how has the mix of movies and TV shows changed by the titles' release year?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/netflix-tv-share/" />
+  <meta property="og:title" content="Netflix TV Share &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="Is Netflix becoming a TV service? In its own catalogue, how has the mix of movies and TV shows changed by the titles' release year?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/netflix-tv-share/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Netflix TV Share</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> Is Netflix becoming a TV service? In its own catalogue, how has the mix of movies and TV shows changed by the titles&#x27; release year?</p>
+      <section class="dfd-chart" aria-label="TV share by release year">
+        <h2>TV share by release year, 2008&ndash;2021</h2>
+        <p class="dfd-chart__sub">One point per release year across the 8,807-title catalogue. Pick a year &mdash; or a country or genre below &mdash; to see its mix.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/23-netflix-tv-share.png" alt="Line chart of TV shows' share of Netflix titles by release year, 2008 to 2021, rising from 16.9% to 53.2% and crossing a dashed 50% line in 2021" width="2400" height="1350" />
+        </div>
+        <div id="dfd-main"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+        <div id="dfd-detail" aria-live="polite"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;Netflix Movies and TV Shows&quot; (Kaggle) by Shivam Bansal lists 8,807 movies and TV shows available on Netflix as of mid-2021 &mdash; a catalogue snapshot with titles added up to 25 September 2021 (dataset version 5, updated 2021-09-27). Each row is one title, with its type (Movie or TV Show), original release year, rating, duration, country or countries, and genre listings. Overall the catalogue is still movie-heavy: 6,131 movies (69.6%) and 2,676 TV shows (30.4%), with release years running from 1925 to 2021.</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>No rows are excluded. For each release year, the TV share is the number of TV Show titles divided by all titles with that release year. The chart plots that share for 2008&ndash;2021, the years with at least 100 titles in the catalogue; earlier years are sparse in the snapshot and are not charted. Release year is the title&#x27;s original release year, not the year Netflix added it, so the trend describes the catalogue Netflix had assembled, not worldwide production in each year. The drilldown (<code>netflix-tv-share.json</code>) carries the full year-by-year counts, plus breakdowns by primary country (the first country listed; 833 titles have no country listed and are excluded from country breakdowns only), by primary genre (the first entry in the genre listing), and by type and rating.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>TV became the majority, by release year, in 2021:</strong> TV shows were 53.2% of the catalogue&#x27;s 2021 titles (315 of 592) &mdash; the first TV-majority release year in this snapshot. In 2008 they were just 16.9% (23 of 136).</li>
+<li><strong>The climb was late and steep:</strong> TV share sat between about 21% and 29% from 2009 to 2017, then rose every year &mdash; 33.1% in 2018, 38.5% in 2019, 45.8% in 2020, and 53.2% in 2021.</li>
+<li><strong>Movies still dominate the catalogue as a whole:</strong> because the older catalogue is so movie-heavy, movies are 69.6% of all 8,807 titles even after the recent TV surge.</li>
+<li><strong>The mix depends heavily on where a title comes from:</strong> by primary country, South Korea&#x27;s 211 titles are 77.7% TV and Japan&#x27;s 259 are 67.2% TV, while India&#x27;s 1,008 titles &mdash; the catalogue&#x27;s second-largest country &mdash; are only 8.0% TV, and the United States&#x27; 3,211 titles are 26.4% TV.</li>
+<li><strong>Most Netflix TV is short:</strong> 67.0% of TV shows (1,793 of 2,676) list exactly one season, and the median movie runs 98 minutes.</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>Catalogue, not production:</strong> this is what Netflix carried in September 2021, after years of licensing, originals strategy, and removals. A title&#x27;s absence says nothing about whether it was made, and older release years survive in the catalogue selectively.</li>
+<li><strong>2021 is a partial year:</strong> the snapshot was taken in September 2021, so the 2021 release-year figures (592 titles) cover only part of the year and titles added later are missing.</li>
+<li><strong>Release year ≠ added year:</strong> a 2015 film added to Netflix in 2020 counts under 2015 here. The chart shows the vintage mix of the catalogue, not what Netflix acquired in each year.</li>
+<li><strong>One row per title, unweighted:</strong> every title counts equally, regardless of popularity, viewing hours, or how many countries it was available in &mdash; the dataset carries no viewing data.</li>
+<li><strong>Country and genre are first-listed only:</strong> co-productions and multi-genre titles are counted once, under their first listed country and genre, in the drilldown breakdowns.</li>
+</ul>
+</section>
+<section class="dfd-credit" aria-label="Dataset credit">
+<h2>Credit</h2>
+<p>Credit: &quot;Netflix Movies and TV Shows&quot; by Shivam Bansal &mdash; Kaggle: <a href="https://www.kaggle.com/datasets/shivamb/netflix-shows">https://www.kaggle.com/datasets/shivamb/netflix-shows</a> &mdash; License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Chart computed from the dataset by Butler &mdash; the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+</section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/pet-cats-roaming-australia/">&larr; Pet Cats Roaming in Australia</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+
+  function findYear(data, year) {
+    var found = null;
+    data.by_release_year.forEach(function (r) { if (r.release_year === year) found = r; });
+    return found;
+  }
+
+  function findBy(list, key, value) {
+    var found = null;
+    list.forEach(function (r) { if (r[key] === value) found = r; });
+    return found;
+  }
+
+  function yearLabel(r) {
+    return r.release_year + ' — ' + r.tv_share_pct + '% TV (' + DFD.fmt(r.tv_shows) + ' of ' + DFD.fmt(r.titles) + ')';
+  }
+
+  function showYear(detail, data, r) {
+    DFD.panel(detail, r.release_year + ' — ' + DFD.fmt(r.titles) + ' titles', [
+      ['TV share', r.tv_share_pct + '%'],
+      ['TV shows', DFD.fmt(r.tv_shows) + ' of ' + DFD.fmt(r.titles)],
+      ['Movies', DFD.fmt(r.movies)]
+    ]);
+    DFD.note(detail, data.basis);
+  }
+
+  function showCountry(detail, data, c) {
+    DFD.panel(detail, c.country + ' — ' + DFD.fmt(c.titles) + ' titles', [
+      ['TV share', c.tv_share_pct + '%'],
+      ['TV shows', DFD.fmt(c.tv_shows) + ' of ' + DFD.fmt(c.titles)],
+      ['Movies', DFD.fmt(c.movies)]
+    ]);
+    DFD.note(detail, data.basis);
+  }
+
+  function showGenre(detail, data, g) {
+    DFD.panel(detail, g.primary_genre + ' — ' + DFD.fmt(g.titles) + ' titles', [
+      ['TV share', g.tv_share_pct + '%'],
+      ['TV shows', DFD.fmt(g.tv_shows) + ' of ' + DFD.fmt(g.titles)],
+      ['Movies', DFD.fmt(g.movies)]
+    ]);
+    DFD.note(detail, data.basis);
+  }
+
+  function showDefault(detail, data) {
+    DFD.panel(detail, DFD.fmt(data.summary.titles_total) + ' titles, ' + data.summary.tv_share_pct_overall + '% TV overall', [
+      ['Movies', DFD.fmt(data.summary.movies) + ' (' + data.summary.movie_share_pct + '%)'],
+      ['TV shows', DFD.fmt(data.summary.tv_shows) + ' (' + data.summary.tv_share_pct_overall + '%)'],
+      ['First TV-majority release year', data.summary.first_tv_majority_release_year + ' (' + data.summary.tv_share_2021_pct + '% TV, ' + DFD.fmt(data.summary.tv_2021) + ' of ' + DFD.fmt(data.summary.titles_2021) + ')'],
+      ['Median movie length', data.summary.median_movie_minutes + ' minutes'],
+      ['TV shows with one season', data.summary.tv_one_season_share_pct + '% (' + DFD.fmt(data.summary.tv_one_season_titles) + ')']
+    ]);
+    DFD.panelAppend(detail, 'TV share by country (top 10 by titles)', data.summary.top_primary_countries.map(function (c) {
+      return [c.country, c.tv_share_pct + '% TV · ' + DFD.fmt(c.tv_shows) + ' of ' + DFD.fmt(c.titles)];
+    }));
+    DFD.note(detail, data.basis);
+  }
+
+  fetch('data.json').then(function (response) {
+    if (!response.ok) throw new Error('Data unavailable');
+    return response.json();
+  }).then(function (data) {
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+
+    function draw() {
+      DFD.line(main, data.summary.by_release_year_2008_2021.map(function (r) {
+        return { x: r.release_year, y: r.tv_share_pct };
+      }), { unit: '%', digits: 1 });
+    }
+
+    function syncSelects(yearValue, countryValue, genreValue) {
+      yearSel.set(yearValue);
+      countrySel.set(countryValue);
+      genreSel.set(genreValue);
+    }
+
+    function pickYear(r) {
+      showYear(detail, data, r);
+      syncSelects(String(r.release_year), '', '');
+    }
+
+    function pickCountry(c) {
+      showCountry(detail, data, c);
+      syncSelects('', c.country, '');
+    }
+
+    function pickGenre(g) {
+      showGenre(detail, data, g);
+      syncSelects('', '', g.primary_genre);
+    }
+
+    var yearSel = DFD.select(controls, 'Release year:', [{ value: '', text: 'Choose a year…' }].concat(
+      data.by_release_year.map(function (r) { return { value: String(r.release_year), text: yearLabel(r) }; })
+    ), function (value) {
+      if (!value) return;
+      var found = findYear(data, Number(value));
+      if (found) pickYear(found);
+    }, 'dfd-year');
+    var countrySel = DFD.select(controls, 'Country:', [{ value: '', text: 'Choose a country…' }].concat(
+      data.by_primary_country_top10.map(function (c) {
+        return { value: c.country, text: c.country + ' — ' + c.tv_share_pct + '% TV (' + DFD.fmt(c.titles) + ' titles)' };
+      })
+    ), function (value) {
+      if (!value) return;
+      var found = findBy(data.by_primary_country_top10, 'country', value);
+      if (found) pickCountry(found);
+    }, 'dfd-country');
+    var genreSel = DFD.select(controls, 'Genre:', [{ value: '', text: 'Choose a genre…' }].concat(
+      data.by_primary_genre_min50.map(function (g) {
+        return { value: g.primary_genre, text: g.primary_genre + ' — ' + DFD.fmt(g.titles) + ' titles' };
+      })
+    ), function (value) {
+      if (!value) return;
+      var found = findBy(data.by_primary_genre_min50, 'primary_genre', value);
+      if (found) pickGenre(found);
+    }, 'dfd-genre');
+    DFD.reset(controls, 'Show the summary', function () {
+      showDefault(detail, data);
+      syncSelects('', '', '');
+    });
+    showDefault(detail, data);
+    draw();
+    document.getElementById('dfd-poster').hidden = true;
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>
