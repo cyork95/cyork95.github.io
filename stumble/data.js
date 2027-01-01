@@ -59,7 +59,7 @@
   /* Themes: tag-driven views over the existing decks. A card belongs to a
      theme when ANY of its `g` tags is in the theme's tag set. No cards,
      decks, or tags live here — themes are views, not content. Counts below
-     were true on Dec 28, 2026 (64/4, 78/3, 58/7, 83/5, 43/2, 41/2, 62/2,
+     were true on Jan 1, 2027 (64/4, 84/3, 60/7, 85/5, 45/3, 41/2, 63/2,
      40/2); the pages hardcode their numbers like the hub's
      noscript list does, so recount when the decks grow. */
   var THEMES = [
@@ -485,7 +485,12 @@
       { id: 'a-monalisa', t: 'The Mona Lisa, pixel by pixel', b: 'The ultra-high C2RMF scan on Commons. Zoom into every crack of that smile.', u: 'https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg', g: ['archive', 'history'] },
       { id: 'a-bootprint', t: 'One small footprint, huge scan', b: 'Aldrin\u2019s bootprint in lunar dust, straight from NASA\u2019s own image library.', u: 'https://science.nasa.gov/resource/apollo-11-bootprint', g: ['archive', 'space'] },
       { id: 'a-nighthawks', t: 'Nighthawks after midnight', b: 'Hopper\u2019s lonely diner in the Art Institute\u2019s collection. Pull up a stool.', u: 'https://www.artic.edu/artworks/111628/nighthawks', g: ['archive', 'history'] },
-      { id: 'a-nightwatch', t: 'Rembrandt\u2019s Night Watch up close', b: 'Twelve feet of civic guardsmen, gigapixel sharp, courtesy of the Rijksmuseum.', u: 'https://www.rijksmuseum.nl/en/collection/object/The-Night-Watch-Militia-Company-of-District-II-under-the-Command-of-Captain-Frans-Banninck-Cocq--3137deb45cd7765f9a76084a16c99544', g: ['archive', 'history'] }
+      { id: 'a-nightwatch', t: 'Rembrandt\u2019s Night Watch up close', b: 'Twelve feet of civic guardsmen, gigapixel sharp, courtesy of the Rijksmuseum.', u: 'https://www.rijksmuseum.nl/en/collection/object/The-Night-Watch-Militia-Company-of-District-II-under-the-Command-of-Captain-Frans-Banninck-Cocq--3137deb45cd7765f9a76084a16c99544', g: ['archive', 'history'] },
+      { id: 'a-mobydick', t: 'Moby Dick, the whole whale', b: 'Call me Ishmael; the whole whale, free.', u: 'https://www.gutenberg.org/ebooks/2701', g: ['archive', 'books'] },
+      { id: 'a-dracula', t: 'Dracula, in letters and diaries', b: 'Stoker\u2019s original, told entirely in letters and diary entries.', u: 'https://www.gutenberg.org/ebooks/345', g: ['archive', 'books'] },
+      { id: 'a-pridegut', t: 'Pride and Prejudice (Project Gutenberg)', b: 'Austen\u2019s most-loved novel, public domain and ready.', u: 'https://www.gutenberg.org/ebooks/1342', g: ['archive', 'books'] },
+      { id: 'a-timemachine', t: 'The Time Machine, 1895 and still strange', b: 'Wells invents time travel in 1895 and it\u2019s still short and strange.', u: 'https://www.gutenberg.org/ebooks/35', g: ['archive', 'books'] },
+      { id: 'a-notld', t: 'Night of the Living Dead (1968)', b: 'Romero\u2019s original, public domain \u2014 the HD trailer on the Archive.', u: 'https://archive.org/details/night-of-the-living-dead-hd-1080p', g: ['archive', 'film'] }
     ],
     taste: [
       { id: 't-sandwich', t: 'The sandwich, an earl\u2019s wager', b: 'Gambling, cold beef, and bread: the 18th-century origin story.', u: 'https://en.wikipedia.org/wiki/Sandwich', g: ['food', 'history'] },
@@ -522,7 +527,10 @@
       { id: 't-oldfashioned', t: 'The Old Fashioned, first principles', b: 'Whiskey, sugar, bitters. The cocktail before cocktails had a name.', u: 'https://www.thecocktaildb.com/drink/11001', g: ['food'] },
       { id: 't-negroni', t: 'The Negroni, bitter balance', b: 'Gin, Campari, vermouth in thirds. Count Campari\u2019s revenge.', u: 'https://www.thecocktaildb.com/drink/11003', g: ['food'] },
       { id: 't-martini', t: 'The Martini, stirred not shaken', b: 'Gin and vermouth, ratios debated since the gold rush.', u: 'https://www.thecocktaildb.com/drink/11728', g: ['food'] },
-      { id: 't-espresso', t: 'Espresso Martini, dessert in a glass', b: 'Vodka, espresso, coffee liqueur. The 1980s called, they want it back.', u: 'https://www.thecocktaildb.com/drink/17212', g: ['food'] }
+      { id: 't-espresso', t: 'Espresso Martini, dessert in a glass', b: 'Vodka, espresso, coffee liqueur. The 1980s called, they want it back.', u: 'https://www.thecocktaildb.com/drink/17212', g: ['food'] },
+      { id: 't-okonomiyaki', t: 'Okonomiyaki, the savoury pancake', b: 'Japan\u2019s cabbage-and-batter griddle cake, built to be customized.', u: 'https://en.wikipedia.org/wiki/Okonomiyaki', g: ['food', 'history'] },
+      { id: 't-ceviche', t: 'Ceviche, cured by citrus', b: 'Raw fish \u2018cooked\u2019 in lime juice; Peru\u2019s national dish.', u: 'https://en.wikipedia.org/wiki/Ceviche', g: ['food', 'history'] },
+      { id: 't-shakshuka', t: 'Shakshuka, eggs in fire', b: 'Eggs poached in spiced tomato sauce; breakfast you can actually make from this page.', u: 'https://www.bbcgoodfood.com/recipes/shakshuka', g: ['food'] }
     ],
     cosmos: [
       { id: 'c-voyager1', t: 'Voyager 1, still phoning home', b: 'Launched 1977, now in interstellar space, running on watts and stubbornness.', u: 'https://en.wikipedia.org/wiki/Voyager_1', g: ['space', 'history'] },
@@ -559,7 +567,9 @@
       { id: 'c-seti', t: 'SETI listens anyway', b: 'Decades of dishes aimed at the quiet. The search, explained by the searchers.', u: 'https://www.seti.org/', g: ['space', 'science'] },
       { id: 'c-uyscuti', t: 'UY Scuti, absurdly large', b: 'A star so big light takes hours to cross it. Briefly the record holder.', u: 'https://en.wikipedia.org/wiki/UY_Scuti', g: ['space', 'science'] },
       { id: 'c-jades', t: 'JADES-GS-z14-0, dawn light', b: 'Webb\u2019s farthest galaxy: shining less than 300 million years after the bang.', u: 'https://en.wikipedia.org/wiki/JADES-GS-z14-0', g: ['space', 'science'] },
-      { id: 'c-redspot', t: 'The Great Red Spot\u2019s centuries', b: 'A storm wider than Earth, raging for at least 190 years.', u: 'https://en.wikipedia.org/wiki/Great_Red_Spot', g: ['space', 'science'] }
+      { id: 'c-redspot', t: 'The Great Red Spot\u2019s centuries', b: 'A storm wider than Earth, raging for at least 190 years.', u: 'https://en.wikipedia.org/wiki/Great_Red_Spot', g: ['space', 'science'] },
+      { id: 'c-pillars', t: 'Pillars of Creation, Hubble\u2019s famous portrait', b: 'The Eagle Nebula\u2019s star-forming columns, Hubble\u2019s most famous portrait.', u: 'https://en.wikipedia.org/wiki/Pillars_of_Creation', g: ['space', 'science'] },
+      { id: 'c-oumuamua', t: '\u2018Oumuamua, visitor from another star', b: 'The cigar-shaped object that fell through our system from another star in 2017.', u: 'https://en.wikipedia.org/wiki/%CA%BBOumuamua', g: ['space', 'science'] }
     ],
     words: [
       { id: 'w-ozymandias', t: 'Ozymandias, king of kings', b: 'Shelley\u2019s sonnet on empire: two legs of stone in the desert.', u: 'https://poets.org/poem/ozymandias', g: ['words', 'books'] },
@@ -596,7 +606,9 @@
       { id: 'w-petrichor', t: 'Petrichor, rain on dry earth', b: 'Named in 1964 for the scent of first rain. Chemists bottled it.', u: 'https://en.wiktionary.org/wiki/petrichor', g: ['words'] },
       { id: 'w-limerence', t: 'Limerence, love\u2019s first static', b: 'Psychologist Dorothy Tennov\u2019s term for involuntary infatuation.', u: 'https://en.wiktionary.org/wiki/limerence', g: ['words'] },
       { id: 'w-borbo', t: 'Borborygmus, the stomach\u2019s speech', b: 'The official name for a rumbling tummy. Say it with pride.', u: 'https://en.wiktionary.org/wiki/borborygmus', g: ['words'] },
-      { id: 'w-snolly', t: 'Snollygoster, the shrewd scoundrel', b: 'American political slang for the unprincipled operator. Still useful.', u: 'https://en.wiktionary.org/wiki/snollygoster', g: ['words'] }
+      { id: 'w-snolly', t: 'Snollygoster, the shrewd scoundrel', b: 'American political slang for the unprincipled operator. Still useful.', u: 'https://en.wiktionary.org/wiki/snollygoster', g: ['words'] },
+      { id: 'w-hope', t: 'Hope is the thing with feathers', b: 'Dickinson\u2019s small bird that never stops singing.', u: 'https://poets.org/poem/hope-thing-feathers-254', g: ['words', 'books'] },
+      { id: 'w-tyger', t: 'The Tyger, burning bright', b: 'Blake\u2019s burning-bright question: what hand made this?', u: 'https://poets.org/poem/tyger', g: ['words', 'books'] }
     ]
   };
 
