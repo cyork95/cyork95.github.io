@@ -1,0 +1,1245 @@
+{
+  "basis": "All 8,807 rows in netflix_titles.csv as downloaded (catalogue snapshot, titles added to Netflix up to 25 September 2021; dataset version 5, updated 2021-09-27). No rows excluded. release_year is the title's original release year, not the year Netflix added it, so the trend describes the catalogue Netflix had assembled, not worldwide production. 2021 is a partial release year in this snapshot. Primary country is the first country listed in the country field (833 titles have no country listed and are excluded from country breakdowns only). Primary genre is the first entry in listed_in. TV share for a year = TV Show titles divided by all titles with that release_year.",
+  "summary": {
+    "titles_total": 8807,
+    "movies": 6131,
+    "tv_shows": 2676,
+    "movie_share_pct": 69.6,
+    "tv_share_pct_overall": 30.4,
+    "release_year_min": 1925,
+    "release_year_max": 2021,
+    "tv_share_2008_pct": 16.9,
+    "tv_share_2015_pct": 28.9,
+    "tv_share_2019_pct": 38.5,
+    "tv_share_2020_pct": 45.8,
+    "tv_share_2021_pct": 53.2,
+    "titles_2021": 592,
+    "movies_2021": 277,
+    "tv_2021": 315,
+    "first_tv_majority_release_year": 2021,
+    "median_movie_minutes": 98.0,
+    "tv_one_season_share_pct": 67.0,
+    "tv_one_season_titles": 1793,
+    "titles_with_primary_country": 7974,
+    "titles_without_country": 833,
+    "distinct_primary_countries": 85,
+    "us_titles": 3211,
+    "us_share_of_country_known_pct": 40.3,
+    "india_titles": 1008,
+    "by_release_year_2008_2021": [
+      {
+        "release_year": 2008,
+        "titles": 136,
+        "movies": 113,
+        "tv_shows": 23,
+        "tv_share_pct": 16.9
+      },
+      {
+        "release_year": 2009,
+        "titles": 152,
+        "movies": 118,
+        "tv_shows": 34,
+        "tv_share_pct": 22.4
+      },
+      {
+        "release_year": 2010,
+        "titles": 194,
+        "movies": 154,
+        "tv_shows": 40,
+        "tv_share_pct": 20.6
+      },
+      {
+        "release_year": 2011,
+        "titles": 185,
+        "movies": 145,
+        "tv_shows": 40,
+        "tv_share_pct": 21.6
+      },
+      {
+        "release_year": 2012,
+        "titles": 237,
+        "movies": 173,
+        "tv_shows": 64,
+        "tv_share_pct": 27.0
+      },
+      {
+        "release_year": 2013,
+        "titles": 288,
+        "movies": 225,
+        "tv_shows": 63,
+        "tv_share_pct": 21.9
+      },
+      {
+        "release_year": 2014,
+        "titles": 352,
+        "movies": 264,
+        "tv_shows": 88,
+        "tv_share_pct": 25.0
+      },
+      {
+        "release_year": 2015,
+        "titles": 560,
+        "movies": 398,
+        "tv_shows": 162,
+        "tv_share_pct": 28.9
+      },
+      {
+        "release_year": 2016,
+        "titles": 902,
+        "movies": 658,
+        "tv_shows": 244,
+        "tv_share_pct": 27.1
+      },
+      {
+        "release_year": 2017,
+        "titles": 1032,
+        "movies": 767,
+        "tv_shows": 265,
+        "tv_share_pct": 25.7
+      },
+      {
+        "release_year": 2018,
+        "titles": 1147,
+        "movies": 767,
+        "tv_shows": 380,
+        "tv_share_pct": 33.1
+      },
+      {
+        "release_year": 2019,
+        "titles": 1030,
+        "movies": 633,
+        "tv_shows": 397,
+        "tv_share_pct": 38.5
+      },
+      {
+        "release_year": 2020,
+        "titles": 953,
+        "movies": 517,
+        "tv_shows": 436,
+        "tv_share_pct": 45.8
+      },
+      {
+        "release_year": 2021,
+        "titles": 592,
+        "movies": 277,
+        "tv_shows": 315,
+        "tv_share_pct": 53.2
+      }
+    ],
+    "top_primary_countries": [
+      {
+        "country": "United States",
+        "titles": 3211,
+        "movies": 2364,
+        "tv_shows": 847,
+        "tv_share_pct": 26.4
+      },
+      {
+        "country": "India",
+        "titles": 1008,
+        "movies": 927,
+        "tv_shows": 81,
+        "tv_share_pct": 8.0
+      },
+      {
+        "country": "United Kingdom",
+        "titles": 628,
+        "movies": 382,
+        "tv_shows": 246,
+        "tv_share_pct": 39.2
+      },
+      {
+        "country": "Canada",
+        "titles": 271,
+        "movies": 187,
+        "tv_shows": 84,
+        "tv_share_pct": 31.0
+      },
+      {
+        "country": "Japan",
+        "titles": 259,
+        "movies": 85,
+        "tv_shows": 174,
+        "tv_share_pct": 67.2
+      },
+      {
+        "country": "France",
+        "titles": 212,
+        "movies": 148,
+        "tv_shows": 64,
+        "tv_share_pct": 30.2
+      },
+      {
+        "country": "South Korea",
+        "titles": 211,
+        "movies": 47,
+        "tv_shows": 164,
+        "tv_share_pct": 77.7
+      },
+      {
+        "country": "Spain",
+        "titles": 181,
+        "movies": 129,
+        "tv_shows": 52,
+        "tv_share_pct": 28.7
+      },
+      {
+        "country": "Mexico",
+        "titles": 134,
+        "movies": 86,
+        "tv_shows": 48,
+        "tv_share_pct": 35.8
+      },
+      {
+        "country": "Australia",
+        "titles": 117,
+        "movies": 61,
+        "tv_shows": 56,
+        "tv_share_pct": 47.9
+      }
+    ]
+  },
+  "by_release_year": [
+    {
+      "release_year": 2008,
+      "titles": 136,
+      "movies": 113,
+      "tv_shows": 23,
+      "tv_share_pct": 16.9
+    },
+    {
+      "release_year": 2009,
+      "titles": 152,
+      "movies": 118,
+      "tv_shows": 34,
+      "tv_share_pct": 22.4
+    },
+    {
+      "release_year": 2010,
+      "titles": 194,
+      "movies": 154,
+      "tv_shows": 40,
+      "tv_share_pct": 20.6
+    },
+    {
+      "release_year": 2011,
+      "titles": 185,
+      "movies": 145,
+      "tv_shows": 40,
+      "tv_share_pct": 21.6
+    },
+    {
+      "release_year": 2012,
+      "titles": 237,
+      "movies": 173,
+      "tv_shows": 64,
+      "tv_share_pct": 27.0
+    },
+    {
+      "release_year": 2013,
+      "titles": 288,
+      "movies": 225,
+      "tv_shows": 63,
+      "tv_share_pct": 21.9
+    },
+    {
+      "release_year": 2014,
+      "titles": 352,
+      "movies": 264,
+      "tv_shows": 88,
+      "tv_share_pct": 25.0
+    },
+    {
+      "release_year": 2015,
+      "titles": 560,
+      "movies": 398,
+      "tv_shows": 162,
+      "tv_share_pct": 28.9
+    },
+    {
+      "release_year": 2016,
+      "titles": 902,
+      "movies": 658,
+      "tv_shows": 244,
+      "tv_share_pct": 27.1
+    },
+    {
+      "release_year": 2017,
+      "titles": 1032,
+      "movies": 767,
+      "tv_shows": 265,
+      "tv_share_pct": 25.7
+    },
+    {
+      "release_year": 2018,
+      "titles": 1147,
+      "movies": 767,
+      "tv_shows": 380,
+      "tv_share_pct": 33.1
+    },
+    {
+      "release_year": 2019,
+      "titles": 1030,
+      "movies": 633,
+      "tv_shows": 397,
+      "tv_share_pct": 38.5
+    },
+    {
+      "release_year": 2020,
+      "titles": 953,
+      "movies": 517,
+      "tv_shows": 436,
+      "tv_share_pct": 45.8
+    },
+    {
+      "release_year": 2021,
+      "titles": 592,
+      "movies": 277,
+      "tv_shows": 315,
+      "tv_share_pct": 53.2
+    }
+  ],
+  "by_primary_country_top10": [
+    {
+      "country": "United States",
+      "titles": 3211,
+      "movies": 2364,
+      "tv_shows": 847,
+      "tv_share_pct": 26.4
+    },
+    {
+      "country": "India",
+      "titles": 1008,
+      "movies": 927,
+      "tv_shows": 81,
+      "tv_share_pct": 8.0
+    },
+    {
+      "country": "United Kingdom",
+      "titles": 628,
+      "movies": 382,
+      "tv_shows": 246,
+      "tv_share_pct": 39.2
+    },
+    {
+      "country": "Canada",
+      "titles": 271,
+      "movies": 187,
+      "tv_shows": 84,
+      "tv_share_pct": 31.0
+    },
+    {
+      "country": "Japan",
+      "titles": 259,
+      "movies": 85,
+      "tv_shows": 174,
+      "tv_share_pct": 67.2
+    },
+    {
+      "country": "France",
+      "titles": 212,
+      "movies": 148,
+      "tv_shows": 64,
+      "tv_share_pct": 30.2
+    },
+    {
+      "country": "South Korea",
+      "titles": 211,
+      "movies": 47,
+      "tv_shows": 164,
+      "tv_share_pct": 77.7
+    },
+    {
+      "country": "Spain",
+      "titles": 181,
+      "movies": 129,
+      "tv_shows": 52,
+      "tv_share_pct": 28.7
+    },
+    {
+      "country": "Mexico",
+      "titles": 134,
+      "movies": 86,
+      "tv_shows": 48,
+      "tv_share_pct": 35.8
+    },
+    {
+      "country": "Australia",
+      "titles": 117,
+      "movies": 61,
+      "tv_shows": 56,
+      "tv_share_pct": 47.9
+    }
+  ],
+  "by_primary_country_all": [
+    {
+      "country": "United States",
+      "titles": 3211,
+      "movies": 2364,
+      "tv_shows": 847,
+      "tv_share_pct": 26.4
+    },
+    {
+      "country": "India",
+      "titles": 1008,
+      "movies": 927,
+      "tv_shows": 81,
+      "tv_share_pct": 8.0
+    },
+    {
+      "country": "United Kingdom",
+      "titles": 628,
+      "movies": 382,
+      "tv_shows": 246,
+      "tv_share_pct": 39.2
+    },
+    {
+      "country": "Canada",
+      "titles": 271,
+      "movies": 187,
+      "tv_shows": 84,
+      "tv_share_pct": 31.0
+    },
+    {
+      "country": "Japan",
+      "titles": 259,
+      "movies": 85,
+      "tv_shows": 174,
+      "tv_share_pct": 67.2
+    },
+    {
+      "country": "France",
+      "titles": 212,
+      "movies": 148,
+      "tv_shows": 64,
+      "tv_share_pct": 30.2
+    },
+    {
+      "country": "South Korea",
+      "titles": 211,
+      "movies": 47,
+      "tv_shows": 164,
+      "tv_share_pct": 77.7
+    },
+    {
+      "country": "Spain",
+      "titles": 181,
+      "movies": 129,
+      "tv_shows": 52,
+      "tv_share_pct": 28.7
+    },
+    {
+      "country": "Mexico",
+      "titles": 134,
+      "movies": 86,
+      "tv_shows": 48,
+      "tv_share_pct": 35.8
+    },
+    {
+      "country": "Australia",
+      "titles": 117,
+      "movies": 61,
+      "tv_shows": 56,
+      "tv_share_pct": 47.9
+    },
+    {
+      "country": "Egypt",
+      "titles": 112,
+      "movies": 98,
+      "tv_shows": 14,
+      "tv_share_pct": 12.5
+    },
+    {
+      "country": "Turkey",
+      "titles": 111,
+      "movies": 81,
+      "tv_shows": 30,
+      "tv_share_pct": 27.0
+    },
+    {
+      "country": "Germany",
+      "titles": 103,
+      "movies": 78,
+      "tv_shows": 25,
+      "tv_share_pct": 24.3
+    },
+    {
+      "country": "China",
+      "titles": 100,
+      "movies": 59,
+      "tv_shows": 41,
+      "tv_share_pct": 41.0
+    },
+    {
+      "country": "Nigeria",
+      "titles": 96,
+      "movies": 87,
+      "tv_shows": 9,
+      "tv_share_pct": 9.4
+    },
+    {
+      "country": "Indonesia",
+      "titles": 85,
+      "movies": 83,
+      "tv_shows": 2,
+      "tv_share_pct": 2.4
+    },
+    {
+      "country": "Taiwan",
+      "titles": 85,
+      "movies": 15,
+      "tv_shows": 70,
+      "tv_share_pct": 82.4
+    },
+    {
+      "country": "Brazil",
+      "titles": 84,
+      "movies": 56,
+      "tv_shows": 28,
+      "tv_share_pct": 33.3
+    },
+    {
+      "country": "Philippines",
+      "titles": 80,
+      "movies": 77,
+      "tv_shows": 3,
+      "tv_share_pct": 3.8
+    },
+    {
+      "country": "Hong Kong",
+      "titles": 79,
+      "movies": 76,
+      "tv_shows": 3,
+      "tv_share_pct": 3.8
+    },
+    {
+      "country": "Argentina",
+      "titles": 76,
+      "movies": 56,
+      "tv_shows": 20,
+      "tv_share_pct": 26.3
+    },
+    {
+      "country": "Italy",
+      "titles": 67,
+      "movies": 48,
+      "tv_shows": 19,
+      "tv_share_pct": 28.4
+    },
+    {
+      "country": "Thailand",
+      "titles": 65,
+      "movies": 41,
+      "tv_shows": 24,
+      "tv_share_pct": 36.9
+    },
+    {
+      "country": "South Africa",
+      "titles": 41,
+      "movies": 35,
+      "tv_shows": 6,
+      "tv_share_pct": 14.6
+    },
+    {
+      "country": "Colombia",
+      "titles": 40,
+      "movies": 15,
+      "tv_shows": 25,
+      "tv_share_pct": 62.5
+    },
+    {
+      "country": "Denmark",
+      "titles": 30,
+      "movies": 19,
+      "tv_shows": 11,
+      "tv_share_pct": 36.7
+    },
+    {
+      "country": "Poland",
+      "titles": 30,
+      "movies": 22,
+      "tv_shows": 8,
+      "tv_share_pct": 26.7
+    },
+    {
+      "country": "Ireland",
+      "titles": 28,
+      "movies": 22,
+      "tv_shows": 6,
+      "tv_share_pct": 21.4
+    },
+    {
+      "country": "Netherlands",
+      "titles": 28,
+      "movies": 23,
+      "tv_shows": 5,
+      "tv_share_pct": 17.9
+    },
+    {
+      "country": "Singapore",
+      "titles": 28,
+      "movies": 10,
+      "tv_shows": 18,
+      "tv_share_pct": 64.3
+    },
+    {
+      "country": "Lebanon",
+      "titles": 24,
+      "movies": 18,
+      "tv_shows": 6,
+      "tv_share_pct": 25.0
+    },
+    {
+      "country": "Malaysia",
+      "titles": 23,
+      "movies": 16,
+      "tv_shows": 7,
+      "tv_share_pct": 30.4
+    },
+    {
+      "country": "Chile",
+      "titles": 22,
+      "movies": 18,
+      "tv_shows": 4,
+      "tv_share_pct": 18.2
+    },
+    {
+      "country": "Israel",
+      "titles": 22,
+      "movies": 12,
+      "tv_shows": 10,
+      "tv_share_pct": 45.5
+    },
+    {
+      "country": "Pakistan",
+      "titles": 22,
+      "movies": 18,
+      "tv_shows": 4,
+      "tv_share_pct": 18.2
+    },
+    {
+      "country": "Norway",
+      "titles": 21,
+      "movies": 12,
+      "tv_shows": 9,
+      "tv_share_pct": 42.9
+    },
+    {
+      "country": "United Arab Emirates",
+      "titles": 21,
+      "movies": 20,
+      "tv_shows": 1,
+      "tv_share_pct": 4.8
+    },
+    {
+      "country": "Russia",
+      "titles": 19,
+      "movies": 5,
+      "tv_shows": 14,
+      "tv_share_pct": 73.7
+    },
+    {
+      "country": "Sweden",
+      "titles": 19,
+      "movies": 11,
+      "tv_shows": 8,
+      "tv_share_pct": 42.1
+    },
+    {
+      "country": "Belgium",
+      "titles": 18,
+      "movies": 9,
+      "tv_shows": 9,
+      "tv_share_pct": 50.0
+    },
+    {
+      "country": "New Zealand",
+      "titles": 17,
+      "movies": 15,
+      "tv_shows": 2,
+      "tv_share_pct": 11.8
+    },
+    {
+      "country": "Saudi Arabia",
+      "titles": 11,
+      "movies": 7,
+      "tv_shows": 4,
+      "tv_share_pct": 36.4
+    },
+    {
+      "country": "Romania",
+      "titles": 10,
+      "movies": 10,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Austria",
+      "titles": 9,
+      "movies": 8,
+      "tv_shows": 1,
+      "tv_share_pct": 11.1
+    },
+    {
+      "country": "Uruguay",
+      "titles": 9,
+      "movies": 8,
+      "tv_shows": 1,
+      "tv_share_pct": 11.1
+    },
+    {
+      "country": "Switzerland",
+      "titles": 8,
+      "movies": 7,
+      "tv_shows": 1,
+      "tv_share_pct": 12.5
+    },
+    {
+      "country": "Kuwait",
+      "titles": 7,
+      "movies": 5,
+      "tv_shows": 2,
+      "tv_share_pct": 28.6
+    },
+    {
+      "country": "Vietnam",
+      "titles": 7,
+      "movies": 7,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Czech Republic",
+      "titles": 6,
+      "movies": 5,
+      "tv_shows": 1,
+      "tv_share_pct": 16.7
+    },
+    {
+      "country": "Finland",
+      "titles": 6,
+      "movies": 3,
+      "tv_shows": 3,
+      "tv_share_pct": 50.0
+    },
+    {
+      "country": "Iceland",
+      "titles": 6,
+      "movies": 3,
+      "tv_shows": 3,
+      "tv_share_pct": 50.0
+    },
+    {
+      "country": "Peru",
+      "titles": 6,
+      "movies": 6,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Bulgaria",
+      "titles": 5,
+      "movies": 5,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Hungary",
+      "titles": 5,
+      "movies": 5,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Ghana",
+      "titles": 4,
+      "movies": 4,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Kenya",
+      "titles": 4,
+      "movies": 4,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Portugal",
+      "titles": 4,
+      "movies": 4,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Bangladesh",
+      "titles": 3,
+      "movies": 3,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Serbia",
+      "titles": 3,
+      "movies": 3,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Cambodia",
+      "titles": 2,
+      "movies": 2,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Croatia",
+      "titles": 2,
+      "movies": 1,
+      "tv_shows": 1,
+      "tv_share_pct": 50.0
+    },
+    {
+      "country": "Georgia",
+      "titles": 2,
+      "movies": 2,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Jordan",
+      "titles": 2,
+      "movies": 0,
+      "tv_shows": 2,
+      "tv_share_pct": 100.0
+    },
+    {
+      "country": "Mauritius",
+      "titles": 2,
+      "movies": 1,
+      "tv_shows": 1,
+      "tv_share_pct": 50.0
+    },
+    {
+      "country": "Ukraine",
+      "titles": 2,
+      "movies": 0,
+      "tv_shows": 2,
+      "tv_share_pct": 100.0
+    },
+    {
+      "country": "Venezuela",
+      "titles": 2,
+      "movies": 2,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Belarus",
+      "titles": 1,
+      "movies": 0,
+      "tv_shows": 1,
+      "tv_share_pct": 100.0
+    },
+    {
+      "country": "Cameroon",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Cyprus",
+      "titles": 1,
+      "movies": 0,
+      "tv_shows": 1,
+      "tv_share_pct": 100.0
+    },
+    {
+      "country": "Greece",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Guatemala",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Iran",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Jamaica",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Luxembourg",
+      "titles": 1,
+      "movies": 0,
+      "tv_shows": 1,
+      "tv_share_pct": 100.0
+    },
+    {
+      "country": "Mozambique",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Namibia",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Paraguay",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Puerto Rico",
+      "titles": 1,
+      "movies": 0,
+      "tv_shows": 1,
+      "tv_share_pct": 100.0
+    },
+    {
+      "country": "Senegal",
+      "titles": 1,
+      "movies": 0,
+      "tv_shows": 1,
+      "tv_share_pct": 100.0
+    },
+    {
+      "country": "Slovenia",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Somalia",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Soviet Union",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Syria",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "West Germany",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "country": "Zimbabwe",
+      "titles": 1,
+      "movies": 1,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    }
+  ],
+  "by_primary_genre_min50": [
+    {
+      "primary_genre": "Dramas",
+      "titles": 1600,
+      "movies": 1600,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "primary_genre": "Comedies",
+      "titles": 1210,
+      "movies": 1210,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "primary_genre": "Action & Adventure",
+      "titles": 859,
+      "movies": 859,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "primary_genre": "Documentaries",
+      "titles": 829,
+      "movies": 829,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "primary_genre": "International TV Shows",
+      "titles": 774,
+      "movies": 0,
+      "tv_shows": 774,
+      "tv_share_pct": 100.0
+    },
+    {
+      "primary_genre": "Children & Family Movies",
+      "titles": 605,
+      "movies": 605,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "primary_genre": "Crime TV Shows",
+      "titles": 399,
+      "movies": 0,
+      "tv_shows": 399,
+      "tv_share_pct": 100.0
+    },
+    {
+      "primary_genre": "Kids' TV",
+      "titles": 388,
+      "movies": 0,
+      "tv_shows": 388,
+      "tv_share_pct": 100.0
+    },
+    {
+      "primary_genre": "Stand-Up Comedy",
+      "titles": 334,
+      "movies": 334,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "primary_genre": "Horror Movies",
+      "titles": 275,
+      "movies": 275,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "primary_genre": "British TV Shows",
+      "titles": 253,
+      "movies": 0,
+      "tv_shows": 253,
+      "tv_share_pct": 100.0
+    },
+    {
+      "primary_genre": "Docuseries",
+      "titles": 221,
+      "movies": 0,
+      "tv_shows": 221,
+      "tv_share_pct": 100.0
+    },
+    {
+      "primary_genre": "Anime Series",
+      "titles": 176,
+      "movies": 0,
+      "tv_shows": 176,
+      "tv_share_pct": 100.0
+    },
+    {
+      "primary_genre": "International Movies",
+      "titles": 128,
+      "movies": 128,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "primary_genre": "Reality TV",
+      "titles": 120,
+      "movies": 0,
+      "tv_shows": 120,
+      "tv_share_pct": 100.0
+    },
+    {
+      "primary_genre": "TV Comedies",
+      "titles": 120,
+      "movies": 0,
+      "tv_shows": 120,
+      "tv_share_pct": 100.0
+    },
+    {
+      "primary_genre": "Classic Movies",
+      "titles": 80,
+      "movies": 80,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "primary_genre": "TV Dramas",
+      "titles": 67,
+      "movies": 0,
+      "tv_shows": 67,
+      "tv_share_pct": 100.0
+    },
+    {
+      "primary_genre": "Thrillers",
+      "titles": 65,
+      "movies": 65,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    },
+    {
+      "primary_genre": "Movies",
+      "titles": 57,
+      "movies": 57,
+      "tv_shows": 0,
+      "tv_share_pct": 0.0
+    }
+  ],
+  "by_type_and_rating": [
+    {
+      "type": "Movie",
+      "rating": "TV-MA",
+      "titles": 2062
+    },
+    {
+      "type": "Movie",
+      "rating": "TV-14",
+      "titles": 1427
+    },
+    {
+      "type": "TV Show",
+      "rating": "TV-MA",
+      "titles": 1145
+    },
+    {
+      "type": "Movie",
+      "rating": "R",
+      "titles": 797
+    },
+    {
+      "type": "TV Show",
+      "rating": "TV-14",
+      "titles": 733
+    },
+    {
+      "type": "Movie",
+      "rating": "TV-PG",
+      "titles": 540
+    },
+    {
+      "type": "Movie",
+      "rating": "PG-13",
+      "titles": 490
+    },
+    {
+      "type": "TV Show",
+      "rating": "TV-PG",
+      "titles": 323
+    },
+    {
+      "type": "Movie",
+      "rating": "PG",
+      "titles": 287
+    },
+    {
+      "type": "TV Show",
+      "rating": "TV-Y7",
+      "titles": 195
+    },
+    {
+      "type": "TV Show",
+      "rating": "TV-Y",
+      "titles": 176
+    },
+    {
+      "type": "Movie",
+      "rating": "TV-Y7",
+      "titles": 139
+    },
+    {
+      "type": "Movie",
+      "rating": "TV-Y",
+      "titles": 131
+    },
+    {
+      "type": "Movie",
+      "rating": "TV-G",
+      "titles": 126
+    },
+    {
+      "type": "TV Show",
+      "rating": "TV-G",
+      "titles": 94
+    },
+    {
+      "type": "Movie",
+      "rating": "NR",
+      "titles": 75
+    },
+    {
+      "type": "Movie",
+      "rating": "G",
+      "titles": 41
+    },
+    {
+      "type": "Movie",
+      "rating": "TV-Y7-FV",
+      "titles": 5
+    },
+    {
+      "type": "TV Show",
+      "rating": "NR",
+      "titles": 5
+    },
+    {
+      "type": "Movie",
+      "rating": "NC-17",
+      "titles": 3
+    },
+    {
+      "type": "Movie",
+      "rating": "UR",
+      "titles": 3
+    },
+    {
+      "type": "TV Show",
+      "rating": "R",
+      "titles": 2
+    },
+    {
+      "type": "Movie",
+      "rating": "66 min",
+      "titles": 1
+    },
+    {
+      "type": "Movie",
+      "rating": "74 min",
+      "titles": 1
+    },
+    {
+      "type": "Movie",
+      "rating": "84 min",
+      "titles": 1
+    },
+    {
+      "type": "TV Show",
+      "rating": "TV-Y7-FV",
+      "titles": 1
+    }
+  ]
+}
