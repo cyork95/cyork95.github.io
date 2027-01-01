@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Six lanes: Conquered, The Day, Loose Ends, Off Script, Night Shift, and Just Asking. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>The Enfield Poltergeist: Neither Proven nor Closed</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=enfield-poltergeist</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=enfield-poltergeist</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>284 Green Street, Enfield, 1977–79 — Britain’s best-documented poltergeist case. Some of it was admittedly faked, none of it was proved paranormal, and a residue of witness reports was never explained.</description>
+      <category>night-shift</category>
+    </item>
+    <item>
       <title>Shared, Not Mirrored</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=shared-not-mirrored</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=shared-not-mirrored</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=temporal-ergonomics-deep-thinking-language-interfaces</guid>
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
       <description>How saccadic chronostasis and the Attentional Gate Model can be leveraged in frontend design to build engaging and low-friction interfaces for deep-thinking language models.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>Computational Mycology: Transforming Multi-Agent AI Orchestration through Decentralized Mycelial Topologies and Semantic Routing</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=computational-mycology-decentralized-mycelial-topologies-semantic-routing</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=computational-mycology-decentralized-mycelial-topologies-semantic-routing</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
-      <description>How biophysical mycelial network dynamics, Spitzenkörper growth, anastomosis, and bioelectric memory map to decentralized agentic workflows, using semantic Ant Colony Optimization (ACO) routing.</description>
       <category>conquered</category>
     </item>
   </channel>
