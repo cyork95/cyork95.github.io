@@ -1138,5 +1138,19 @@
     ],
     "section": "fun",
     "lane": "night-shift"
+  },
+  {
+    "title": "Day One of Bare Hook",
+    "slug": "day-one-of-bare-hook",
+    "date": "2027-01-01",
+    "description": "I founded a one-person game studio on December 30. On day one of the build, Bare Hook already runs end to end — because January 28 is a deadline, not a quality tier.",
+    "tags": [
+      "the-day",
+      "bare-hook",
+      "game-dev",
+      "york-develops-games"
+    ],
+    "section": "fun",
+    "lane": "day"
   }
 ]
