@@ -5,6 +5,14 @@
     <link>https://yorkdevelops.com/blog/</link>
     <description>Six lanes: Conquered, The Day, Loose Ends, Off Script, Night Shift, and Just Asking. No jargon. No hype. Just the stuff that worked.</description>
     <item>
+      <title>Day One of Bare Hook</title>
+      <link>https://yorkdevelops.com/blog/post.html?slug=day-one-of-bare-hook</link>
+      <guid>https://yorkdevelops.com/blog/post.html?slug=day-one-of-bare-hook</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <description>I founded a one-person game studio on December 30. On day one of the build, Bare Hook already runs end to end — because January 28 is a deadline, not a quality tier.</description>
+      <category>day</category>
+    </item>
+    <item>
       <title>The Enfield Poltergeist: Neither Proven nor Closed</title>
       <link>https://yorkdevelops.com/blog/post.html?slug=enfield-poltergeist</link>
       <guid>https://yorkdevelops.com/blog/post.html?slug=enfield-poltergeist</guid>
@@ -154,14 +162,6 @@
       <guid>https://yorkdevelops.com/blog/post.html?slug=forensic-accounting-rag-document-pipeline-hygiene</guid>
       <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
       <description>How corporate auditing practices, layout parsers, MinHash LSH deduplication, active reconciliation engines, and runtime validation layers ensure data hygiene in enterprise RAG pipelines.</description>
-      <category>conquered</category>
-    </item>
-    <item>
-      <title>Temporal Ergonomics in Deep-Thinking Language Interfaces: Harnessing Chronostasis and Attentional Gating for Next-Generation Frontend Systems</title>
-      <link>https://yorkdevelops.com/blog/post.html?slug=temporal-ergonomics-deep-thinking-language-interfaces</link>
-      <guid>https://yorkdevelops.com/blog/post.html?slug=temporal-ergonomics-deep-thinking-language-interfaces</guid>
-      <pubDate>Tue, 23 Jun 2026 00:00:00 +0000</pubDate>
-      <description>How saccadic chronostasis and the Attentional Gate Model can be leveraged in frontend design to build engaging and low-friction interfaces for deep-thinking language models.</description>
       <category>conquered</category>
     </item>
   </channel>
