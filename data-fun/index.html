@@ -204,6 +204,19 @@
              </article>
         -->
       <article class="card df-card">
+        <img class="df-card__img" src="charts/24-weather-year-split.png" alt="Heatmap of monthly temperature departures from normal for 10 US cities, July 2014 to June 2015: Seattle is warm in every month, Los Angeles and Phoenix run warm, and Indianapolis plunges to 11.7 degrees below normal in February 2015" width="2400" height="1350" loading="lazy">
+        <div class="df-card__body">
+          <p class="df-card__kicker">Chart 24 &middot; Weather / US Cities</p>
+          <h2 class="card__title"><a href="/data-fun/weather-year-split/">Weather Year Split</a></h2>
+          <p class="card__desc">The West ran warm all year and Indianapolis froze. Across 3,650 city-days from July 2014 to June 2015, Seattle was warmer than normal in all 12 months (+3.86&deg;F for the year, warmer on 79.7% of days, 20 record-high days), with Los Angeles (+3.08&deg;F) and Phoenix (+2.21&deg;F) behind it &mdash; while Indianapolis averaged &minus;1.83&deg;F, had zero record-high days, and averaged &minus;11.7&deg;F below normal for the whole of February 2015, the coldest city-month in the table. The Kaggle page describes twelve cities; the download contains ten city files, and every figure uses those ten.</p>
+          <details class="df-credit">
+            <summary>Dataset credit</summary>
+            <p>Credit: &quot;US Weather History&quot; by The Devastator &mdash; Kaggle: <a href="https://www.kaggle.com/datasets/thedevastator/us-weather-history-12-months-of-record-setting-t">https://www.kaggle.com/datasets/thedevastator/us-weather-history-12-months-of-record-setting-t</a> &mdash; License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Upstream source: FiveThirtyEight. Chart computed from the dataset by Butler &mdash; the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+          </details>
+          <p class="card__desc"><a href="/data-fun/weather-year-split/">Explore the data &rarr;</a></p>
+        </div>
+      </article>
+      <article class="card df-card">
         <img class="df-card__img" src="charts/23-netflix-tv-share.png" alt="Line chart of TV shows' share of Netflix titles by release year, 2008 to 2021, rising from 16.9% to 53.2% and crossing a dashed 50% line in 2021" width="2400" height="1350" loading="lazy">
         <div class="df-card__body">
           <p class="df-card__kicker">Chart 23 &middot; Movies / Streaming</p>
@@ -736,6 +749,11 @@
           <p class="df-credit-entry__head"><strong>23 &middot; Netflix Movies and TV Shows</strong> &mdash; Shivam Bansal</p>
           <p><a href="https://www.kaggle.com/datasets/shivamb/netflix-shows">Kaggle dataset page</a> &middot; <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
           <p>Upstream / original source: Netflix catalogue snapshot (titles added up to 25 September 2021; dataset v5, updated 2021-09-27) — TV share computed by original release year; 2021 is a partial release year in this snapshot</p>
+        </div>
+        <div class="df-credit-entry">
+          <p class="df-credit-entry__head"><strong>24 &middot; US Weather History</strong> &mdash; The Devastator</p>
+          <p><a href="https://www.kaggle.com/datasets/thedevastator/us-weather-history-12-months-of-record-setting-t">Kaggle dataset page</a> &middot; <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
+          <p>Upstream / original source: FiveThirtyEight &mdash; 10 city files in the download (page describes twelve), 365 days each, 1 Jul 2014&ndash;30 Jun 2015; departures computed against each file&#x27;s own average min/max for the date</p>
         </div>
         </div>
         <p>Charts 2, 4, and 6 are CC BY 4.0: attribution to the creator is given
