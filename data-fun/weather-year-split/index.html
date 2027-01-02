@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Year Split &middot; Data Fun &middot; York Develops</title>
+  <meta name="description" content="In the twelve months from July 2014 to June 2015, which US cities ran warmer than normal, which ran colder — and how big was the split?" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yorkdevelops.com/data-fun/weather-year-split/" />
+  <meta property="og:title" content="Weather Year Split &middot; Data Fun &middot; York Develops" />
+  <meta property="og:description" content="In the twelve months from July 2014 to June 2015, which US cities ran warmer than normal, which ran colder — and how big was the split?" />
+  <meta property="og:site_name" content="York Develops" />
+  <link rel="canonical" href="https://yorkdevelops.com/data-fun/weather-year-split/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../df-detail.css" />
+  <script src="/js/site-chrome.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="../df-detail.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <div class="page-header__content">
+          <p class="page-header__eyebrow">// data fun</p>
+          <h1 class="page-header__title">Weather Year Split</h1>
+        </div>
+      </div>
+    </div>
+    <div class="container dfd-detail">
+      <p class="df-intro"><strong>Question:</strong> In the twelve months from July 2014 to June 2015, which US cities ran warmer than normal, which ran colder &mdash; and how big was the split?</p>
+      <section class="dfd-chart" aria-label="Monthly departures from normal">
+        <h2>Monthly departures from normal, July 2014&ndash;June 2015</h2>
+        <p class="dfd-chart__sub">Each cell is a city&#x27;s mean daily departure for that month; cities run warmest to coldest for the year. Pick a city &mdash; or a month &mdash; below to explore.</p>
+        <div class="dfd-poster" id="dfd-poster">
+          <img src="../charts/24-weather-year-split.png" alt="Heatmap of monthly temperature departures from normal for 10 US cities, July 2014 to June 2015: Seattle is warm in every month, Los Angeles and Phoenix run warm, and Indianapolis plunges to 11.7 degrees below normal in February 2015" width="2400" height="1350" />
+        </div>
+        <div id="dfd-main"></div>
+        <div class="dfd-controls" id="dfd-controls"></div>
+        <div id="dfd-detail" aria-live="polite"></div>
+      </section>
+<section aria-label="The dataset">
+<h2>The dataset</h2>
+<p>&quot;US Weather History&quot; (Kaggle) by The Devastator, sourced from FiveThirtyEight, gives one file per city with 365 daily records (1 July 2014 &ndash; 30 June 2015): the day&#x27;s actual mean, minimum and maximum temperatures, the normal (average) minimum and maximum for that calendar date, the all-time record minimum and maximum for that date and the years they were set, and actual, normal and record precipitation. The Kaggle page describes twelve cities, but the download contains 10 city files: Charlotte (KCLT), Los Angeles (KCQT), Houston (KHOU), Indianapolis (KIND), Jacksonville (KJAX), Chicago (KMDW), New York City (KNYC), Philadelphia (KPHL), Phoenix (KPHX) and Seattle (KSEA) &mdash; 3,650 city-days in all. Temperatures are in degrees Fahrenheit.</p>
+</section>
+<section aria-label="How the chart and drilldown were computed">
+<h2>How the chart and drilldown were computed</h2>
+<p>No rows are excluded. For each day, the normal mean temperature is the midpoint of the file&#x27;s own average minimum and average maximum for that date, and the day&#x27;s departure is its actual mean temperature minus that normal. The chart is a heatmap of monthly departures: each cell is the mean of that city&#x27;s daily departures in that calendar month, with cities ordered by their full-year mean departure (Seattle warmest at the top, Indianapolis coldest at the bottom). The drilldown (<code>weather-year-split.json</code>) carries every city&#x27;s monthly departures plus its full-year summary &mdash; mean departure, share of days warmer than normal, days that tied or broke the date&#x27;s record high or record low, total vs. normal precipitation, and its hottest and coldest days.</p>
+</section>
+<section aria-label="Key findings">
+<h2>Key findings</h2>
+<ul>
+<li><strong>Seattle ran warm all year:</strong> Seattle was above normal in all 12 months, averaged +3.86&deg;F for the year, was warmer than normal on 79.7% of its days, and tied or broke its date&#x27;s record high on 20 days &mdash; with zero record-low days.</li>
+<li><strong>The West was warm, the Midwest and Northeast were not:</strong> Los Angeles (+3.08&deg;F, warm on 72.6% of days) and Phoenix (+2.21&deg;F, 12 record-high days) sit with Seattle at the warm end, while Indianapolis (&minus;1.83&deg;F), Chicago (&minus;0.46&deg;F), New York City (&minus;0.31&deg;F) and Philadelphia (&minus;0.09&deg;F) all averaged at or below normal for the year.</li>
+<li><strong>February 2015 was the cold extreme:</strong> Indianapolis averaged &minus;11.7&deg;F below normal for the whole month &mdash; the coldest city-month in the table &mdash; with New York City (&minus;11.1&deg;F), Chicago (&minus;10.4&deg;F) and Philadelphia (&minus;9.8&deg;F) close behind. Indianapolis&#x27;s single coldest departure was &minus;31.0&deg;F on 19 February 2015, and its coldest night of the year was &minus;7&deg;F on 8 January 2015.</li>
+<li><strong>Indianapolis had no record-high days at all:</strong> Indianapolis, Chicago, Houston and New York City each recorded zero days that tied or broke a record high in this year, against Seattle&#x27;s 20 and Phoenix&#x27;s 12. Indianapolis did tie or break a record low once.</li>
+<li><strong>Warmth didn&#x27;t mean wet or dry in any simple way:</strong> Houston was the wettest city (64.60 in. against a 49.77 in. normal) despite a near-normal temperature year, Los Angeles got just 8.52 in. against a 14.93 in. normal in its warm year, and Seattle&#x27;s precipitation was almost exactly normal (37.43 in. vs. 37.49 in.).</li>
+</ul>
+</section>
+<section aria-label="Limits &amp; caveats">
+<h2>Limits &amp; caveats</h2>
+<ul>
+<li><strong>One year, ten stations:</strong> this is a single twelve-month window (July 2014 &ndash; June 2015) at ten city stations, not a climate trend. A warm or cold year at one station says nothing by itself about long-term change.</li>
+<li><strong>Ten files, not twelve cities:</strong> the dataset page&#x27;s description mentions twelve cities; the downloaded archive contains ten city CSVs, and every figure here is computed from those ten only.</li>
+<li><strong>Normals are the file&#x27;s own:</strong> each day&#x27;s &quot;normal&quot; is the average minimum/maximum the dataset itself carries for that calendar date; the dataset does not state the normal period, so departures are relative to the file&#x27;s normals, not to a named NOAA 30-year normal.</li>
+<li><strong>Station, not city:</strong> each file is one station&#x27;s record (downtown Los Angeles is KCQT, Chicago is Midway KMDW, and so on), so a city&#x27;s figure is its station&#x27;s figure.</li>
+<li><strong>Record days are date records:</strong> a &quot;record-high day&quot; means the day&#x27;s maximum reached the record maximum listed for that calendar date in the file &mdash; it is not an all-time city record.</li>
+</ul>
+</section>
+<section class="dfd-credit" aria-label="Dataset credit">
+<h2>Credit</h2>
+<p>Credit: &quot;US Weather History&quot; by The Devastator &mdash; Kaggle: <a href="https://www.kaggle.com/datasets/thedevastator/us-weather-history-12-months-of-record-setting-t">https://www.kaggle.com/datasets/thedevastator/us-weather-history-12-months-of-record-setting-t</a> &mdash; License: CC0 1.0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a>). Upstream source: FiveThirtyEight. Chart computed from the dataset by Butler &mdash; the figures are aggregates calculated from the data, which changes the form of the original dataset.</p>
+</section>
+      <nav class="dfd-pagenav" aria-label="More charts">
+        <a href="/data-fun/netflix-tv-share/">&larr; Netflix TV Share</a>
+        <span></span>
+      </nav>
+      <a class="dfd-back" href="/data-fun/">&larr; Back to Data Fun</a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+<script>
+(function () {
+  'use strict';
+
+  var MONTH_LABELS = {
+    '2014-07': 'Jul 2014', '2014-08': 'Aug 2014', '2014-09': 'Sep 2014',
+    '2014-10': 'Oct 2014', '2014-11': 'Nov 2014', '2014-12': 'Dec 2014',
+    '2015-01': 'Jan 2015', '2015-02': 'Feb 2015', '2015-03': 'Mar 2015',
+    '2015-04': 'Apr 2015', '2015-05': 'May 2015', '2015-06': 'Jun 2015'
+  };
+
+  function findCity(data, name) {
+    var found = null;
+    data.by_city.forEach(function (c) { if (c.city === name) found = c; });
+    return found;
+  }
+
+  function findCityMonths(data, name) {
+    var found = null;
+    data.by_city_by_month.forEach(function (c) { if (c.city === name) found = c; });
+    return found;
+  }
+
+  function depText(v) {
+    return (v >= 0 ? '+' : '') + v.toFixed(2) + ' \u00b0F';
+  }
+
+  function showDefault(detail, main, data) {
+    var ordered = data.by_city.slice().sort(function (a, b) {
+      return b.mean_departure_f - a.mean_departure_f;
+    });
+    DFD.barH(main, ordered.map(function (c) {
+      return { label: c.city, value: c.mean_departure_f, cls: c.mean_departure_f < 0, title: c.city + ' ' + depText(c.mean_departure_f) };
+    }), { unit: '\u00b0F, year mean', onSelect: function (i) { showCity(detail, main, data, ordered[i].city); } });
+    var warm = data.summary.warmest_city_mean_departure_f;
+    var cold = data.summary.coldest_city_mean_departure_f;
+    DFD.panel(detail, '10 cities, July 2014 \u2013 June 2015', [
+      ['Warmest year', warm.city + ' ' + depText(warm.mean_departure_f) + ' (' + warm.pct_days_warmer_than_average + '% of days warmer than normal, ' + warm.record_high_days_tied_or_broken + ' record-high days)'],
+      ['Coldest year', cold.city + ' ' + depText(cold.mean_departure_f) + ' (coldest month: ' + depText(data.summary.indianapolis_february_2015_mean_departure_f) + ' in Feb 2015)'],
+      ['Coldest city-month', 'Indianapolis, Feb 2015 (' + depText(data.summary.indianapolis_february_2015_mean_departure_f) + ')'],
+      ['Coldest single departure', depText(data.summary.indianapolis_coldest_departure_f) + ' in Indianapolis on 19 Feb 2015']
+    ]);
+    DFD.note(detail, data.basis);
+  }
+
+  function showCity(detail, main, data, name) {
+    var c = findCity(data, name);
+    var m = findCityMonths(data, name);
+    if (!c || !m) return;
+    var months = data.summary.months;
+    DFD.line(main, months.map(function (mo) {
+      return { x: MONTH_LABELS[mo], y: m.monthly_mean_departure_f[mo] };
+    }), { unit: '\u00b0F', digits: 2 });
+    DFD.panel(detail, c.city + ' (' + c.station + ') \u2014 ' + depText(c.mean_departure_f) + ' for the year', [
+      ['Warmer than normal', c.pct_days_warmer_than_average + '% of days'],
+      ['Record-high days', DFD.fmt(c.record_high_days_tied_or_broken) + ' tied or broken'],
+      ['Record-low days', DFD.fmt(c.record_low_days_tied_or_broken) + ' tied or broken'],
+      ['Precipitation', c.total_precipitation_in + ' in. vs. ' + c.average_total_precipitation_in + ' in. normal'],
+      ['Hottest day', c.hottest_max_f + '\u00b0F on ' + c.hottest_date],
+      ['Coldest night', c.coldest_min_f + '\u00b0F on ' + c.coldest_date]
+    ]);
+    DFD.note(detail, data.basis);
+    syncSelects(name, '');
+  }
+
+  function showMonth(detail, main, data, mo) {
+    var table = data.summary.monthly_departures_by_city;
+    var cities = Object.keys(table).sort(function (a, b) { return table[b][data.summary.months.indexOf(mo)] - table[a][data.summary.months.indexOf(mo)]; });
+    DFD.barH(main, cities.map(function (name) {
+      var v = table[name][data.summary.months.indexOf(mo)];
+      return { label: name, value: v, cls: v < 0, title: name + ' ' + depText(v) };
+    }), { unit: '\u00b0F, ' + MONTH_LABELS[mo], onSelect: function (i) { showCity(detail, main, data, cities[i]); } });
+    var coldest = cities[cities.length - 1];
+    var warmest = cities[0];
+    DFD.panel(detail, MONTH_LABELS[mo] + ' across the 10 cities', [
+      ['Warmest', warmest + ' (' + depText(table[warmest][data.summary.months.indexOf(mo)]) + ')'],
+      ['Coldest', coldest + ' (' + depText(table[coldest][data.summary.months.indexOf(mo)]) + ')']
+    ]);
+    DFD.note(detail, data.basis);
+    syncSelects('', mo);
+  }
+
+  var citySel = null;
+  var monthSel = null;
+
+  function syncSelects(cityValue, monthValue) {
+    if (citySel) citySel.set(cityValue);
+    if (monthSel) monthSel.set(monthValue);
+  }
+
+  fetch('data.json').then(function (response) {
+    if (!response.ok) throw new Error('Data unavailable');
+    return response.json();
+  }).then(function (data) {
+    var main = document.getElementById('dfd-main');
+    var detail = document.getElementById('dfd-detail');
+    var controls = document.getElementById('dfd-controls');
+
+    function drawDefault() {
+      DFD.clear(main);
+      DFD.clear(detail);
+      showDefault(detail, main, data);
+      syncSelects('', '');
+    }
+
+    citySel = DFD.select(controls, 'City:', [{ value: '', text: 'Choose a city\u2026' }].concat(
+      data.by_city.slice().sort(function (a, b) { return b.mean_departure_f - a.mean_departure_f; }).map(function (c) {
+        return { value: c.city, text: c.city + ' \u2014 ' + depText(c.mean_departure_f) };
+      })
+    ), function (value) {
+      if (!value) return;
+      DFD.clear(main);
+      DFD.clear(detail);
+      showCity(detail, main, data, value);
+    }, 'dfd-city');
+    monthSel = DFD.select(controls, 'Month:', [{ value: '', text: 'Choose a month\u2026' }].concat(
+      data.summary.months.map(function (mo) { return { value: mo, text: MONTH_LABELS[mo] }; })
+    ), function (value) {
+      if (!value) return;
+      DFD.clear(main);
+      DFD.clear(detail);
+      showMonth(detail, main, data, value);
+    }, 'dfd-month');
+    DFD.reset(controls, 'Show the summary', drawDefault);
+    showDefault(detail, main, data);
+    document.getElementById('dfd-poster').hidden = true;
+  }).catch(function () {
+    DFD.note(document.getElementById('dfd-controls'), 'Interactive chart needs the data file; the poster above shows the hero chart.');
+  });
+})();
+</script>
+</body>
+</html>
